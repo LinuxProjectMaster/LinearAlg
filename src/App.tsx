@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CURRICULUM, type SubunitDef, type UnitDef } from './data/curriculum';
 import { ALL_QUESTIONS, getSubunitQuestions, getUnitQuestions } from './data/questions';
 import type { Question } from './types/question';
@@ -14,27 +14,41 @@ import {
   type AppProgress,
   type SubunitProgress,
 } from './lib/scheduler';
+import {
+  clearLocalState,
+  decodeSaveInput,
+  encodeSaveCode,
+  loadLocalProgress,
+  loadLocalSession,
+  saveLocalState,
+  type AppMode,
+  type QuestionStatus,
+  type SavePayload,
+  type SessionSnapshot,
+} from './lib/saveState';
 import { MathText } from './components/MathText';
 import { DesmosMathInput } from './components/DesmosMathInput';
 import { ConfettiBurst } from './components/ConfettiBurst';
 
-const STORAGE_KEY = 'calc2_prep_progress_v1';
-
-function loadProgress(): AppProgress {
+function getInitialBootState(): { progress: AppProgress; session: SessionSnapshot | null } {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as AppProgress;
+    const hash = window.location.hash;
+    if (hash && hash.includes('save=')) {
+      const decoded = decodeSaveInput(hash);
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      return {
+        progress: decoded.progress,
+        session: decoded.session ?? null,
+      };
+    }
   } catch {
-    // ignore storage errors
+    // fallback to localStorage if URL hash is malformed
   }
-  return { subunits: {}, quizzes: {} };
+  return {
+    progress: loadLocalProgress(),
+    session: loadLocalSession(),
+  };
 }
-
-type Mode =
-  | { type: 'practice'; unit: number; subunit: string }
-  | { type: 'quiz'; unit: number }
-  | { type: 'unexamined' }
-  | { type: 'final' };
 
 const SOURCE_NAMES: Record<Question['source'], string> = {
   webassign: 'WebAssign',
@@ -52,33 +66,73 @@ const ENCOURAGEMENTS = [
 ];
 
 export default function App() {
-  const [progress, setProgress] = useState<AppProgress>(loadProgress);
-  const [expandedUnit, setExpandedUnit] = useState<number>(6);
-  const [mode, setMode] = useState<Mode>({ type: 'practice', unit: 6, subunit: '6.3' });
+  const boot = useMemo(getInitialBootState, []);
+  const [progress, setProgress] = useState<AppProgress>(boot.progress);
+  const [expandedUnit, setExpandedUnit] = useState<number>(boot.session?.expandedUnit ?? 6);
+  const [mode, setMode] = useState<AppMode>(
+    boot.session?.mode ?? { type: 'practice', unit: 6, subunit: '6.3' }
+  );
 
   // Active practice question state
-  const [question, setQuestion] = useState<Question | null>(null);
-  const [inputs, setInputs] = useState<Record<string, string>>({});
-  const [attempts, setAttempts] = useState(0);
-  const [showHint, setShowHint] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'correct' | 'missing_c' | 'wrong' | 'revealed'>('idle');
-  const [statusMsg, setStatusMsg] = useState('');
+  const [question, setQuestion] = useState<Question | null>(boot.session?.question ?? null);
+  const [inputs, setInputs] = useState<Record<string, string>>(boot.session?.inputs ?? {});
+  const [attempts, setAttempts] = useState(boot.session?.attempts ?? 0);
+  const [showHint, setShowHint] = useState(boot.session?.showHint ?? false);
+  const [status, setStatus] = useState<QuestionStatus>(boot.session?.status ?? 'idle');
+  const [statusMsg, setStatusMsg] = useState(boot.session?.statusMsg ?? '');
   const [confettiKey, setConfettiKey] = useState(0);
   const [confettiBig, setConfettiBig] = useState(false);
 
   // Active quiz state
-  const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
-  const [quizIndex, setQuizIndex] = useState(0);
-  const [quizResults, setQuizResults] = useState<{ question: Question; correct: boolean }[]>([]);
-  const [quizFinished, setQuizFinished] = useState(false);
+  const [quizQuestions, setQuizQuestions] = useState<Question[]>(boot.session?.quizQuestions ?? []);
+  const [quizIndex, setQuizIndex] = useState(boot.session?.quizIndex ?? 0);
+  const [quizResults, setQuizResults] = useState<{ question: Question; correct: boolean }[]>(
+    boot.session?.quizResults ?? []
+  );
+  const [quizFinished, setQuizFinished] = useState(boot.session?.quizFinished ?? false);
+
+  // Save/Load modal state
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [importText, setImportText] = useState('');
+  const [saveNotice, setSaveNotice] = useState('');
+
+  const skipInitialModePickRef = useRef<boolean>(
+    Boolean(
+      boot.session &&
+        (boot.session.question !== null || boot.session.quizQuestions.length > 0)
+    )
+  );
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch {
-      // ignore
-    }
-  }, [progress]);
+    saveLocalState(progress, {
+      expandedUnit,
+      mode,
+      question,
+      inputs,
+      attempts,
+      showHint,
+      status,
+      statusMsg,
+      quizQuestions,
+      quizIndex,
+      quizResults,
+      quizFinished,
+    });
+  }, [
+    progress,
+    expandedUnit,
+    mode,
+    question,
+    inputs,
+    attempts,
+    showHint,
+    status,
+    statusMsg,
+    quizQuestions,
+    quizIndex,
+    quizResults,
+    quizFinished,
+  ]);
 
   const currentUnitDef: UnitDef = useMemo(
     () => CURRICULUM.find((u) => u.unit === (mode.type === 'final' || mode.type === 'unexamined' ? 10 : mode.unit)) ?? CURRICULUM[0],
@@ -106,6 +160,10 @@ export default function App() {
 
   // Load initial / next question when switching into practice mode
   useEffect(() => {
+    if (skipInitialModePickRef.current) {
+      skipInitialModePickRef.current = false;
+      return;
+    }
     if (mode.type === 'practice') {
       const pool = getSubunitQuestions(mode.subunit);
       const subProg = progress.subunits[mode.subunit] ?? emptySubunitProgress();
@@ -137,7 +195,9 @@ export default function App() {
     resetQuestionUi();
   };
 
-  const [unexaminedSubunits, setUnexaminedSubunits] = useState<Set<string>>(new Set());
+  const [unexaminedSubunits, setUnexaminedSubunits] = useState<Set<string>>(
+    () => new Set(UNEXAMINED_SUBUNITS)
+  );
 
   const startFinalExam = () => {
     const allSubIds = CURRICULUM.flatMap((u) => u.subunits.map((s) => s.id));
@@ -351,9 +411,111 @@ export default function App() {
   };
 
   const handleResetProgress = () => {
-    localStorage.removeItem(STORAGE_KEY);
+    clearLocalState();
     setProgress({ subunits: {}, quizzes: {} });
     openPractice(6, '6.3');
+  };
+
+  const buildCurrentPayload = (): SavePayload => ({
+    v: 1,
+    savedAt: new Date().toISOString(),
+    progress,
+    session: {
+      expandedUnit,
+      mode,
+      question,
+      inputs,
+      attempts,
+      showHint,
+      status,
+      statusMsg,
+      quizQuestions,
+      quizIndex,
+      quizResults,
+      quizFinished,
+    },
+  });
+
+  const handleCopySaveLink = async () => {
+    const code = encodeSaveCode(buildCurrentPayload());
+    const url = `${window.location.origin}${window.location.pathname}#save=${encodeURIComponent(code)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setSaveNotice('Save link copied.');
+    } catch {
+      setImportText(url);
+      setSaveNotice('Save link ready below — copy it manually.');
+    }
+  };
+
+  const handleCopySaveCode = async () => {
+    const code = encodeSaveCode(buildCurrentPayload());
+    try {
+      await navigator.clipboard.writeText(code);
+      setSaveNotice('Save code copied.');
+    } catch {
+      setImportText(code);
+      setSaveNotice('Save code ready below — copy it manually.');
+    }
+  };
+
+  const handleDownloadSave = () => {
+    const json = JSON.stringify(buildCurrentPayload(), null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `calc2-prep-save-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setSaveNotice('Downloaded save file.');
+  };
+
+  const applyImportedPayload = (payload: SavePayload) => {
+    setProgress(payload.progress);
+    if (payload.session) {
+      skipInitialModePickRef.current = Boolean(
+        payload.session.question !== null || payload.session.quizQuestions.length > 0
+      );
+      setExpandedUnit(payload.session.expandedUnit);
+      setMode(payload.session.mode);
+      setQuestion(payload.session.question);
+      setInputs(payload.session.inputs ?? {});
+      setAttempts(payload.session.attempts ?? 0);
+      setShowHint(Boolean(payload.session.showHint));
+      setStatus(payload.session.status ?? 'idle');
+      setStatusMsg(payload.session.statusMsg ?? '');
+      setQuizQuestions(payload.session.quizQuestions ?? []);
+      setQuizIndex(payload.session.quizIndex ?? 0);
+      setQuizResults(payload.session.quizResults ?? []);
+      setQuizFinished(Boolean(payload.session.quizFinished));
+    }
+    setSaveNotice('Save loaded.');
+    setImportText('');
+    setSaveOpen(false);
+  };
+
+  const handleLoadText = () => {
+    try {
+      const payload = decodeSaveInput(importText);
+      applyImportedPayload(payload);
+    } catch (err) {
+      setSaveNotice(err instanceof Error ? err.message : 'Could not read save data.');
+    }
+  };
+
+  const handleLoadFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const payload = decodeSaveInput(text);
+      applyImportedPayload(payload);
+    } catch (err) {
+      setSaveNotice(err instanceof Error ? err.message : 'Invalid save file.');
+    } finally {
+      e.target.value = '';
+    }
   };
 
   // Determine next subunit or Unit Quiz CTA when current subunit is complete
@@ -376,9 +538,21 @@ export default function App() {
       <aside className="sidebar">
         <div className="brand">
           <span>Calc II Prep</span>
-          <button type="button" className="reset-link" onClick={handleResetProgress}>
-            Reset
-          </button>
+          <div className="brand-actions">
+            <button
+              type="button"
+              className="reset-link"
+              onClick={() => {
+                setSaveNotice('');
+                setSaveOpen(true);
+              }}
+            >
+              Save
+            </button>
+            <button type="button" className="reset-link" onClick={handleResetProgress}>
+              Reset
+            </button>
+          </div>
         </div>
 
         {CURRICULUM.map((unit) => {
@@ -745,6 +919,53 @@ export default function App() {
           <div className="card">No questions available for this section.</div>
         )}
       </main>
+
+      {saveOpen && (
+        <div className="modal-backdrop" onClick={() => setSaveOpen(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <strong>Save &amp; Load Progress</strong>
+              <button type="button" className="reset-link" onClick={() => setSaveOpen(false)}>
+                Close
+              </button>
+            </div>
+
+            <div className="modal-actions-row">
+              <button type="button" className="btn primary" onClick={handleCopySaveLink}>
+                Copy Save Link
+              </button>
+              <button type="button" className="btn" onClick={handleCopySaveCode}>
+                Copy Code
+              </button>
+              <button type="button" className="btn" onClick={handleDownloadSave}>
+                Download .json
+              </button>
+            </div>
+
+            <div className="modal-divider" />
+
+            <textarea
+              className="save-textarea"
+              rows={3}
+              placeholder="Paste save link, save code, or JSON here..."
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+            />
+
+            <div className="modal-actions-row" style={{ justifyContent: 'space-between' }}>
+              <label className="btn file-btn">
+                Upload .json
+                <input type="file" accept=".json,application/json" hidden onChange={handleLoadFile} />
+              </label>
+              <button type="button" className="btn primary" onClick={handleLoadText}>
+                Load Save
+              </button>
+            </div>
+
+            {saveNotice && <div className="save-notice">{saveNotice}</div>}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
