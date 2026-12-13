@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">
+  <!-- Frustum of a cone: top radius 8 ft, bottom radius 4 ft, height 9 ft -->
+  <polygon points="55,45 195,45 160,165 90,165" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="125" cy="45" rx="70" ry="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="125" cy="165" rx="35" ry="9" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+  <!-- Radii -->
+  <line x1="125" y1="45" x2="195" y2="45" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="148" y="38" font-weight="600">8 ft</text>
+  <line x1="125" y1="165" x2="160" y2="165" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="132" y="185" font-weight="600">4 ft</text>
+  <!-- Height -->
+  <line x1="215" y1="45" x2="215" y2="165" stroke="#475569" stroke-width="1.2"/>
+  <line x1="209" y1="45" x2="221" y2="45" stroke="#475569" stroke-width="1.2"/>
+  <line x1="209" y1="165" x2="221" y2="165" stroke="#475569" stroke-width="1.2"/>
+  <text x="225" y="110" font-weight="600">9 ft</text>
+</svg>

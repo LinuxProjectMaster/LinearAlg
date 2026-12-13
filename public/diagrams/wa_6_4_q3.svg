@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">
+  <!-- Triangular prism trough full of water, spout 1 m above top -->
+  <polygon points="55,65 165,65 110,145" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="165,65 255,35 200,115 110,145" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="55,65 145,35 255,35 165,65" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <!-- Spout -->
+  <polyline points="115,50 115,28 130,28" fill="none" stroke="#334155" stroke-width="3"/>
+  <line x1="115" y1="28" x2="115" y2="50" stroke="#334155" stroke-width="3"/>
+  <!-- Labels -->
+  <line x1="40" y1="28" x2="40" y2="50" stroke="#475569" stroke-width="1.2"/>
+  <text x="12" y="43" font-weight="600">1 m</text>
+  <line x1="40" y1="65" x2="40" y2="145" stroke="#475569" stroke-width="1.2"/>
+  <text x="12" y="110" font-weight="600">4 m</text>
+  <line x1="145" y1="22" x2="255" y2="22" stroke="#475569" stroke-width="1.2"/>
+  <text x="190" y="16" font-weight="600">4 m</text>
+  <line x1="210" y1="125" x2="265" y2="45" stroke="#475569" stroke-width="1.2"/>
+  <text x="248" y="95" font-weight="600">6 m</text>
+</svg>

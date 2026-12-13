@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" font-family="system-ui, sans-serif" font-size="13" fill="#1e293b">
+  <!-- Spherical tank radius 9 m, spout 3 m above top -->
+  <circle cx="120" cy="125" r="72" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="120" cy="125" rx="72" ry="18" fill="none" stroke="#3b82f6" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <!-- Spout -->
+  <polyline points="120,53 120,25 138,25" fill="none" stroke="#334155" stroke-width="3.5"/>
+  <!-- Labels -->
+  <line x1="205" y1="25" x2="205" y2="53" stroke="#475569" stroke-width="1.2"/>
+  <line x1="199" y1="25" x2="211" y2="25" stroke="#475569" stroke-width="1.2"/>
+  <line x1="199" y1="53" x2="211" y2="53" stroke="#475569" stroke-width="1.2"/>
+  <text x="216" y="43" font-weight="600">3 m</text>
+  <line x1="120" y1="125" x2="192" y2="125" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="148" y="118" font-weight="600">9 m</text>
+</svg>

@@ -1,0 +1,750 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { CURRICULUM, type SubunitDef, type UnitDef } from './data/curriculum';
+import { ALL_QUESTIONS, getSubunitQuestions, getUnitQuestions } from './data/questions';
+import type { Question } from './types/question';
+import { gradePart } from './lib/mathEngine';
+import {
+  buildFinalExam,
+  buildUnitQuiz,
+  emptySubunitProgress,
+  pickNextPracticeQuestion,
+  pickNextUnexaminedQuestion,
+  recordPracticeOutcome,
+  UNEXAMINED_SUBUNITS,
+  type AppProgress,
+  type SubunitProgress,
+} from './lib/scheduler';
+import { MathText } from './components/MathText';
+import { DesmosMathInput } from './components/DesmosMathInput';
+import { ConfettiBurst } from './components/ConfettiBurst';
+
+const STORAGE_KEY = 'calc2_prep_progress_v1';
+
+function loadProgress(): AppProgress {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw) as AppProgress;
+  } catch {
+    // ignore storage errors
+  }
+  return { subunits: {}, quizzes: {} };
+}
+
+type Mode =
+  | { type: 'practice'; unit: number; subunit: string }
+  | { type: 'quiz'; unit: number }
+  | { type: 'unexamined' }
+  | { type: 'final' };
+
+const SOURCE_NAMES: Record<Question['source'], string> = {
+  webassign: 'WebAssign',
+  checkpoint: 'Checkpoint',
+  exam: 'Exam',
+};
+
+const ENCOURAGEMENTS = [
+  'Nice work!',
+  'Spot on!',
+  'You got it!',
+  'Great job!',
+  'Nailed it!',
+  'Well done!',
+];
+
+export default function App() {
+  const [progress, setProgress] = useState<AppProgress>(loadProgress);
+  const [expandedUnit, setExpandedUnit] = useState<number>(6);
+  const [mode, setMode] = useState<Mode>({ type: 'practice', unit: 6, subunit: '6.3' });
+
+  // Active practice question state
+  const [question, setQuestion] = useState<Question | null>(null);
+  const [inputs, setInputs] = useState<Record<string, string>>({});
+  const [attempts, setAttempts] = useState(0);
+  const [showHint, setShowHint] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'correct' | 'missing_c' | 'wrong' | 'revealed'>('idle');
+  const [statusMsg, setStatusMsg] = useState('');
+  const [confettiKey, setConfettiKey] = useState(0);
+  const [confettiBig, setConfettiBig] = useState(false);
+
+  // Active quiz state
+  const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizResults, setQuizResults] = useState<{ question: Question; correct: boolean }[]>([]);
+  const [quizFinished, setQuizFinished] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch {
+      // ignore
+    }
+  }, [progress]);
+
+  const currentUnitDef: UnitDef = useMemo(
+    () => CURRICULUM.find((u) => u.unit === (mode.type === 'final' || mode.type === 'unexamined' ? 10 : mode.unit)) ?? CURRICULUM[0],
+    [mode]
+  );
+
+  const currentSubunitDef: SubunitDef | undefined = useMemo(() => {
+    if (mode.type !== 'practice') return undefined;
+    return currentUnitDef.subunits.find((s) => s.id === mode.subunit);
+  }, [currentUnitDef, mode]);
+
+  const getSubProg = (subId: string): SubunitProgress =>
+    progress.subunits[subId] ?? emptySubunitProgress();
+
+  const isUnitSubunitsDone = (u: UnitDef): boolean =>
+    u.subunits.every((s) => getSubProg(s.id).completed);
+
+  const resetQuestionUi = () => {
+    setInputs({});
+    setAttempts(0);
+    setShowHint(false);
+    setStatus('idle');
+    setStatusMsg('');
+  };
+
+  // Load initial / next question when switching into practice mode
+  useEffect(() => {
+    if (mode.type === 'practice') {
+      const pool = getSubunitQuestions(mode.subunit);
+      const subProg = progress.subunits[mode.subunit] ?? emptySubunitProgress();
+      setQuestion(pickNextPracticeQuestion(pool, subProg));
+      resetQuestionUi();
+    } else if (mode.type === 'unexamined') {
+      const uProg = progress.unexaminedPractice ?? emptySubunitProgress();
+      setQuestion(pickNextUnexaminedQuestion(ALL_QUESTIONS, uProg));
+      resetQuestionUi();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode]);
+
+  const startQuiz = (unitNum: number) => {
+    const unitDef = CURRICULUM.find((u) => u.unit === unitNum)!;
+    const unitQs = getUnitQuestions(unitNum);
+    const picked = buildUnitQuiz(
+      unitQs,
+      unitDef.subunits.map((s) => s.id),
+      unitDef.quizQuestionCount
+    );
+    setExpandedUnit(unitNum);
+    setMode({ type: 'quiz', unit: unitNum });
+    setQuizQuestions(picked);
+    setQuizIndex(0);
+    setQuizResults([]);
+    setQuizFinished(false);
+    setQuestion(picked[0] ?? null);
+    resetQuestionUi();
+  };
+
+  const [unexaminedSubunits, setUnexaminedSubunits] = useState<Set<string>>(new Set());
+
+  const startFinalExam = () => {
+    const allSubIds = CURRICULUM.flatMap((u) => u.subunits.map((s) => s.id));
+    const seen = progress.finalExam?.seenIds ?? [];
+    const { questions: picked, unexaminedSubunits: unex } = buildFinalExam(ALL_QUESTIONS, allSubIds, seen, 16);
+    setUnexaminedSubunits(unex);
+    setMode({ type: 'final' });
+    setQuizQuestions(picked);
+    setQuizIndex(0);
+    setQuizResults([]);
+    setQuizFinished(false);
+    setQuestion(picked[0] ?? null);
+    resetQuestionUi();
+  };
+
+  const openPractice = (unitNum: number, subunitId: string) => {
+    setExpandedUnit(unitNum);
+    setMode({ type: 'practice', unit: unitNum, subunit: subunitId });
+  };
+
+  const openUnexaminedPractice = () => {
+    setExpandedUnit(10);
+    setMode({ type: 'unexamined' });
+  };
+
+  const isAssessmentMode = mode.type === 'quiz' || mode.type === 'final';
+  const activeQuestion = isAssessmentMode ? (quizQuestions[quizIndex] ?? null) : question;
+
+  const handleCheck = () => {
+    if (!activeQuestion) return;
+    if (status === 'correct' || status === 'revealed') return;
+
+    let allCorrect = true;
+    let missingC = false;
+    let firstMsg = '';
+
+    for (const part of activeQuestion.parts) {
+      const val = inputs[part.id] ?? '';
+      const res = gradePart(part, val);
+      if (!res.correct) {
+        allCorrect = false;
+        if (res.missingConstant) missingC = true;
+        if (res.message && !firstMsg) firstMsg = res.message;
+      }
+    }
+
+    if (allCorrect) {
+      let completedNow = false;
+      if (mode.type === 'practice' && currentSubunitDef) {
+        const cur = progress.subunits[mode.subunit] ?? emptySubunitProgress();
+        const updated = recordPracticeOutcome(
+          cur,
+          activeQuestion,
+          true,
+          currentSubunitDef.targetCorrect
+        );
+        completedNow = !cur.completed && updated.completed;
+        setProgress((prev) => ({ ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } }));
+      } else if (mode.type === 'unexamined') {
+        const cur = progress.unexaminedPractice ?? emptySubunitProgress();
+        const updated = recordPracticeOutcome(cur, activeQuestion, true, 12);
+        completedNow = !cur.completed && updated.completed;
+        setProgress((prev) => ({ ...prev, unexaminedPractice: updated }));
+      }
+
+      const praise = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+      setStatus('correct');
+      setStatusMsg(completedNow ? `Subunit complete — ${praise}` : praise);
+      setConfettiBig(completedNow);
+      setConfettiKey((k) => k + 1);
+      return;
+    }
+
+    if (missingC) {
+      setStatus('missing_c');
+      setStatusMsg(firstMsg || 'Remember + C.');
+      return;
+    }
+
+    const nextAttempts = attempts + 1;
+    setAttempts(nextAttempts);
+
+    if (isAssessmentMode) {
+      // In quiz / final mode, show solution right away after 1 check so it flows smoothly
+      setStatus('revealed');
+      setStatusMsg(firstMsg || 'Incorrect');
+      return;
+    }
+
+    if (nextAttempts >= 2) {
+      // Anti-stall: reveal solution after 2 tries and queue concept for follow-up later
+      setStatus('revealed');
+      setStatusMsg('Review solution below, then continue.');
+      if (mode.type === 'practice' && currentSubunitDef) {
+        setProgress((prev) => {
+          const cur = prev.subunits[mode.subunit] ?? emptySubunitProgress();
+          const updated = recordPracticeOutcome(
+            cur,
+            activeQuestion,
+            false,
+            currentSubunitDef.targetCorrect
+          );
+          return { ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } };
+        });
+      } else if (mode.type === 'unexamined') {
+        setProgress((prev) => {
+          const cur = prev.unexaminedPractice ?? emptySubunitProgress();
+          const updated = recordPracticeOutcome(cur, activeQuestion, false, 12);
+          return { ...prev, unexaminedPractice: updated };
+        });
+      }
+    } else {
+      setStatus('wrong');
+      setStatusMsg(firstMsg || 'Not quite — try once more.');
+      setShowHint(true);
+    }
+  };
+
+  const handleNext = () => {
+    if (mode.type === 'practice') {
+      const pool = getSubunitQuestions(mode.subunit);
+      const subProg = getSubProg(mode.subunit);
+      const nextQ = pickNextPracticeQuestion(pool, subProg);
+      setQuestion(nextQ);
+      resetQuestionUi();
+    } else if (mode.type === 'unexamined') {
+      const uProg = progress.unexaminedPractice ?? emptySubunitProgress();
+      setQuestion(pickNextUnexaminedQuestion(ALL_QUESTIONS, uProg));
+      resetQuestionUi();
+    } else {
+      // Quiz advance
+      const wasCorrect = status === 'correct';
+      const nextResults = [...quizResults, { question: activeQuestion!, correct: wasCorrect }];
+      setQuizResults(nextResults);
+
+      if (quizIndex + 1 >= quizQuestions.length) {
+        setQuizFinished(true);
+        const score = nextResults.filter((r) => r.correct).length;
+        const total = nextResults.length;
+        if (total > 0 && score / total >= 0.75) {
+          setConfettiBig(true);
+          setConfettiKey((k) => k + 1);
+        }
+        if (mode.type === 'quiz') {
+          const passed = total > 0 && score / total >= currentUnitDef.quizPassRatio;
+          setProgress((prev) => {
+            const prevQuiz = prev.quizzes[mode.unit];
+            return {
+              ...prev,
+              quizzes: {
+                ...prev.quizzes,
+                [mode.unit]: {
+                  passed: Boolean(prevQuiz?.passed || passed),
+                  bestScore: Math.max(prevQuiz?.bestScore ?? 0, score),
+                  total,
+                },
+              },
+            };
+          });
+        } else if (mode.type === 'final') {
+          setProgress((prev) => {
+            const prevFinal = prev.finalExam;
+            const mergedSeen = Array.from(
+              new Set([...(prevFinal?.seenIds ?? []), ...nextResults.map((r) => r.question.id)])
+            );
+            return {
+              ...prev,
+              finalExam: {
+                attempts: (prevFinal?.attempts ?? 0) + 1,
+                bestScore: Math.max(prevFinal?.bestScore ?? 0, score),
+                total,
+                seenIds: mergedSeen.length >= ALL_QUESTIONS.length ? [] : mergedSeen,
+              },
+            };
+          });
+        }
+      } else {
+        const nextIdx = quizIndex + 1;
+        setQuizIndex(nextIdx);
+        setQuestion(quizQuestions[nextIdx]);
+        resetQuestionUi();
+      }
+    }
+  };
+
+  const handleSkip = () => {
+    if (!activeQuestion) return;
+    if (mode.type === 'practice' && currentSubunitDef) {
+      setProgress((prev) => {
+        const cur = prev.subunits[mode.subunit] ?? emptySubunitProgress();
+        const updated = recordPracticeOutcome(
+          cur,
+          activeQuestion,
+          false,
+          currentSubunitDef.targetCorrect
+        );
+        const nextQ = pickNextPracticeQuestion(getSubunitQuestions(mode.subunit), updated);
+        setQuestion(nextQ);
+        return { ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } };
+      });
+      resetQuestionUi();
+    } else if (mode.type === 'unexamined') {
+      setProgress((prev) => {
+        const cur = prev.unexaminedPractice ?? emptySubunitProgress();
+        const updated = recordPracticeOutcome(cur, activeQuestion, false, 12);
+        setQuestion(pickNextUnexaminedQuestion(ALL_QUESTIONS, updated));
+        return { ...prev, unexaminedPractice: updated };
+      });
+      resetQuestionUi();
+    }
+  };
+
+  const handleResetProgress = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    setProgress({ subunits: {}, quizzes: {} });
+    openPractice(6, '6.3');
+  };
+
+  // Determine next subunit or Unit Quiz CTA when current subunit is complete
+  const nextTarget = useMemo(() => {
+    if (mode.type !== 'practice') return null;
+    const idx = currentUnitDef.subunits.findIndex((s) => s.id === mode.subunit);
+    if (idx === -1) return null;
+    if (idx + 1 < currentUnitDef.subunits.length) {
+      const nextSub = currentUnitDef.subunits[idx + 1];
+      return { type: 'subunit' as const, label: `Next: ${nextSub.id} ${nextSub.title}`, subunit: nextSub.id };
+    }
+    return { type: 'quiz' as const, label: `Start Unit ${currentUnitDef.unit} Quiz` };
+  }, [currentUnitDef, mode]);
+
+  const currentSubProg = mode.type === 'practice' ? getSubProg(mode.subunit) : null;
+
+  return (
+    <div className="layout">
+      <ConfettiBurst triggerKey={confettiKey} big={confettiBig} />
+      <aside className="sidebar">
+        <div className="brand">
+          <span>Calc II Prep</span>
+          <button type="button" className="reset-link" onClick={handleResetProgress}>
+            Reset
+          </button>
+        </div>
+
+        {CURRICULUM.map((unit) => {
+          const isExpanded = expandedUnit === unit.unit;
+          const completedSubs = unit.subunits.filter((s) => getSubProg(s.id).completed).length;
+          const quizDone = progress.quizzes[unit.unit]?.passed;
+          const allSubsDone = completedSubs === unit.subunits.length;
+
+          return (
+            <div key={unit.unit} className="unit-group">
+              <button
+                type="button"
+                className={`unit-header ${mode.type !== 'final' && mode.type !== 'unexamined' && mode.unit === unit.unit ? 'active' : ''}`}
+                onClick={() => setExpandedUnit(isExpanded ? -1 : unit.unit)}
+              >
+                <span>Unit {unit.unit}: {unit.title}</span>
+                <span className={`unit-badge ${quizDone ? 'done' : ''}`}>
+                  {quizDone ? '✓' : `${completedSubs}/${unit.subunits.length}`}
+                </span>
+              </button>
+
+              {isExpanded && (
+                <div className="subunit-list">
+                  {unit.subunits.map((sub) => {
+                    const sp = getSubProg(sub.id);
+                    const isActive = mode.type === 'practice' && mode.subunit === sub.id;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        className={`subunit-btn ${isActive ? 'active' : ''}`}
+                        onClick={() => openPractice(unit.unit, sub.id)}
+                      >
+                        <span>{sub.id} {sub.title}</span>
+                        <span className={`pill ${sp.completed ? 'done' : ''}`}>
+                          {sp.completed ? '✓' : `${Math.min(sp.correctCount, sub.targetCorrect)}/${sub.targetCorrect}`}
+                        </span>
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    className={`subunit-btn quiz ${mode.type === 'quiz' && mode.unit === unit.unit ? 'active' : ''} ${!allSubsDone ? 'locked' : ''}`}
+                    onClick={() => startQuiz(unit.unit)}
+                  >
+                    <span>Unit {unit.unit} Quiz</span>
+                    <span className={`pill ${quizDone ? 'done' : ''}`}>
+                      {quizDone
+                        ? '✓'
+                        : allSubsDone
+                          ? 'Ready'
+                          : `${completedSubs}/${unit.subunits.length}`}
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        <div className="final-nav-wrap">
+          <button
+            type="button"
+            className={`subunit-btn final-btn ${mode.type === 'unexamined' ? 'active' : ''}`}
+            onClick={openUnexaminedPractice}
+          >
+            <span>Non-Exam Practice (10.1–10.4)</span>
+            <span className={`pill ${progress.unexaminedPractice?.completed ? 'done' : ''}`}>
+              {progress.unexaminedPractice?.completed
+                ? '✓'
+                : `${progress.unexaminedPractice?.correctCount ?? 0}/${ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length}`}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className={`subunit-btn final-btn ${mode.type === 'final' ? 'active' : ''}`}
+            onClick={startFinalExam}
+          >
+            <span>Final Exam Practice</span>
+            <span className={`pill ${progress.finalExam && progress.finalExam.bestScore / progress.finalExam.total >= 0.75 ? 'done' : ''}`}>
+              {progress.finalExam ? `${progress.finalExam.bestScore}/${progress.finalExam.total}` : '16 Qs'}
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <main className="main">
+        {isAssessmentMode && quizFinished ? (
+          <div className="card quiz-summary">
+            <div className="card-top">
+              <span className="crumb">
+                {mode.type === 'final' ? 'Final Exam Practice' : `Unit ${currentUnitDef.unit} Quiz`}
+              </span>
+              <span className="source-tag">
+                {quizResults.filter((r) => r.correct).length / Math.max(1, quizResults.length) >= 0.75
+                  ? 'Passed'
+                  : 'Keep Practicing'}
+              </span>
+            </div>
+
+            <div className="quiz-score">
+              {quizResults.filter((r) => r.correct).length} / {quizResults.length}
+            </div>
+
+            {mode.type === 'final' && (() => {
+              const highWeight = quizResults.filter((r) => unexaminedSubunits.has(r.question.subunit));
+              const priorExam = quizResults.filter((r) => !unexaminedSubunits.has(r.question.subunit));
+              return (
+                <div className="final-breakdown">
+                  <span>
+                    Unit 10 (not on Exams 1–3):{' '}
+                    <strong>{highWeight.filter((r) => r.correct).length}/{highWeight.length}</strong>
+                  </span>
+                  <span>
+                    Exam 1–3 units (6, 7, 8, 11):{' '}
+                    <strong>{priorExam.filter((r) => r.correct).length}/{priorExam.length}</strong>
+                  </span>
+                </div>
+              );
+            })()}
+
+            {quizResults.map((item, idx) => (
+              <div key={item.question.id} className="review-item">
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                  <strong>Q{idx + 1} · {item.question.subunit} · {item.question.sourceLabel}</strong>
+                  <span style={{ color: item.correct ? 'var(--success)' : 'var(--error)', fontWeight: 600 }}>
+                    {item.correct ? 'Correct' : 'Missed'}
+                  </span>
+                </div>
+                <div><MathText text={item.question.prompt} /></div>
+                {!item.correct && (
+                  <div className="solution-box">
+                    <MathText text={item.question.solution} />
+                  </div>
+                )}
+              </div>
+            ))}
+
+            <div className="actions">
+              {mode.type === 'quiz' ? (
+                <>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => openPractice(currentUnitDef.unit, currentUnitDef.subunits[0].id)}
+                  >
+                    Back to Unit {currentUnitDef.unit}
+                  </button>
+                  <button type="button" className="btn primary" onClick={() => startQuiz(currentUnitDef.unit)}>
+                    Retake Quiz
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => openPractice(10, '10.1')}
+                  >
+                    Practice Unit 10
+                  </button>
+                  <button type="button" className="btn primary" onClick={startFinalExam}>
+                    New Final Set
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        ) : activeQuestion ? (
+          <div className="card">
+            <div className="card-top">
+              <span className="crumb">
+                {mode.type === 'practice'
+                  ? `Unit ${currentUnitDef.unit} › ${mode.subunit} ${currentSubunitDef?.title ?? ''}`
+                  : mode.type === 'unexamined'
+                    ? `Non-Exam Practice › ${activeQuestion.subunit}`
+                    : mode.type === 'final'
+                      ? `Final Exam · ${quizIndex + 1} / ${quizQuestions.length}`
+                      : `Unit ${currentUnitDef.unit} Quiz · ${quizIndex + 1} / ${quizQuestions.length}`}
+              </span>
+
+              <div className="progress-row">
+                {mode.type === 'practice' && currentSubunitDef && currentSubProg && (
+                  <div className="dots" title={`${currentSubProg.correctCount}/${currentSubunitDef.targetCorrect} to advance`}>
+                    {Array.from({ length: currentSubunitDef.targetCorrect }).map((_, i) => (
+                      <span
+                        key={i}
+                        className={`dot ${i < currentSubProg.correctCount ? 'filled' : i === currentSubProg.correctCount ? 'current' : ''}`}
+                      />
+                    ))}
+                  </div>
+                )}
+                {mode.type === 'final' && unexaminedSubunits.has(activeQuestion.subunit) && (
+                  <span className="source-tag focus-tag">High-weight · {activeQuestion.subunit}</span>
+                )}
+                <span className="source-tag">
+                  {SOURCE_NAMES[activeQuestion.source]} · {activeQuestion.sourceLabel}
+                </span>
+              </div>
+            </div>
+
+            {mode.type === 'quiz' && !isUnitSubunitsDone(currentUnitDef) && quizIndex === 0 && status === 'idle' && (
+              <div className="feedback warn" style={{ marginTop: 0, marginBottom: 16 }}>
+                Subunits {currentUnitDef.subunits.filter((s) => !getSubProg(s.id).completed).map((s) => s.id).join(', ')} still in progress.
+              </div>
+            )}
+
+            <div className="prompt">
+              <MathText text={activeQuestion.prompt} />
+            </div>
+
+            {activeQuestion.diagram && (
+              <div className="diagram-box">
+                <img
+                  src={`${import.meta.env.BASE_URL}${activeQuestion.diagram.replace(/^\//, '')}`}
+                  alt="Question diagram"
+                />
+              </div>
+            )}
+
+            <div className="parts">
+              {activeQuestion.parts.map((part) => {
+                const val = inputs[part.id] ?? '';
+                const locked = status === 'correct' || status === 'revealed';
+                return (
+                  <div key={part.id} className="part-block">
+                    {part.label && (
+                      <div className="part-label">
+                        <MathText text={part.label} />
+                      </div>
+                    )}
+
+                    {part.kind === 'choice' && part.options ? (
+                      <div className="choices">
+                        {part.options.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            disabled={locked}
+                            className={`choice-btn ${val === opt.id ? 'selected' : ''}`}
+                            onClick={() => setInputs((prev) => ({ ...prev, [part.id]: opt.id }))}
+                          >
+                            <MathText text={opt.label} />
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="input-row">
+                        {part.prefix && (
+                          <span className="affix">
+                            <MathText text={`$${part.prefix}$`} />
+                          </span>
+                        )}
+                        <DesmosMathInput
+                          value={val}
+                          disabled={locked}
+                          placeholder={part.placeholder}
+                          onChange={(latex) => setInputs((prev) => ({ ...prev, [part.id]: latex }))}
+                          onSubmit={handleCheck}
+                        />
+                        {part.suffix && (
+                          <span className="affix">
+                            <MathText
+                              text={
+                                part.suffix.includes('$')
+                                  ? part.suffix
+                                  : part.suffix.includes('\\')
+                                    ? `$${part.suffix}$`
+                                    : part.suffix
+                              }
+                            />
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="actions">
+              <div className="btn-group">
+                {(mode.type === 'practice' || mode.type === 'unexamined') && status !== 'correct' && status !== 'revealed' && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => setShowHint((h) => !h)}
+                    >
+                      {showHint ? 'Hide Hint' : 'Hint'}
+                    </button>
+                    <button type="button" className="btn" onClick={handleSkip}>
+                      Skip
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <div className="btn-group">
+                {status !== 'correct' && status !== 'revealed' ? (
+                  <button type="button" className="btn primary" onClick={handleCheck}>
+                    Check
+                  </button>
+                ) : (
+                  <>
+                    {mode.type === 'practice' && currentSubProg?.completed && nextTarget && (
+                      <button
+                        type="button"
+                        className="btn success"
+                        onClick={() => {
+                          if (nextTarget.type === 'subunit') {
+                            openPractice(currentUnitDef.unit, nextTarget.subunit);
+                          } else {
+                            startQuiz(currentUnitDef.unit);
+                          }
+                        }}
+                      >
+                        {nextTarget.label} →
+                      </button>
+                    )}
+                    <button type="button" className="btn primary" onClick={handleNext}>
+                      {isAssessmentMode && quizIndex + 1 >= quizQuestions.length
+                        ? mode.type === 'final' ? 'Finish Final' : 'Finish Quiz'
+                        : 'Next'}
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {showHint && status !== 'correct' && status !== 'revealed' && (
+              <div className="solution-box">
+                <strong>Hint: </strong>
+                <MathText text={activeQuestion.hint} />
+              </div>
+            )}
+
+            {status !== 'idle' && (
+              <div
+                className={`feedback ${
+                  status === 'correct' ? 'ok' : status === 'missing_c' ? 'warn' : 'err'
+                }`}
+              >
+                {status === 'correct' && (
+                  <span className="check-badge" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8" />
+                    </svg>
+                  </span>
+                )}
+                <span>{statusMsg}</span>
+              </div>
+            )}
+
+            {(status === 'revealed' || status === 'correct') && (
+              <div className="solution-box">
+                <MathText text={activeQuestion.solution} />
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="card">No questions available for this section.</div>
+        )}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,1571 @@
+[
+  {
+    "id": "wa-10.1-1",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #1",
+    "conceptType": "parametric_sketch_and_eliminate",
+    "prompt": "Consider the parametric equations $x = \\sqrt{t}$, $y = 9 - t$.",
+    "diagram": "/diagrams/wa-10.1-1.png",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Select the figure showing the curve and direction as $t$ increases",
+        "kind": "choice",
+        "answer": "d",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A.1"
+          },
+          {
+            "id": "b",
+            "label": "Figure A.2"
+          },
+          {
+            "id": "c",
+            "label": "Figure A.3"
+          },
+          {
+            "id": "d",
+            "label": "Figure A.4"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Eliminate the parameter to find a Cartesian equation (for $x \\ge 0$)",
+        "prefix": "y =",
+        "suffix": "\\text{ for } x \\ge 0",
+        "kind": "expression",
+        "answer": "9 - x^2",
+        "variables": [
+          "x"
+        ]
+      }
+    ],
+    "hint": "Square $x = \\sqrt{t}$ to express $t$ in terms of $x$, and note that $x = \\sqrt{t} \\ge 0$.",
+    "solution": "Since $x = \\sqrt{t}$, we have $t = x^2$ with $x \\ge 0$. Substituting into $y = 9 - t$ gives $y = 9 - x^2$ ($x \\ge 0$). At $t = 0$, $(x, y) = (0, 9)$, and at $t = 9$, $(x, y) = (3, 0)$, so the curve is traced downward and to the right (Figure A.4)."
+  },
+  {
+    "id": "wa-10.1-2",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #2",
+    "conceptType": "parametric_circle_elimination",
+    "prompt": "Consider the parametric equations $x = 8\\sin(8\\theta)$, $y = 8\\cos(8\\theta)$, $0 \\le \\theta \\le \\frac{\\pi}{4}$.",
+    "diagram": "/diagrams/wa-10.1-2.png",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Eliminate the parameter to find a Cartesian equation of the curve",
+        "kind": "equation",
+        "answer": "x^2 + y^2 = 64",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Select the figure showing the curve and direction as $\\theta$ increases",
+        "kind": "choice",
+        "answer": "d",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure B.1"
+          },
+          {
+            "id": "b",
+            "label": "Figure B.2"
+          },
+          {
+            "id": "c",
+            "label": "Figure B.3"
+          },
+          {
+            "id": "d",
+            "label": "Figure B.4"
+          }
+        ]
+      }
+    ],
+    "hint": "Use $\\sin^2(8\\theta) + \\cos^2(8\\theta) = 1$ and track $(x, y)$ at $\\theta = 0, \\frac{\\pi}{16}, \\frac{\\pi}{8}, \\frac{\\pi}{4}$.",
+    "solution": "Adding $x^2 + y^2 = 64\\sin^2(8\\theta) + 64\\cos^2(8\\theta) = 64$. As $\\theta$ increases from $0$ to $\\frac{\\pi}{4}$, $8\\theta$ goes from $0$ to $2\\pi$, tracing the full circle once starting at $(0, 8)$ and passing through $(8, 0)$ at $\\theta = \\frac{\\pi}{16}$, which is clockwise (Figure B.4)."
+  },
+  {
+    "id": "wa-10.1-3",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #3",
+    "conceptType": "parametric_trig_elimination",
+    "prompt": "Consider the parametric equations $x = 2\\cos(\\theta)$, $y = \\sec^2(\\theta)$, $0 \\le \\theta < \\frac{\\pi}{2}$.",
+    "diagram": "/diagrams/wa-10.1-3.png",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Eliminate the parameter to find a Cartesian equation of the curve",
+        "kind": "equation",
+        "answer": "y = \\frac{4}{x^2}",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Select the figure showing the curve and direction as $\\theta$ increases",
+        "kind": "choice",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure B.1"
+          },
+          {
+            "id": "b",
+            "label": "Figure B.2"
+          },
+          {
+            "id": "c",
+            "label": "Figure B.3"
+          },
+          {
+            "id": "d",
+            "label": "Figure B.4"
+          }
+        ]
+      }
+    ],
+    "hint": "Express $\\sec(\\theta) = \\frac{2}{x}$ and check the starting point at $\\theta = 0$ and limit as $\\theta \\to \\frac{\\pi}{2}^-$.",
+    "solution": "Since $\\cos(\\theta) = \\frac{x}{2}$, we have $y = \\sec^2(\\theta) = \\frac{1}{\\cos^2(\\theta)} = \\frac{4}{x^2}$ for $0 < x \\le 2$. At $\\theta = 0$, $(x, y) = (2, 1)$, and as $\\theta \\to \\frac{\\pi}{2}^-$, $x \\to 0^+$ and $y \\to \\infty$, moving up and to the left (Figure B.3)."
+  },
+  {
+    "id": "wa-10.1-4",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #4",
+    "conceptType": "parametric_curve_plotting",
+    "prompt": "Select the curve generated by the parametric equations $x = 1 - t^2$, $y = 3t - t^2$, $-1 \\le t \\le 3$, with the arrow indicating the direction as $t$ increases.",
+    "diagram": "/diagrams/wa-10.1-4.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "Evaluate $(x, y)$ at the endpoints $t = -1$ and $t = 3$, as well as $t = 0$ and $t = 1$.",
+    "solution": "At $t = -1$, $(x, y) = (0, -4)$; at $t = 0$, $(1, 0)$; at $t = 1$, $(0, 2)$; at $t = \\frac{3}{2}$, $(-\\frac{5}{4}, \\frac{9}{4})$; and at $t = 3$, $(-8, 0)$. The curve starts at $(0, -4)$ and ends at $(-8, 0)$, matching Figure B."
+  },
+  {
+    "id": "wa-10.1-5",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #5",
+    "conceptType": "parametric_circular_motion",
+    "prompt": "The position of an object in circular motion is modeled by $x = 8\\sin\\left(\\frac{\\pi}{6}t\\right)$, $y = 8\\cos\\left(\\frac{\\pi}{6}t\\right)$, where $t$ is measured in seconds.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "How long (in seconds) does it take to complete one revolution?",
+        "suffix": "\\text{ sec}",
+        "kind": "numeric",
+        "answer": "12",
+        "tolerance": 0.001
+      },
+      {
+        "id": "b",
+        "label": "Is the motion clockwise or counterclockwise?",
+        "kind": "choice",
+        "answer": "a",
+        "options": [
+          {
+            "id": "a",
+            "label": "clockwise"
+          },
+          {
+            "id": "b",
+            "label": "counterclockwise"
+          }
+        ]
+      }
+    ],
+    "hint": "Find the period $T = \\frac{2\\pi}{\\omega}$ and compare the positions at $t = 0$ and $t = 3$.",
+    "solution": "The angular frequency is $\\omega = \\frac{\\pi}{6}$, so one revolution takes $T = \\frac{2\\pi}{\\pi/6} = 12$ seconds. At $t = 0$, the object is at $(0, 8)$, and at $t = 3$, it is at $(8, 0)$, so the motion is clockwise."
+  },
+  {
+    "id": "wa-10.1-6",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #6",
+    "conceptType": "parametric_component_matching",
+    "prompt": "Match each pair of graphs $x = f(t)$ and $y = g(t)$ in (a)–(d) with one of the parametric curves labeled I–IV.",
+    "diagram": "/diagrams/wa-10.1-6.png",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Pair (a)",
+        "kind": "choice",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "label": "Curve I"
+          },
+          {
+            "id": "b",
+            "label": "Curve II"
+          },
+          {
+            "id": "c",
+            "label": "Curve III"
+          },
+          {
+            "id": "d",
+            "label": "Curve IV"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Pair (b)",
+        "kind": "choice",
+        "answer": "a",
+        "options": [
+          {
+            "id": "a",
+            "label": "Curve I"
+          },
+          {
+            "id": "b",
+            "label": "Curve II"
+          },
+          {
+            "id": "c",
+            "label": "Curve III"
+          },
+          {
+            "id": "d",
+            "label": "Curve IV"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Pair (c)",
+        "kind": "choice",
+        "answer": "d",
+        "options": [
+          {
+            "id": "a",
+            "label": "Curve I"
+          },
+          {
+            "id": "b",
+            "label": "Curve II"
+          },
+          {
+            "id": "c",
+            "label": "Curve III"
+          },
+          {
+            "id": "d",
+            "label": "Curve IV"
+          }
+        ]
+      },
+      {
+        "id": "d",
+        "label": "Pair (d)",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "Curve I"
+          },
+          {
+            "id": "b",
+            "label": "Curve II"
+          },
+          {
+            "id": "c",
+            "label": "Curve III"
+          },
+          {
+            "id": "d",
+            "label": "Curve IV"
+          }
+        ]
+      }
+    ],
+    "hint": "Check the ranges of $x$ and $y$, key points at $t = 0$, and oscillation frequencies.",
+    "solution": "In (a), $1 \\le x \\le 2$ and $-1 \\le y \\le 1$, matching Curve III. In (b), $x$ completes 2 oscillations while $y$ completes 3 oscillations in $[-2, 2]$, matching Curve I. In (c), $y \\ge 0$ peaks at $(0, 2)$ while $x$ crosses zero three times, matching Curve IV. In (d), $x \\approx 2$ stays constant for $t > 0$ as $y$ drops from $2$ to $-2$, giving the vertical segment in Curve II."
+  },
+  {
+    "id": "wa-10.1-7",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #7",
+    "conceptType": "parametric_sketch_from_components",
+    "prompt": "Using the given graphs of $x = f(t)$ and $y = g(t)$, select the parametric curve $(x, y) = (f(t), g(t))$ with arrows indicating direction as $t$ increases.",
+    "diagram": "/diagrams/wa-10.1-7.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "Note that $x \\ge 0$ reaches $9$ at $t = \\pm 1$, while $y$ decreases linearly from $1$ to $-1$.",
+    "solution": "From the component graphs, $x = 9t^2$ and $y = -t$, so $x = 9y^2$ (a parabola opening to the right). As $t$ increases from $-1$ to $1$, $(x, y)$ moves from $(9, 1)$ to $(0, 0)$ to $(9, -1)$, matching Figure C."
+  },
+  {
+    "id": "wa-10.1-8",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #8",
+    "conceptType": "parametric_sketch_from_components",
+    "prompt": "Using the given graphs of $x = f(t)$ and $y = g(t)$, select the parametric curve $(x, y) = (f(t), g(t))$ with arrows indicating direction as $t$ increases.",
+    "diagram": "/diagrams/wa-10.1-8.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "Check the maximum of $x$ and minimum of $y$ at $t = 0$, as well as the intercepts at $t = \\pm 1$.",
+    "solution": "From the graphs, $x(0) = 1$ with $x \\le 1$ and $y(0) = 0$ with $y \\ge 0$. At $t = \\pm 1$, $(x, y) = (0, 6)$. As $t$ increases through $0$, the curve moves down-right from $(0, 6)$ to $(1, 0)$ and then retraces up-left, matching Figure C."
+  },
+  {
+    "id": "wa-10.1-9",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #9",
+    "conceptType": "parametric_equation_matching",
+    "prompt": "Match each pair of parametric equations (a)–(f) with the corresponding graph labeled I–VI.",
+    "diagram": "/diagrams/wa-10.1-9.png",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $x = t^4 - t + 1,\\; y = t^2$",
+        "kind": "choice",
+        "answer": "e",
+        "options": [
+          {
+            "id": "a",
+            "label": "I"
+          },
+          {
+            "id": "b",
+            "label": "II"
+          },
+          {
+            "id": "c",
+            "label": "III"
+          },
+          {
+            "id": "d",
+            "label": "IV"
+          },
+          {
+            "id": "e",
+            "label": "V"
+          },
+          {
+            "id": "f",
+            "label": "VI"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "label": "(b) $x = t^2 - 3t,\\; y = \\sqrt{t}$",
+        "kind": "choice",
+        "answer": "a",
+        "options": [
+          {
+            "id": "a",
+            "label": "I"
+          },
+          {
+            "id": "b",
+            "label": "II"
+          },
+          {
+            "id": "c",
+            "label": "III"
+          },
+          {
+            "id": "d",
+            "label": "IV"
+          },
+          {
+            "id": "e",
+            "label": "V"
+          },
+          {
+            "id": "f",
+            "label": "VI"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "label": "(c) $x = t^3 - 2t,\\; y = t^2 - t$",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "I"
+          },
+          {
+            "id": "b",
+            "label": "II"
+          },
+          {
+            "id": "c",
+            "label": "III"
+          },
+          {
+            "id": "d",
+            "label": "IV"
+          },
+          {
+            "id": "e",
+            "label": "V"
+          },
+          {
+            "id": "f",
+            "label": "VI"
+          }
+        ]
+      },
+      {
+        "id": "d",
+        "label": "(d) $x = \\cos(5t),\\; y = \\sin(2t)$",
+        "kind": "choice",
+        "answer": "f",
+        "options": [
+          {
+            "id": "a",
+            "label": "I"
+          },
+          {
+            "id": "b",
+            "label": "II"
+          },
+          {
+            "id": "c",
+            "label": "III"
+          },
+          {
+            "id": "d",
+            "label": "IV"
+          },
+          {
+            "id": "e",
+            "label": "V"
+          },
+          {
+            "id": "f",
+            "label": "VI"
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "label": "(e) $x = t + \\sin(4t),\\; y = t^2 + \\cos(3t)$",
+        "kind": "choice",
+        "answer": "d",
+        "options": [
+          {
+            "id": "a",
+            "label": "I"
+          },
+          {
+            "id": "b",
+            "label": "II"
+          },
+          {
+            "id": "c",
+            "label": "III"
+          },
+          {
+            "id": "d",
+            "label": "IV"
+          },
+          {
+            "id": "e",
+            "label": "V"
+          },
+          {
+            "id": "f",
+            "label": "VI"
+          }
+        ]
+      },
+      {
+        "id": "f",
+        "label": "(f) $x = t + \\sin(2t),\\; y = t + \\sin(3t)$",
+        "kind": "choice",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "label": "I"
+          },
+          {
+            "id": "b",
+            "label": "II"
+          },
+          {
+            "id": "c",
+            "label": "III"
+          },
+          {
+            "id": "d",
+            "label": "IV"
+          },
+          {
+            "id": "e",
+            "label": "V"
+          },
+          {
+            "id": "f",
+            "label": "VI"
+          }
+        ]
+      }
+    ],
+    "hint": "Use domain restrictions ($y \\ge 0$), symmetry, boundedness, and asymptotic behavior as $t \\to \\pm\\infty$.",
+    "solution": "(a) $y \\ge 0$ and $x > 0$ for all $t$, passing through $(1,0)$: V. (b) Domain $t \\ge 0$ gives $y \\ge 0$, starting at $(0,0)$ with $x < 0$ for $0 < t < 3$: I. (c) Unbounded with one self-intersection loop at $(1,1)$: II. (d) Bounded in $[-1,1]\\times[-1,1]$ (Lissajous): VI. (e) Symmetric about the $y$-axis with $y \\to +\\infty$: IV. (f) Oscillates along $y = x$ with loops: III."
+  },
+  {
+    "id": "wa-10.1-10",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.1 #10",
+    "conceptType": "parametric_circle_parametrization",
+    "prompt": "Find parametric equations $(x(t), y(t))$ and a parameter interval for the path of a particle moving along the circle $x^2 + (y - 2)^2 = 36$ in the manner described.",
+    "parts": [
+      {
+        "id": "a1",
+        "label": "(a) Once around clockwise, starting at $(6, 2)$ — parametrization",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(6\\cos(t), 2 - 6\\sin(t))",
+        "variables": [
+          "t"
+        ]
+      },
+      {
+        "id": "a2",
+        "label": "(a) Interval for $t$",
+        "kind": "interval",
+        "answer": "[0, 2\\pi]"
+      },
+      {
+        "id": "b1",
+        "label": "(b) Three times around counterclockwise, starting at $(6, 2)$ — parametrization",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(6\\cos(t), 2 + 6\\sin(t))",
+        "variables": [
+          "t"
+        ]
+      },
+      {
+        "id": "b2",
+        "label": "(b) Interval for $t$",
+        "kind": "interval",
+        "answer": "[0, 6\\pi]"
+      },
+      {
+        "id": "c1",
+        "label": "(c) Halfway around counterclockwise, starting at $(0, 8)$ — parametrization",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(6\\cos(t), 2 + 6\\sin(t))",
+        "variables": [
+          "t"
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "(c) Interval for $t$",
+        "kind": "interval",
+        "answer": "[\\frac{\\pi}{2}, \\frac{3\\pi}{2}]"
+      }
+    ],
+    "hint": "Use center $(0, 2)$ and radius $6$: $x = 6\\cos(t)$, $y = 2 \\pm 6\\sin(t)$.",
+    "solution": "(a) Clockwise from $(6, 2)$ uses $x = 6\\cos(t)$, $y = 2 - 6\\sin(t)$ on $[0, 2\\pi]$. (b) Counterclockwise three times uses $x = 6\\cos(t)$, $y = 2 + 6\\sin(t)$ on $[0, 6\\pi]$. (c) Starting at $(0, 8)$ corresponds to $t = \\frac{\\pi}{2}$ on $x = 6\\cos(t)$, $y = 2 + 6\\sin(t)$, so halfway around counterclockwise is $[\\frac{\\pi}{2}, \\frac{3\\pi}{2}]$."
+  },
+  {
+    "id": "wa-10.2-1",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #1",
+    "conceptType": "parametric_tangent_line",
+    "prompt": "Find an equation of the tangent line to the curve $x = \\sin(4t) + \\cos(t)$, $y = \\cos(4t) - \\sin(t)$ at $t = \\pi$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "equation",
+        "answer": "y = \\frac{1}{4}x + \\frac{5}{4}",
+        "variables": [
+          "x",
+          "y"
+        ]
+      }
+    ],
+    "hint": "Compute the point $(x(\\pi), y(\\pi))$ and slope $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$ at $t = \\pi$.",
+    "solution": "At $t = \\pi$, $x(\\pi) = -1$ and $y(\\pi) = 1$. Differentiating gives $x'(t) = 4\\cos(4t) - \\sin(t) \\implies x'(\\pi) = 4$ and $y'(t) = -4\\sin(4t) - \\cos(t) \\implies y'(\\pi) = 1$. Thus $\\frac{dy}{dx} = \\frac{1}{4}$, and the tangent line is $y - 1 = \\frac{1}{4}(x + 1)$, or $y = \\frac{1}{4}x + \\frac{5}{4}$."
+  },
+  {
+    "id": "wa-10.2-2",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #2",
+    "conceptType": "parametric_second_derivative_concavity",
+    "prompt": "For the parametric curve $x = e^t$, $y = t e^{-t}$, find $\\frac{dy}{dx}$, $\\frac{d^2 y}{dx^2}$, and the values of $t$ for which the curve is concave upward.",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "\\frac{dy}{dx} =",
+        "kind": "expression",
+        "answer": "e^{-2t} - t e^{-2t}",
+        "variables": [
+          "t"
+        ]
+      },
+      {
+        "id": "b",
+        "prefix": "\\frac{d^2y}{dx^2} =",
+        "kind": "expression",
+        "answer": "-3e^{-3t} + 2t e^{-3t}",
+        "variables": [
+          "t"
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Interval of $t$ where the curve is concave upward",
+        "kind": "interval",
+        "answer": "(\\frac{3}{2}, \\infty)"
+      }
+    ],
+    "hint": "Use $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(dy/dx)}{dx/dt}$, and solve $\\frac{d^2y}{dx^2} > 0$.",
+    "solution": "We have $\\frac{dx}{dt} = e^t$ and $\\frac{dy}{dt} = (1 - t)e^{-t}$, so $\\frac{dy}{dx} = (1 - t)e^{-2t} = e^{-2t} - t e^{-2t}$. Differentiating with respect to $t$ gives $(-3 + 2t)e^{-2t}$, and dividing by $e^t$ yields $\\frac{d^2y}{dx^2} = (2t - 3)e^{-3t}$. Since $e^{-3t} > 0$, $\\frac{d^2y}{dx^2} > 0$ on $(\\frac{3}{2}, \\infty)$."
+  },
+  {
+    "id": "wa-10.2-3",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #3",
+    "conceptType": "parametric_horizontal_vertical_tangents",
+    "prompt": "Find the points on the curve $x = t^3 - 3t$, $y = t^2 - 2$ where the tangent is horizontal or vertical.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Horizontal tangent",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(0, -2)",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Vertical tangent (smaller $x$-value)",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(-2, -1)",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "Vertical tangent (larger $x$-value)",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(2, -1)",
+        "variables": []
+      }
+    ],
+    "hint": "Set $y'(t) = 0$ (with $x'(t) \\ne 0$) for horizontal tangents and $x'(t) = 0$ (with $y'(t) \\ne 0$) for vertical tangents.",
+    "solution": "Here $x'(t) = 3t^2 - 3$ and $y'(t) = 2t$. Setting $y'(t) = 0$ gives $t = 0$ ($x'(0) = -3 \\ne 0$), yielding the horizontal tangent at $(0, -2)$. Setting $x'(t) = 0$ gives $t = \\pm 1$ ($y'(\\pm 1) = \\pm 2 \\ne 0$), yielding vertical tangents at $(-2, -1)$ for $t = 1$ and $(2, -1)$ for $t = -1$."
+  },
+  {
+    "id": "wa-10.2-4",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #4",
+    "conceptType": "parametric_area",
+    "prompt": "Find the area enclosed by the parametric curve $x = 8\\sin(t)$, $y = \\sin(t)\\cos(t)$, $0 \\le t \\le \\frac{\\pi}{2}$, and the $x$-axis.",
+    "diagram": "/diagrams/wa-10.2-4.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\frac{8}{3}",
+        "variables": []
+      }
+    ],
+    "hint": "Compute $\\int_0^{\\pi/2} y(t) x'(t)\\,dt$ since $x$ increases from $0$ to $8$ on $[0, \\frac{\\pi}{2}]$.",
+    "solution": "Since $x(0) = 0$ and $x(\\frac{\\pi}{2}) = 8$ with $y(t) \\ge 0$, the area is $A = \\int_0^{\\pi/2} y(t)x'(t)\\,dt = \\int_0^{\\pi/2} 8\\sin(t)\\cos^2(t)\\,dt = \\left[-\\frac{8}{3}\\cos^3(t)\\right]_0^{\\pi/2} = \\frac{8}{3}$."
+  },
+  {
+    "id": "wa-10.2-5",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #5",
+    "conceptType": "parametric_arc_length_vs_distance",
+    "prompt": "Consider a particle with position $x = 5\\sin^2(t)$, $y = 5\\cos^2(t)$ for $0 \\le t \\le 3\\pi$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Distance traveled by the particle",
+        "kind": "expression",
+        "answer": "30\\sqrt{2}",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Length $L$ of the curve",
+        "prefix": "L =",
+        "kind": "expression",
+        "answer": "5\\sqrt{2}",
+        "variables": []
+      }
+    ],
+    "hint": "Integrate the speed $\\sqrt{(x')^2 + (y')^2} = 5\\sqrt{2}|\\sin(2t)|$ for distance, and note that $x + y = 5$ ($0 \\le x \\le 5$) for curve length.",
+    "solution": "We have $x'(t) = 5\\sin(2t)$ and $y'(t) = -5\\sin(2t)$, so speed is $5\\sqrt{2}|\\sin(2t)|$. Distance traveled is $\\int_0^{3\\pi} 5\\sqrt{2}|\\sin(2t)|\\,dt = 6\\int_0^{\\pi/2} 5\\sqrt{2}\\sin(2t)\\,dt = 30\\sqrt{2}$. The trajectory is the line segment $x + y = 5$ from $(0, 5)$ to $(5, 0)$ (traversed 6 times), which has length $L = \\sqrt{5^2 + 5^2} = 5\\sqrt{2}$."
+  },
+  {
+    "id": "wa-10.2-6",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #6",
+    "conceptType": "parametric_speed",
+    "prompt": "The parametric equations $x = 4t - 6$, $y = 4t^2 - 6t + 8$ give the position (in meters) of a moving particle at time $t$ (in seconds). Find the speed (in m/s) at $t = 3$ (round to two decimal places).",
+    "parts": [
+      {
+        "id": "a",
+        "suffix": "\\text{ m/s}",
+        "kind": "numeric",
+        "answer": "18.44",
+        "tolerance": 0.001
+      }
+    ],
+    "hint": "Evaluate $\\sqrt{(x'(3))^2 + (y'(3))^2}$.",
+    "solution": "We have $x'(t) = 4$ and $y'(t) = 8t - 6$, so at $t = 3$, $x'(3) = 4$ and $y'(3) = 18$. Thus the speed is $\\sqrt{4^2 + 18^2} = \\sqrt{340} \\approx 18.44\\text{ m/s}$."
+  },
+  {
+    "id": "wa-10.2-7",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #7",
+    "conceptType": "parametric_surface_area_x_axis",
+    "prompt": "Consider the parametric curve $x = t\\sin(t)$, $y = t\\cos(t)$, $0 \\le t \\le \\frac{\\pi}{3}$, rotated about the $x$-axis.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Set up an integral for the surface area",
+        "kind": "integral_expr",
+        "answer": "\\int_{0}^{\\pi/3} 2\\pi t\\cos(t)\\sqrt{(t\\cos(t)+\\sin(t))^2+(\\cos(t)-t\\sin(t))^2}\\,dt",
+        "variables": [
+          "t"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Approximate the surface area to four decimal places",
+        "kind": "numeric",
+        "answer": "3.1003",
+        "tolerance": 0.001
+      }
+    ],
+    "hint": "Use $S = \\int_0^{\\pi/3} 2\\pi y(t)\\sqrt{(x'(t))^2 + (y'(t))^2}\\,dt$ and simplify $(x')^2 + (y')^2 = t^2 + 1$.",
+    "solution": "Here $x'(t) = t\\cos(t) + \\sin(t)$ and $y'(t) = \\cos(t) - t\\sin(t)$, so $(x')^2 + (y')^2 = t^2 + 1$. Rotating about the $x$-axis gives $S = \\int_0^{\\pi/3} 2\\pi t\\cos(t)\\sqrt{t^2 + 1}\\,dt \\approx 3.1003$."
+  },
+  {
+    "id": "wa-10.2-8",
+    "unit": 10,
+    "subunit": "10.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.2 #8",
+    "conceptType": "parametric_surface_area_y_axis",
+    "prompt": "Find the surface area generated by rotating the curve $x = e^t - t$, $y = 4e^{t/2}$, $0 \\le t \\le 6$, about the $y$-axis.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\pi(e^{12} - 8e^6 - 41)",
+        "variables": []
+      }
+    ],
+    "hint": "Notice that $(x'(t))^2 + (y'(t))^2 = (e^t - 1)^2 + 4e^t = (e^t + 1)^2$.",
+    "solution": "We have $x'(t) = e^t - 1$ and $y'(t) = 2e^{t/2}$, so $ds = \\sqrt{(e^t - 1)^2 + 4e^t}\\,dt = (e^t + 1)\\,dt$. Since $x > 0$ on $[0, 6]$, $S = 2\\pi\\int_0^6 (e^t - t)(e^t + 1)\\,dt = 2\\pi\\int_0^6 (e^{2t} + e^t - te^t - t)\\,dt = \\pi(e^{12} - 8e^6 - 41)$."
+  },
+  {
+    "id": "wa-10.3-1",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #1",
+    "conceptType": "polar_to_cartesian_point",
+    "prompt": "Find the Cartesian coordinates of each point whose polar coordinates $(r, \\theta)$ are given.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $\\left(8, \\frac{4\\pi}{3}\\right)$",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(-4, -4\\sqrt{3})",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "(b) $\\left(-8, \\frac{3\\pi}{4}\\right)$",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(4\\sqrt{2}, -4\\sqrt{2})",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "(c) $\\left(-7, -\\frac{\\pi}{3}\\right)$",
+        "prefix": "(x, y) =",
+        "kind": "tuple",
+        "answer": "(-\\frac{7}{2}, \\frac{7\\sqrt{3}}{2})",
+        "variables": []
+      }
+    ],
+    "hint": "Use $x = r\\cos(\\theta)$ and $y = r\\sin(\\theta)$.",
+    "solution": "(a) $(8\\cos\\frac{4\\pi}{3}, 8\\sin\\frac{4\\pi}{3}) = (-4, -4\\sqrt{3})$. (b) $(-8\\cos\\frac{3\\pi}{4}, -8\\sin\\frac{3\\pi}{4}) = (4\\sqrt{2}, -4\\sqrt{2})$. (c) $(-7\\cos(-\\frac{\\pi}{3}), -7\\sin(-\\frac{\\pi}{3})) = (-\\frac{7}{2}, \\frac{7\\sqrt{3}}{2})$."
+  },
+  {
+    "id": "wa-10.3-2",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #2",
+    "conceptType": "cartesian_to_polar_point",
+    "prompt": "Find the requested polar quantities and polar coordinates $(r, \\theta)$ with $0 \\le \\theta < 2\\pi$ for each given Cartesian point.",
+    "parts": [
+      {
+        "id": "a1",
+        "label": "(a) Point $(-8, 8)$: $r^2$",
+        "prefix": "r^2 =",
+        "kind": "numeric",
+        "answer": "128",
+        "tolerance": 0.001
+      },
+      {
+        "id": "a2",
+        "label": "(a) Point $(-8, 8)$: $\\tan(\\theta)$",
+        "prefix": "\\tan(\\theta) =",
+        "kind": "numeric",
+        "answer": "-1",
+        "tolerance": 0.001
+      },
+      {
+        "id": "a3",
+        "label": "(a)(i) Polar coordinates with $r > 0$ and $0 \\le \\theta < 2\\pi$",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(8\\sqrt{2}, \\frac{3\\pi}{4})",
+        "variables": []
+      },
+      {
+        "id": "a4",
+        "label": "(a)(ii) Polar coordinates with $r < 0$ and $0 \\le \\theta < 2\\pi$",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(-8\\sqrt{2}, \\frac{7\\pi}{4})",
+        "variables": []
+      },
+      {
+        "id": "b1",
+        "label": "(b) Point $(4, 4\\sqrt{3})$: $r^2$",
+        "prefix": "r^2 =",
+        "kind": "numeric",
+        "answer": "64",
+        "tolerance": 0.001
+      },
+      {
+        "id": "b2",
+        "label": "(b) Point $(4, 4\\sqrt{3})$: $\\tan(\\theta)$",
+        "prefix": "\\tan(\\theta) =",
+        "kind": "expression",
+        "answer": "\\sqrt{3}",
+        "variables": []
+      },
+      {
+        "id": "b3",
+        "label": "(b)(i) Polar coordinates with $r > 0$ and $0 \\le \\theta < 2\\pi$",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(8, \\frac{\\pi}{3})",
+        "variables": []
+      },
+      {
+        "id": "b4",
+        "label": "(b)(ii) Polar coordinates with $r < 0$ and $0 \\le \\theta < 2\\pi$",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(-8, \\frac{4\\pi}{3})",
+        "variables": []
+      }
+    ],
+    "hint": "Use $r^2 = x^2 + y^2$, $\\tan\\theta = \\frac{y}{x}$, quadrant check for $r > 0$, and add $\\pi$ (mod $2\\pi$) when flipping $r \\to -r$.",
+    "solution": "(a) For $(-8, 8)$ in QII: $r^2 = 128$, $\\tan\\theta = -1$, so $r > 0$ gives $(8\\sqrt{2}, \\frac{3\\pi}{4})$ and $r < 0$ gives $(-8\\sqrt{2}, \\frac{7\\pi}{4})$. (b) For $(4, 4\\sqrt{3})$ in QI: $r^2 = 64$, $\\tan\\theta = \\sqrt{3}$, so $r > 0$ gives $(8, \\frac{\\pi}{3})$ and $r < 0$ gives $(-8, \\frac{4\\pi}{3})$."
+  },
+  {
+    "id": "wa-10.3-3",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #3",
+    "conceptType": "polar_region_sketch",
+    "prompt": "Select the figure showing the region consisting of points whose polar coordinates satisfy $1 \\le r < 2$ and $\\frac{3\\pi}{4} \\le \\theta \\le \\frac{7\\pi}{4}$.",
+    "diagram": "/diagrams/wa-10.3-3.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "a",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "Check the inner radius ($r = 1$, solid), outer radius ($r = 2$, dashed), and angles from $\\frac{3\\pi}{4}$ counterclockwise to $\\frac{7\\pi}{4}$.",
+    "solution": "The condition $1 \\le r < 2$ forms an annulus with solid inner arc $r = 1$ and dashed outer arc $r = 2$, and $\\frac{3\\pi}{4} \\le \\theta \\le \\frac{7\\pi}{4}$ spans from QII through QIII to QIV, matching Figure A."
+  },
+  {
+    "id": "wa-10.3-4",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #4",
+    "conceptType": "polar_distance_formula",
+    "prompt": "Find a formula for the distance $d$ between the points with polar coordinates $(r_1, \\theta_1)$ and $(r_2, \\theta_2)$.",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "d =",
+        "kind": "expression",
+        "answer": "\\sqrt{(r_1\\sin(\\theta_1) - r_2\\sin(\\theta_2))^2 + (r_1\\cos(\\theta_1) - r_2\\cos(\\theta_2))^2}",
+        "variables": [
+          "r_1",
+          "r_2",
+          "\\theta_1",
+          "\\theta_2"
+        ]
+      }
+    ],
+    "hint": "Convert both points to Cartesian coordinates $(r_i\\cos\\theta_i, r_i\\sin\\theta_i)$ and apply the distance formula.",
+    "solution": "In Cartesian coordinates the points are $(r_1\\cos\\theta_1, r_1\\sin\\theta_1)$ and $(r_2\\cos\\theta_2, r_2\\sin\\theta_2)$, giving $d = \\sqrt{(r_1\\sin\\theta_1 - r_2\\sin\\theta_2)^2 + (r_1\\cos\\theta_1 - r_2\\cos\\theta_2)^2}$ (which simplifies via the Law of Cosines to $\\sqrt{r_1^2 + r_2^2 - 2r_1r_2\\cos(\\theta_1 - \\theta_2)}$)."
+  },
+  {
+    "id": "wa-10.3-5",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #5",
+    "conceptType": "polar_to_cartesian_equation",
+    "prompt": "Find a Cartesian equation for the polar curve $\\theta = \\frac{\\pi}{6}$ and identify the curve.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Cartesian equation",
+        "kind": "equation",
+        "answer": "y = \\frac{1}{\\sqrt{3}}x",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Identify the curve",
+        "kind": "choice",
+        "answer": "d",
+        "options": [
+          {
+            "id": "a",
+            "label": "hyperbola"
+          },
+          {
+            "id": "b",
+            "label": "circle"
+          },
+          {
+            "id": "c",
+            "label": "limaçon"
+          },
+          {
+            "id": "d",
+            "label": "line"
+          },
+          {
+            "id": "e",
+            "label": "ellipse"
+          }
+        ]
+      }
+    ],
+    "hint": "Take the tangent of both sides: $\\tan(\\theta) = \\frac{y}{x}$.",
+    "solution": "Taking tangents gives $\\frac{y}{x} = \\tan\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{\\sqrt{3}}$, so $y = \\frac{1}{\\sqrt{3}}x$, which is a line through the origin."
+  },
+  {
+    "id": "wa-10.3-6",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #6",
+    "conceptType": "polar_curve_from_cartesian_r_theta",
+    "prompt": "The given figure shows the graph of $r$ as a function of $\\theta$ in Cartesian coordinates. Select the corresponding polar curve.",
+    "diagram": "/diagrams/wa-10.3-6.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "Read the maximum and minimum values of $r$ at $\\theta = 0, \\frac{\\pi}{2}, \\pi, \\frac{3\\pi}{2}$.",
+    "solution": "From the $r$-vs-$\\theta$ graph, $r \\approx 0.4$ at $\\theta = 0, \\pi$ (along the $x$-axis) and $r = 2$ at $\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}$ (along the $y$-axis), which corresponds to Figure B."
+  },
+  {
+    "id": "wa-10.3-7",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #7",
+    "conceptType": "polar_cardioid_sketch",
+    "prompt": "Select the polar curve corresponding to $r = 1 - \\cos(\\theta)$.",
+    "diagram": "/diagrams/wa-10.3-7.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "Evaluate $r$ at $\\theta = 0, \\frac{\\pi}{2}, \\pi, \\frac{3\\pi}{2}$.",
+    "solution": "At $\\theta = 0$, $r = 0$; at $\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}$, $r = 1$; and at $\\theta = \\pi$, $r = 2$, giving a cardioid extending to $(-2, 0)$ along the negative $x$-axis (Figure B)."
+  },
+  {
+    "id": "wa-10.3-8",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #8",
+    "conceptType": "polar_limacon_sketch",
+    "prompt": "Select the polar curve corresponding to $r = 3 + 5\\cos(\\theta)$.",
+    "diagram": "/diagrams/wa-10.3-8.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "Check $r$ at $\\theta = 0$ and $\\theta = \\pi$ (where $r < 0$ creates an inner loop).",
+    "solution": "At $\\theta = 0$, $r = 8$ (point $(8, 0)$); at $\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}$, $r = 3$; and at $\\theta = \\pi$, $r = -2$, which plots at $(2, 0)$ as an inner loop along the positive $x$-axis (Figure B)."
+  },
+  {
+    "id": "wa-10.3-9",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #9",
+    "conceptType": "polar_rose_sketch",
+    "prompt": "Select the polar curve corresponding to $r = 4\\cos(2\\theta)$.",
+    "diagram": "/diagrams/wa-10.3-9.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "answer": "d",
+        "options": [
+          {
+            "id": "a",
+            "label": "Figure A"
+          },
+          {
+            "id": "b",
+            "label": "Figure B"
+          },
+          {
+            "id": "c",
+            "label": "Figure C"
+          },
+          {
+            "id": "d",
+            "label": "Figure D"
+          }
+        ]
+      }
+    ],
+    "hint": "For $r = a\\cos(n\\theta)$ with even $n = 2$, there are $2n = 4$ petals of length $a = 4$, starting along $\\theta = 0$.",
+    "solution": "The curve $r = 4\\cos(2\\theta)$ is a 4-leaved rose with petals of length $4$ along the coordinate axes ($\\theta = 0, \\frac{\\pi}{2}, \\pi, \\frac{3\\pi}{2}$), matching Figure D."
+  },
+  {
+    "id": "wa-10.3-10",
+    "unit": 10,
+    "subunit": "10.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.3 #10",
+    "conceptType": "polar_rotation_transformation",
+    "prompt": "Determine the direction of rotation about the origin relating each transformed polar graph to its base graph (for $\\alpha > 0$).",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$r = 1 + \\sin\\left(\\theta - \\frac{\\pi}{6}\\right)$ relative to $r = 1 + \\sin(\\theta)$ (by $\\frac{\\pi}{6}$)",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "clockwise"
+          },
+          {
+            "id": "b",
+            "label": "counterclockwise"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "label": "$r = 1 + \\sin\\left(\\theta - \\frac{\\pi}{3}\\right)$ relative to $r = 1 + \\sin(\\theta)$ (by $\\frac{\\pi}{3}$)",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "clockwise"
+          },
+          {
+            "id": "b",
+            "label": "counterclockwise"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "label": "In general, $r = f(\\theta - \\alpha)$ relative to $r = f(\\theta)$ (through $\\alpha > 0$)",
+        "kind": "choice",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "label": "clockwise"
+          },
+          {
+            "id": "b",
+            "label": "counterclockwise"
+          }
+        ]
+      }
+    ],
+    "hint": "Find what new angle $\\theta$ gives the same argument $\\theta - \\alpha$ that $\\theta_0$ gave in $f(\\theta_0)$.",
+    "solution": "To attain the same value $f(\\theta_0)$, the shifted curve needs $\\theta - \\alpha = \\theta_0$, i.e. $\\theta = \\theta_0 + \\alpha$. Increasing $\\theta$ by $\\alpha$ rotates every point counterclockwise about the origin by $\\alpha$."
+  },
+  {
+    "id": "wa-10.4-1",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #1",
+    "conceptType": "polar_sector_area",
+    "prompt": "Find the area of the region bounded by the polar curve $r = e^{\\theta}$ for $\\frac{3\\pi}{4} \\le \\theta \\le \\frac{3\\pi}{2}$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\frac{e^{3\\pi} - e^{3\\pi/2}}{4}",
+        "variables": []
+      }
+    ],
+    "hint": "Use $A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} r^2\\,d\\theta$.",
+    "solution": "The area is $A = \\frac{1}{2}\\int_{3\\pi/4}^{3\\pi/2} (e^{\\theta})^2\\,d\\theta = \\frac{1}{2}\\left[\\frac{e^{2\\theta}}{2}\\right]_{3\\pi/4}^{3\\pi/2} = \\frac{e^{3\\pi} - e^{3\\pi/2}}{4}$."
+  },
+  {
+    "id": "wa-10.4-2",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #2",
+    "conceptType": "polar_lemniscate_area",
+    "prompt": "Find the area of the shaded region for the lemniscate $r^2 = \\sin(2\\theta)$.",
+    "diagram": "/diagrams/wa-10.4-2.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\frac{1}{2}",
+        "variables": []
+      }
+    ],
+    "hint": "The shaded loop in the first quadrant spans $0 \\le \\theta \\le \\frac{\\pi}{2}$, and $r^2$ is already given.",
+    "solution": "On $[0, \\frac{\\pi}{2}]$, $\\sin(2\\theta) \\ge 0$, so the area of the shaded loop is $A = \\frac{1}{2}\\int_0^{\\pi/2} \\sin(2\\theta)\\,d\\theta = \\frac{1}{2}\\left[-\\frac{\\cos(2\\theta)}{2}\\right]_0^{\\pi/2} = \\frac{1}{4}(1 - (-1)) = \\frac{1}{2}$."
+  },
+  {
+    "id": "wa-10.4-3",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #3",
+    "conceptType": "polar_rose_loop_area",
+    "prompt": "Find the area of the region enclosed by one loop of the curve $r = 4\\sin(9\\theta)$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\frac{4\\pi}{9}",
+        "variables": []
+      }
+    ],
+    "hint": "One loop starts at $\\theta = 0$ and ends at the next zero $9\\theta = \\pi$.",
+    "solution": "One loop corresponds to $0 \\le \\theta \\le \\frac{\\pi}{9}$. Its area is $A = \\frac{1}{2}\\int_0^{\\pi/9} 16\\sin^2(9\\theta)\\,d\\theta = 4\\int_0^{\\pi/9} (1 - \\cos(18\\theta))\\,d\\theta = 4\\left(\\frac{\\pi}{9} - 0\\right) = \\frac{4\\pi}{9}$."
+  },
+  {
+    "id": "wa-10.4-4",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #4",
+    "conceptType": "polar_area_between_curves",
+    "prompt": "Find the area of the region that lies inside the first curve $r = 3\\cos(\\theta)$ and outside the second curve $r = 1 + \\cos(\\theta)$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\pi",
+        "variables": []
+      }
+    ],
+    "hint": "Find the intersection angles where $3\\cos(\\theta) = 1 + \\cos(\\theta)$ and integrate $\\frac{1}{2}(r_{\\text{outer}}^2 - r_{\\text{inner}}^2)$.",
+    "solution": "Setting $3\\cos\\theta = 1 + \\cos\\theta$ gives $\\cos\\theta = \\frac{1}{2}$, so $\\theta = \\pm\\frac{\\pi}{3}$. Using symmetry, $A = 2\\cdot\\frac{1}{2}\\int_0^{\\pi/3} \\left[(3\\cos\\theta)^2 - (1 + \\cos\\theta)^2\\right]d\\theta = \\int_0^{\\pi/3} (8\\cos^2\\theta - 2\\cos\\theta - 1)\\,d\\theta = \\left[3\\theta + 2\\sin(2\\theta) - 2\\sin\\theta\\right]_0^{\\pi/3} = \\pi$."
+  },
+  {
+    "id": "wa-10.4-5",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #5",
+    "conceptType": "polar_shared_area",
+    "prompt": "Find the area of the region that lies inside both curves $r = \\sin(2\\theta)$ and $r = \\cos(2\\theta)$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\frac{\\pi}{2} - 1",
+        "variables": []
+      }
+    ],
+    "hint": "There are 8 identical overlapping regions; in $[0, \\frac{\\pi}{4}]$, the boundary switches from $r = \\sin(2\\theta)$ to $r = \\cos(2\\theta)$ at $\\theta = \\frac{\\pi}{8}$.",
+    "solution": "Each of the 4 petals of $r = \\sin(2\\theta)$ overlaps two petals of $r = \\cos(2\\theta)$, giving 8 symmetric overlap regions. On $[0, \\frac{\\pi}{8}]$, $\\sin(2\\theta) \\le \\cos(2\\theta)$, so by symmetry $A = 16\\cdot\\frac{1}{2}\\int_0^{\\pi/8} \\sin^2(2\\theta)\\,d\\theta = 4\\int_0^{\\pi/8}(1 - \\cos(4\\theta))\\,d\\theta = 4\\left(\\frac{\\pi}{8} - \\frac{1}{4}\\right) = \\frac{\\pi}{2} - 1$."
+  },
+  {
+    "id": "wa-10.4-6",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #6",
+    "conceptType": "polar_curve_intersections",
+    "prompt": "Find all points of intersection of $r = 1 + \\cos(\\theta)$ and $r = 1 - \\sin(\\theta)$ assuming $0 \\le \\theta < 2\\pi$ and $r \\ge 0$, ordered from smallest to largest $\\theta$. (Enter `Pole` in the first part if an intersection occurs at the pole.)",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Pole intersection (if any)",
+        "kind": "expression",
+        "answer": "Pole",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "First non-pole intersection (smaller $\\theta$)",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(1 - \\frac{\\sqrt{2}}{2}, \\frac{3\\pi}{4})",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "Second non-pole intersection (larger $\\theta$)",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(1 + \\frac{\\sqrt{2}}{2}, \\frac{7\\pi}{4})",
+        "variables": []
+      }
+    ],
+    "hint": "Check $r = 0$ on each curve separately, then solve $1 + \\cos(\\theta) = 1 - \\sin(\\theta)$ on $[0, 2\\pi)$.",
+    "solution": "Both curves pass through the pole ($r = 0$ at $\\theta = \\pi$ for the first, $\\theta = \\frac{\\pi}{2}$ for the second). Setting $1 + \\cos\\theta = 1 - \\sin\\theta$ gives $\\tan\\theta = -1$, so $\\theta = \\frac{3\\pi}{4}$ (with $r = 1 - \\frac{\\sqrt{2}}{2}$) and $\\theta = \\frac{7\\pi}{4}$ (with $r = 1 + \\frac{\\sqrt{2}}{2}$)."
+  },
+  {
+    "id": "wa-10.4-7",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #7",
+    "conceptType": "polar_shaded_region_area",
+    "prompt": "Find the area of the shaded region lying inside $r = 1 + \\cos(\\theta)$ and outside $r = 3\\cos(\\theta)$ in the upper half-plane.",
+    "diagram": "/diagrams/wa-10.4-7.png",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\frac{\\pi}{8}",
+        "variables": []
+      }
+    ],
+    "hint": "Split the integral at $\\theta = \\frac{\\pi}{2}$: on $[\\frac{\\pi}{3}, \\frac{\\pi}{2}]$ the region lies between both curves, and on $[\\frac{\\pi}{2}, \\pi]$ it lies solely inside $r = 1 + \\cos(\\theta)$.",
+    "solution": "The curves intersect in QI at $\\theta = \\frac{\\pi}{3}$, and the circle $r = 3\\cos\\theta$ reaches the pole at $\\theta = \\frac{\\pi}{2}$. Thus $A = \\frac{1}{2}\\int_{\\pi/3}^{\\pi/2}\\left[(1+\\cos\\theta)^2 - 9\\cos^2\\theta\\right]d\\theta + \\frac{1}{2}\\int_{\\pi/2}^{\\pi}(1+\\cos\\theta)^2\\,d\\theta = \\frac{\\pi}{8}$."
+  },
+  {
+    "id": "wa-10.4-8",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #8",
+    "conceptType": "polar_arc_length",
+    "prompt": "Find the exact length of the polar curve $r = 5\\cos(\\theta)$, $0 \\le \\theta \\le \\pi$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "5\\pi",
+        "variables": []
+      }
+    ],
+    "hint": "Use $L = \\int_0^{\\pi} \\sqrt{r^2 + (dr/d\\theta)^2}\\,d\\theta$.",
+    "solution": "With $\\frac{dr}{d\\theta} = -5\\sin(\\theta)$, we get $\\sqrt{r^2 + (r')^2} = \\sqrt{25\\cos^2\\theta + 25\\sin^2\\theta} = 5$. Integrating over $[0, \\pi]$ gives $L = \\int_0^{\\pi} 5\\,d\\theta = 5\\pi$."
+  },
+  {
+    "id": "wa-10.4-9",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #9",
+    "conceptType": "polar_tangent_slope",
+    "prompt": "Find the slope of the tangent line to the polar curve $r = \\sin(\\theta) + 3\\cos(\\theta)$ at $\\theta = \\frac{\\pi}{2}$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "numeric",
+        "answer": "3",
+        "tolerance": 0.001
+      }
+    ],
+    "hint": "Use $\\frac{dy}{dx} = \\frac{r'\\sin\\theta + r\\cos\\theta}{r'\\cos\\theta - r\\sin\\theta}$ at $\\theta = \\frac{\\pi}{2}$.",
+    "solution": "At $\\theta = \\frac{\\pi}{2}$, $r = 1$ and $r'(\\theta) = \\cos\\theta - 3\\sin\\theta$ gives $r'(\\frac{\\pi}{2}) = -3$. Therefore $\\frac{dy}{dx} = \\frac{(-3)(1) + (1)(0)}{(-3)(0) - (1)(1)} = \\frac{-3}{-1} = 3$."
+  },
+  {
+    "id": "wa-10.4-10",
+    "unit": 10,
+    "subunit": "10.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 10.4 #10",
+    "conceptType": "polar_horizontal_vertical_tangents",
+    "prompt": "Find the points $(r, \\theta)$ on the curve $r = 1 + \\cos(\\theta)$, $0 \\le \\theta < 2\\pi$, where the tangent line is horizontal or vertical. (Order each list from smallest to largest $r$, then smallest to largest $\\theta$.)",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Horizontal tangent 1",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(0, \\pi)",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Horizontal tangent 2",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(\\frac{3}{2}, \\frac{\\pi}{3})",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "Horizontal tangent 3",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(\\frac{3}{2}, \\frac{5\\pi}{3})",
+        "variables": []
+      },
+      {
+        "id": "d",
+        "label": "Vertical tangent 1",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(\\frac{1}{2}, \\frac{2\\pi}{3})",
+        "variables": []
+      },
+      {
+        "id": "e",
+        "label": "Vertical tangent 2",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(\\frac{1}{2}, \\frac{4\\pi}{3})",
+        "variables": []
+      },
+      {
+        "id": "f",
+        "label": "Vertical tangent 3",
+        "prefix": "(r, \\theta) =",
+        "kind": "tuple",
+        "answer": "(2, 0)",
+        "variables": []
+      }
+    ],
+    "hint": "Compute $\\frac{dx}{d\\theta} = -\\sin\\theta(1 + 2\\cos\\theta)$ and $\\frac{dy}{d\\theta} = (2\\cos\\theta - 1)(\\cos\\theta + 1)$, and take the limit as $\\theta \\to \\pi$ at the cusp.",
+    "solution": "Setting $\\frac{dy}{d\\theta} = (2\\cos\\theta - 1)(\\cos\\theta + 1) = 0$ gives $\\theta = \\frac{\\pi}{3}, \\frac{5\\pi}{3}$ ($r = \\frac{3}{2}$) and $\\theta = \\pi$ ($r = 0$, where $\\lim_{\\theta\\to\\pi}\\frac{dy}{dx} = 0$, so the cusp has a horizontal tangent). Setting $\\frac{dx}{d\\theta} = -\\sin\\theta(1 + 2\\cos\\theta) = 0$ with $\\frac{dy}{d\\theta} \\ne 0$ gives $\\theta = 0$ ($r = 2$) and $\\theta = \\frac{2\\pi}{3}, \\frac{4\\pi}{3}$ ($r = \\frac{1}{2}$)."
+  }
+]

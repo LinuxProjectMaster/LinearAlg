@@ -1,0 +1,2029 @@
+[
+  {
+    "id": "wa-11.1-1",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #1",
+    "conceptType": "sequence_general_term",
+    "prompt": "Find a formula for the general term $a_n$ of the sequence, assuming the pattern continues (with $n$ beginning at $1$): $$\\left\\{\\frac{1}{3}, \\frac{1}{6}, \\frac{1}{9}, \\frac{1}{12}, \\frac{1}{15}, \\ldots\\right\\}$$",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "a_n =",
+        "kind": "expression",
+        "answer": "\\frac{1}{3n}",
+        "variables": [
+          "n"
+        ]
+      }
+    ],
+    "hint": "Notice that each denominator is a multiple of $3$.",
+    "solution": "The numerators are all $1$, and the denominators are $3(1), 3(2), 3(3), 3(4), 3(5), \\ldots$, so $a_n = \\frac{1}{3n}$."
+  },
+  {
+    "id": "wa-11.1-2",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #2",
+    "conceptType": "sequence_general_term",
+    "prompt": "Find a formula for the general term $a_n$ of the sequence, assuming the pattern continues (with $n$ beginning at $1$): $$\\left\\{\\frac{1}{3}, -\\frac{4}{4}, \\frac{9}{5}, -\\frac{16}{6}, \\frac{25}{7}, \\ldots\\right\\}$$",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "a_n =",
+        "kind": "expression",
+        "answer": "\\frac{(-1)^{n+1} n^2}{n + 2}",
+        "variables": [
+          "n"
+        ]
+      }
+    ],
+    "hint": "Track the alternating sign, the perfect squares in the numerator, and the linear pattern in the denominator.",
+    "solution": "The signs alternate starting with $+$ at $n=1$, giving $(-1)^{n+1}$. The numerator magnitudes are $1^2, 2^2, 3^2, 4^2, 5^2, \\ldots = n^2$, and the denominators are $3, 4, 5, 6, 7, \\ldots = n+2$. Thus $a_n = \\frac{(-1)^{n+1} n^2}{n+2}$."
+  },
+  {
+    "id": "wa-11.1-3",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #3",
+    "conceptType": "sequence_limit",
+    "prompt": "Determine whether the sequence $a_n = \\frac{n^4}{n^3 - 5n}$ converges or diverges.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Divide numerator and denominator by the highest power of $n$ in the denominator ($n^3$).",
+    "solution": "Dividing top and bottom by $n^3$ gives $\\lim_{n\\to\\infty} \\frac{n}{1 - 5/n^2} = \\infty$, so the sequence diverges."
+  },
+  {
+    "id": "wa-11.1-4",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #4",
+    "conceptType": "sequence_limit",
+    "prompt": "Determine whether the sequence $a_n = \\frac{8\\sqrt{n}}{\\sqrt{n} + 2}$ converges or diverges. If it converges, find the limit.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Limit",
+        "prefix": "\\lim_{n \\to \\infty} a_n =",
+        "kind": "expression",
+        "answer": "8",
+        "variables": []
+      }
+    ],
+    "hint": "Divide numerator and denominator by $\\sqrt{n}$.",
+    "solution": "$\\lim_{n\\to\\infty} \\frac{8\\sqrt{n}}{\\sqrt{n}+2} = \\lim_{n\\to\\infty} \\frac{8}{1 + 2/\\sqrt{n}} = \\frac{8}{1 + 0} = 8$, so the sequence converges to $8$."
+  },
+  {
+    "id": "wa-11.1-5",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #5",
+    "conceptType": "sequence_limit_squeeze",
+    "prompt": "Determine whether the sequence $a_n = \\frac{(-1)^n}{6\\sqrt{n}}$ converges or diverges. If it converges, find the limit.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Limit",
+        "prefix": "\\lim_{n \\to \\infty} a_n =",
+        "kind": "expression",
+        "answer": "0",
+        "variables": []
+      }
+    ],
+    "hint": "Use the Squeeze Theorem or the fact that $\\lim_{n\\to\\infty} |a_n| = 0 \\implies \\lim_{n\\to\\infty} a_n = 0$.",
+    "solution": "Since $|a_n| = \\frac{1}{6\\sqrt{n}} \\to 0$ as $n \\to \\infty$, we have $-\\frac{1}{6\\sqrt{n}} \\le a_n \\le \\frac{1}{6\\sqrt{n}}$, so by the Squeeze Theorem $\\lim_{n\\to\\infty} a_n = 0$."
+  },
+  {
+    "id": "wa-11.1-6",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #6",
+    "conceptType": "sequence_limit_factorial",
+    "prompt": "Determine whether the sequence $\\left\\{\\frac{(7n - 1)!}{(7n + 1)!}\\right\\}$ converges or diverges. If it converges, find the limit.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Limit",
+        "prefix": "\\lim_{n \\to \\infty} a_n =",
+        "kind": "expression",
+        "answer": "0",
+        "variables": []
+      }
+    ],
+    "hint": "Simplify $(7n+1)! = (7n+1)(7n)(7n-1)!$.",
+    "solution": "$\\frac{(7n-1)!}{(7n+1)!} = \\frac{1}{7n(7n+1)} \\to 0$ as $n \\to \\infty$, so the sequence converges to $0$."
+  },
+  {
+    "id": "wa-11.1-7",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #7",
+    "conceptType": "sequence_limit_lhopital",
+    "prompt": "Determine whether the sequence $\\left\\{n^2 e^{-7n}\\right\\}$ converges or diverges. If it converges, find the limit.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Limit",
+        "prefix": "\\lim_{n \\to \\infty} a_n =",
+        "kind": "expression",
+        "answer": "0",
+        "variables": []
+      }
+    ],
+    "hint": "Rewrite as $\\frac{n^2}{e^{7n}}$ and apply L'Hôpital's Rule to the corresponding function of $x$.",
+    "solution": "Using L'Hôpital's Rule twice on $\\frac{x^2}{e^{7x}}$: $\\lim_{x\\to\\infty} \\frac{x^2}{e^{7x}} = \\lim_{x\\to\\infty} \\frac{2x}{7e^{7x}} = \\lim_{x\\to\\infty} \\frac{2}{49e^{7x}} = 0$. Thus $\\lim_{n\\to\\infty} n^2 e^{-7n} = 0$."
+  },
+  {
+    "id": "wa-11.1-8",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #8",
+    "conceptType": "sequence_limit_squeeze",
+    "prompt": "Determine whether the sequence $a_n = \\frac{\\cos^2(n)}{6^n}$ converges or diverges. If it converges, find the limit.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Limit",
+        "prefix": "\\lim_{n \\to \\infty} a_n =",
+        "kind": "expression",
+        "answer": "0",
+        "variables": []
+      }
+    ],
+    "hint": "Bound $\\cos^2(n)$ between $0$ and $1$, then apply the Squeeze Theorem.",
+    "solution": "Since $0 \\le \\cos^2(n) \\le 1$, we have $0 \\le \\frac{\\cos^2(n)}{6^n} \\le \\frac{1}{6^n}$. Because $\\lim_{n\\to\\infty} \\frac{1}{6^n} = 0$, the Squeeze Theorem gives $\\lim_{n\\to\\infty} a_n = 0$."
+  },
+  {
+    "id": "wa-11.1-9",
+    "unit": 11,
+    "subunit": "11.1",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.1 #9",
+    "conceptType": "sequence_limit_composition",
+    "prompt": "Determine whether the sequence $a_n = \\arctan(\\ln(n))$ converges or diverges. If it converges, find the limit.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Limit",
+        "prefix": "\\lim_{n \\to \\infty} a_n =",
+        "kind": "expression",
+        "answer": "\\frac{\\pi}{2}",
+        "variables": []
+      }
+    ],
+    "hint": "As $n \\to \\infty$, $\\ln(n) \\to \\infty$; recall $\\lim_{t\\to\\infty} \\arctan(t)$.",
+    "solution": "As $n \\to \\infty$, $\\ln(n) \\to \\infty$, and since $\\lim_{t\\to\\infty} \\arctan(t) = \\frac{\\pi}{2}$, the sequence converges to $\\frac{\\pi}{2}$."
+  },
+  {
+    "id": "wa-11.2-1",
+    "unit": 11,
+    "subunit": "11.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.2 #1",
+    "conceptType": "series_partial_sums",
+    "prompt": "Calculate the sum of the series $\\sum_{n=1}^{\\infty} a_n$ whose partial sums are given by $$s_n = \\frac{n^2 - 1}{6n^2 + 1}.$$",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "\\sum_{n=1}^{\\infty} a_n =",
+        "kind": "expression",
+        "answer": "\\frac{1}{6}",
+        "variables": []
+      }
+    ],
+    "hint": "The sum of a series is $\\lim_{n\\to\\infty} s_n$, the limit of its partial sums.",
+    "solution": "$\\sum_{n=1}^{\\infty} a_n = \\lim_{n\\to\\infty} s_n = \\lim_{n\\to\\infty} \\frac{n^2 - 1}{6n^2 + 1} = \\lim_{n\\to\\infty} \\frac{1 - 1/n^2}{6 + 1/n^2} = \\frac{1}{6}$."
+  },
+  {
+    "id": "wa-11.2-2",
+    "unit": 11,
+    "subunit": "11.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.2 #2",
+    "conceptType": "geometric_series",
+    "prompt": "Consider the geometric series $2 + 0.5 + 0.125 + 0.03125 + \\cdots$. Determine whether it is convergent or divergent, and if it is convergent, find its sum.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Sum",
+        "kind": "expression",
+        "answer": "\\frac{8}{3}",
+        "variables": []
+      }
+    ],
+    "hint": "Identify the first term $a$ and common ratio $r$; if $|r| < 1$, the sum is $\\frac{a}{1-r}$.",
+    "solution": "Here $a = 2$ and $r = \\frac{0.5}{2} = \\frac{1}{4}$. Since $|r| = \\frac{1}{4} < 1$, the series converges to $\\frac{a}{1 - r} = \\frac{2}{1 - 1/4} = \\frac{8}{3}$."
+  },
+  {
+    "id": "wa-11.2-3",
+    "unit": 11,
+    "subunit": "11.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.2 #3",
+    "conceptType": "geometric_series",
+    "prompt": "Determine whether the geometric series $\\sum_{n=1}^{\\infty} \\frac{(-5)^{n-1}}{7^n}$ is convergent or divergent. If it is convergent, find its sum.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Sum",
+        "kind": "expression",
+        "answer": "\\frac{1}{12}",
+        "variables": []
+      }
+    ],
+    "hint": "Rewrite the general term as $\\frac{1}{7}\\left(-\\frac{5}{7}\\right)^{n-1}$ to read off $a$ and $r$.",
+    "solution": "We have $\\sum_{n=1}^{\\infty} \\frac{1}{7}\\left(-\\frac{5}{7}\\right)^{n-1}$, a geometric series with $a = \\frac{1}{7}$ and $r = -\\frac{5}{7}$. Since $|r| = \\frac{5}{7} < 1$, it converges to $\\frac{1/7}{1 - (-5/7)} = \\frac{1/7}{12/7} = \\frac{1}{12}$."
+  },
+  {
+    "id": "wa-11.2-4",
+    "unit": 11,
+    "subunit": "11.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.2 #4",
+    "conceptType": "geometric_series",
+    "prompt": "Determine whether the series $\\sum_{k=1}^{\\infty} (\\sin(400))^k$ is convergent or divergent. If it is convergent, find its sum.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Convergence",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "b",
+        "label": "Sum",
+        "kind": "expression",
+        "answer": "\\frac{\\sin(400)}{1 - \\sin(400)}",
+        "variables": []
+      }
+    ],
+    "hint": "This is a geometric series with $r = \\sin(400)$; check whether $|\\sin(400)| < 1$ (since $400$ is not an odd multiple of $\\frac{\\pi}{2}$).",
+    "solution": "Because $400$ radians is not an odd multiple of $\\frac{\\pi}{2}$, $|r| = |\\sin(400)| < 1$. The first term ($k=1$) is $a = \\sin(400)$, so the series converges to $\\frac{\\sin(400)}{1 - \\sin(400)}$."
+  },
+  {
+    "id": "wa-11.2-5",
+    "unit": 11,
+    "subunit": "11.2",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.2 #5",
+    "conceptType": "divergence_test",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\ln\\left(\\frac{n^2 + 2}{3n^2 + 8}\\right)$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Check the Test for Divergence by computing $\\lim_{n\\to\\infty} a_n$.",
+    "solution": "$\\lim_{n\\to\\infty} \\ln\\left(\\frac{n^2+2}{3n^2+8}\\right) = \\ln\\left(\\frac{1}{3}\\right) \\ne 0$. By the Test for Divergence, the series diverges."
+  },
+  {
+    "id": "wa-11.3-1",
+    "unit": 11,
+    "subunit": "11.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.3 #1",
+    "conceptType": "p_series_test",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{1}{n^{\\sqrt{2}}}$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Compare the exponent $p$ to $1$ using the $p$-series test.",
+    "solution": "This is a $p$-series with $p = \\sqrt{2} \\approx 1.414 > 1$, so it is convergent."
+  },
+  {
+    "id": "wa-11.3-2",
+    "unit": 11,
+    "subunit": "11.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.3 #2",
+    "conceptType": "p_series_test",
+    "prompt": "Determine whether the series $\\sum_{n=3}^{\\infty} n^{-0.9999}$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Rewrite $n^{-0.9999}$ as $\\frac{1}{n^{0.9999}}$ and apply the $p$-series test.",
+    "solution": "Rewriting as $\\sum_{n=3}^{\\infty} \\frac{1}{n^{0.9999}}$, this is a $p$-series (ignoring the first two terms) with $p = 0.9999 \\le 1$, so it is divergent."
+  },
+  {
+    "id": "wa-11.3-3",
+    "unit": 11,
+    "subunit": "11.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.3 #3",
+    "conceptType": "p_series_test",
+    "prompt": "Determine whether the series $1 + \\frac{1}{2\\sqrt{2}} + \\frac{1}{3\\sqrt{3}} + \\frac{1}{4\\sqrt{4}} + \\frac{1}{5\\sqrt{5}} + \\cdots$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Write the $n$-th term as $\\frac{1}{n\\sqrt{n}} = \\frac{1}{n^{3/2}}$.",
+    "solution": "The series is $\\sum_{n=1}^{\\infty} \\frac{1}{n\\sqrt{n}} = \\sum_{n=1}^{\\infty} \\frac{1}{n^{3/2}}$, which is a $p$-series with $p = \\frac{3}{2} > 1$. Therefore, it is convergent."
+  },
+  {
+    "id": "wa-11.3-4",
+    "unit": 11,
+    "subunit": "11.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.3 #4",
+    "conceptType": "integral_test",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{3\\sqrt{n}}{1 + 3n^{3/2}}$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Apply the Integral Test to $f(x) = \\frac{3\\sqrt{x}}{1 + 3x^{3/2}}$ with substitution $u = 1 + 3x^{3/2}$.",
+    "solution": "Let $f(x) = \\frac{3x^{1/2}}{1+3x^{3/2}}$, which is continuous, positive, and decreasing for $x \\ge 1$. Substituting $u = 1 + 3x^{3/2}$ ($du = \\frac{9}{2}x^{1/2}\\,dx$), $\\int_1^{\\infty} \\frac{3x^{1/2}}{1+3x^{3/2}}\\,dx = \\frac{2}{3}\\left[\\ln(1+3x^{3/2})\\right]_1^{\\infty} = \\infty$. By the Integral Test, the series is divergent."
+  },
+  {
+    "id": "wa-11.3-5",
+    "unit": 11,
+    "subunit": "11.3",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.3 #5",
+    "conceptType": "integral_test_parameter",
+    "prompt": "Find the values of $p$ for which the series $\\sum_{n=2}^{\\infty} \\frac{5}{n(\\ln(n))^p}$ is convergent. (Write your answer as an inequality.)",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "equation",
+        "answer": "p > 1",
+        "variables": [
+          "p"
+        ]
+      }
+    ],
+    "hint": "Apply the Integral Test with $u = \\ln(x)$ and compare to $\\int_{\\ln 2}^{\\infty} u^{-p}\\,du$.",
+    "solution": "For $x \\ge 2$, $f(x) = \\frac{5}{x(\\ln x)^p}$ is positive, continuous, and (for $p \\ge 0$) decreasing. Substituting $u = \\ln x$, $\\int_2^{\\infty} \\frac{5}{x(\\ln x)^p}\\,dx = 5\\int_{\\ln 2}^{\\infty} u^{-p}\\,du$, which converges if and only if $p > 1$."
+  },
+  {
+    "id": "wa-11.4-1",
+    "unit": 11,
+    "subunit": "11.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.4 #1",
+    "conceptType": "comparison_test_concept",
+    "prompt": "Suppose $\\sum a_n$ and $\\sum b_n$ are series with positive terms and $\\sum b_n$ is known to be divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "If $a_n > b_n$ for all $n$, what can you say about $\\sum a_n$? Why?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "a",
+            "label": "$\\sum a_n$ converges by the Comparison Test."
+          },
+          {
+            "id": "b",
+            "label": "$\\sum a_n$ diverges by the Comparison Test."
+          },
+          {
+            "id": "c",
+            "label": "$\\sum a_n$ converges if and only if $n \\cdot a_n \\ge b_n$."
+          },
+          {
+            "id": "d",
+            "label": "We cannot say anything about $\\sum a_n$."
+          },
+          {
+            "id": "e",
+            "label": "$\\sum a_n$ converges if and only if $2a_n \\ge b_n$."
+          }
+        ],
+        "answer": "b"
+      },
+      {
+        "id": "b",
+        "label": "If $a_n < b_n$ for all $n$, what can you say about $\\sum a_n$? Why?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "a",
+            "label": "$\\sum a_n$ converges by the Comparison Test."
+          },
+          {
+            "id": "b",
+            "label": "$\\sum a_n$ converges if and only if $a_n \\le \\frac{b_n}{4}$."
+          },
+          {
+            "id": "c",
+            "label": "$\\sum a_n$ diverges by the Comparison Test."
+          },
+          {
+            "id": "d",
+            "label": "We cannot say anything about $\\sum a_n$."
+          },
+          {
+            "id": "e",
+            "label": "$\\sum a_n$ converges if and only if $a_n \\le \\frac{b_n}{n}$."
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Being larger than a divergent positive series forces divergence; being smaller than a divergent series is inconclusive.",
+    "solution": "(a) Since $a_n > b_n > 0$ and $\\sum b_n$ diverges, $\\sum a_n$ also diverges by the Direct Comparison Test. (b) Being termwise smaller than a divergent series ($0 < a_n < b_n$) gives no conclusion—$\\sum a_n$ could either converge or diverge."
+  },
+  {
+    "id": "wa-11.4-2",
+    "unit": 11,
+    "subunit": "11.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.4 #2",
+    "conceptType": "direct_comparison_test",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{1}{n^6 + 8}$ converges or diverges.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Compare directly with $\\sum_{n=1}^{\\infty} \\frac{1}{n^6}$.",
+    "solution": "For all $n \\ge 1$, $0 < \\frac{1}{n^6 + 8} < \\frac{1}{n^6}$. Since $\\sum_{n=1}^{\\infty} \\frac{1}{n^6}$ is a convergent $p$-series ($p = 6 > 1$), the given series converges by the Comparison Test."
+  },
+  {
+    "id": "wa-11.4-3",
+    "unit": 11,
+    "subunit": "11.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.4 #3",
+    "conceptType": "comparison_test",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{n + 1}{n\\sqrt{n}}$ converges or diverges.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Compare with $\\sum_{n=1}^{\\infty} \\frac{1}{\\sqrt{n}}$.",
+    "solution": "Since $\\frac{n+1}{n\\sqrt{n}} > \\frac{n}{n\\sqrt{n}} = \\frac{1}{\\sqrt{n}}$ and $\\sum_{n=1}^{\\infty} \\frac{1}{n^{1/2}}$ diverges ($p = \\frac{1}{2} \\le 1$), the series diverges by the Comparison Test."
+  },
+  {
+    "id": "wa-11.4-4",
+    "unit": 11,
+    "subunit": "11.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.4 #4",
+    "conceptType": "direct_comparison_test",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{7^n}{4 + 11^n}$ converges or diverges.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Compare directly with the geometric series $\\sum_{n=1}^{\\infty} \\left(\\frac{7}{11}\\right)^n$.",
+    "solution": "For $n \\ge 1$, $0 < \\frac{7^n}{4 + 11^n} < \\left(\\frac{7}{11}\\right)^n$. Since $\\sum_{n=1}^{\\infty} \\left(\\frac{7}{11}\\right)^n$ is a convergent geometric series ($|r| = \\frac{7}{11} < 1$), the series converges by the Comparison Test."
+  },
+  {
+    "id": "wa-11.4-5",
+    "unit": 11,
+    "subunit": "11.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.4 #5",
+    "conceptType": "direct_comparison_test",
+    "prompt": "Determine whether the series $\\sum_{n=2}^{\\infty} \\frac{1}{\\ln(n)}$ converges or diverges.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Use $\\ln(n) < n$ for $n \\ge 2$ to compare with the harmonic series.",
+    "solution": "For $n \\ge 2$, $0 < \\ln(n) < n$, so $\\frac{1}{\\ln(n)} > \\frac{1}{n}$. Since the harmonic series $\\sum_{n=2}^{\\infty} \\frac{1}{n}$ diverges, $\\sum_{n=2}^{\\infty} \\frac{1}{\\ln(n)}$ diverges by the Comparison Test."
+  },
+  {
+    "id": "wa-11.4-6",
+    "unit": 11,
+    "subunit": "11.4",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.4 #6",
+    "conceptType": "limit_comparison_test",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{\\sqrt{1 + n}}{4 + n}$ converges or diverges.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Converges"
+          },
+          {
+            "id": "d",
+            "label": "Diverges"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Use the Limit Comparison Test with $b_n = \\frac{\\sqrt{n}}{n} = \\frac{1}{\\sqrt{n}}$.",
+    "solution": "Using the Limit Comparison Test with $b_n = \\frac{1}{\\sqrt{n}}$: $\\lim_{n\\to\\infty} \\frac{\\sqrt{1+n}/(4+n)}{1/\\sqrt{n}} = \\lim_{n\\to\\infty} \\frac{\\sqrt{n^2+n}}{4+n} = 1 > 0$. Since $\\sum \\frac{1}{n^{1/2}}$ diverges ($p = \\frac{1}{2} \\le 1$), the given series diverges."
+  },
+  {
+    "id": "wa-11.5-1",
+    "unit": 11,
+    "subunit": "11.5",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.5 #1",
+    "conceptType": "absolute_conditional_convergence_concept",
+    "prompt": "Answer the following questions about absolute and conditional convergence.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "What does it mean for a series to be absolutely convergent?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "a",
+            "label": "$\\sum a_n$ is absolutely convergent if $\\sum a_n$ diverges and $\\sum |a_n|$ diverges."
+          },
+          {
+            "id": "b",
+            "label": "$\\sum a_n$ is absolutely convergent if $\\sum a_n$ converges and $\\sum |a_n|$ converges."
+          },
+          {
+            "id": "c",
+            "label": "$\\sum a_n$ is absolutely convergent if $\\sum a_n$ converges but $\\sum |a_n|$ diverges."
+          },
+          {
+            "id": "d",
+            "label": "$\\sum a_n$ is absolutely convergent if $\\sum a_n$ diverges but $\\sum |a_n|$ converges."
+          }
+        ],
+        "answer": "b"
+      },
+      {
+        "id": "b",
+        "label": "What does it mean for a series to be conditionally convergent?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "a",
+            "label": "$\\sum a_n$ is conditionally convergent if $\\sum a_n$ converges but $\\sum |a_n|$ diverges."
+          },
+          {
+            "id": "b",
+            "label": "$\\sum a_n$ is conditionally convergent if $\\sum a_n$ converges and $\\sum |a_n|$ converges."
+          },
+          {
+            "id": "c",
+            "label": "$\\sum a_n$ is absolutely convergent if $\\sum a_n$ diverges but $\\sum |a_n|$ converges."
+          },
+          {
+            "id": "d",
+            "label": "$\\sum a_n$ is absolutely convergent if $\\sum a_n$ diverges and $\\sum |a_n|$ diverges."
+          }
+        ],
+        "answer": "a"
+      },
+      {
+        "id": "c",
+        "label": "If the series of positive terms $\\sum_{n=1}^{\\infty} b_n$ converges, then what can you say about the series $\\sum_{n=1}^{\\infty} (-1)^n b_n$?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "a",
+            "label": "$\\sum_{n=1}^{\\infty} (-1)^n b_n$ is conditionally convergent."
+          },
+          {
+            "id": "b",
+            "label": "More information is needed to determine if $\\sum_{n=1}^{\\infty} (-1)^n b_n$ converges or diverges."
+          },
+          {
+            "id": "c",
+            "label": "$\\sum_{n=1}^{\\infty} (-1)^n b_n$ converges, but more information is needed to determine if it is absolutely or conditionally convergent."
+          },
+          {
+            "id": "d",
+            "label": "$\\sum_{n=1}^{\\infty} (-1)^n b_n$ is absolutely convergent."
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Recall the definitions of $\\sum |a_n|$ convergence and the theorem that absolute convergence implies convergence.",
+    "solution": "(a) A series is absolutely convergent if $\\sum |a_n|$ converges (which guarantees $\\sum a_n$ converges). (b) It is conditionally convergent if $\\sum a_n$ converges while $\\sum |a_n|$ diverges. (c) Here $|(-1)^n b_n| = b_n$, and $\\sum b_n$ converges, so $\\sum (-1)^n b_n$ is absolutely convergent."
+  },
+  {
+    "id": "wa-11.5-2",
+    "unit": 11,
+    "subunit": "11.5",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.5 #2",
+    "conceptType": "alternating_series_absolute_conditional",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{\\sqrt[9]{n^5}}$ is absolutely convergent, conditionally convergent, or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "ac",
+            "label": "Absolutely convergent"
+          },
+          {
+            "id": "cc",
+            "label": "Conditionally convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "cc"
+      }
+    ],
+    "hint": "Test $\\sum |a_n| = \\sum \\frac{1}{n^{5/9}}$ as a $p$-series, then apply the Alternating Series Test.",
+    "solution": "The series of absolute values is $\\sum_{n=1}^{\\infty} \\frac{1}{n^{5/9}}$, a divergent $p$-series ($p = \\frac{5}{9} \\le 1$). However, $b_n = n^{-5/9}$ is positive, decreasing, and $\\lim_{n\\to\\infty} b_n = 0$, so the alternating series converges by the Alternating Series Test. Thus it is conditionally convergent."
+  },
+  {
+    "id": "wa-11.5-3",
+    "unit": 11,
+    "subunit": "11.5",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.5 #3",
+    "conceptType": "alternating_series_absolute_conditional",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{3n + 1}$ is absolutely convergent, conditionally convergent, or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "ac",
+            "label": "Absolutely convergent"
+          },
+          {
+            "id": "cc",
+            "label": "Conditionally convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "cc"
+      }
+    ],
+    "hint": "Compare $\\sum \\frac{1}{3n+1}$ with $\\sum \\frac{1}{n}$, then check the Alternating Series Test.",
+    "solution": "$\\sum_{n=1}^{\\infty} \\frac{1}{3n+1}$ diverges by Limit Comparison with $\\sum \\frac{1}{n}$. Since $b_n = \\frac{1}{3n+1}$ is decreasing and $\\lim_{n\\to\\infty} b_n = 0$, the alternating series converges by the Alternating Series Test. Hence it is conditionally convergent."
+  },
+  {
+    "id": "wa-11.5-4",
+    "unit": 11,
+    "subunit": "11.5",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.5 #4",
+    "conceptType": "alternating_series_absolute_conditional",
+    "prompt": "Determine whether the series $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^7 + 9}$ is absolutely convergent, conditionally convergent, or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "ac",
+            "label": "Absolutely convergent"
+          },
+          {
+            "id": "cc",
+            "label": "Conditionally convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "ac"
+      }
+    ],
+    "hint": "Compare $\\sum |a_n|$ with the $p$-series $\\sum \\frac{1}{n^7}$.",
+    "solution": "$\\sum_{n=1}^{\\infty} |a_n| = \\sum_{n=1}^{\\infty} \\frac{1}{n^7 + 9} < \\sum_{n=1}^{\\infty} \\frac{1}{n^7}$, which converges ($p = 7 > 1$). Therefore, the series is absolutely convergent."
+  },
+  {
+    "id": "wa-11.5-5",
+    "unit": 11,
+    "subunit": "11.5",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.5 #5",
+    "conceptType": "alternating_series_absolute_conditional",
+    "prompt": "Determine whether the series $\\sum_{n=2}^{\\infty} \\frac{(-1)^n}{\\ln(6n)}$ is absolutely convergent, conditionally convergent, or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "ac",
+            "label": "Absolutely convergent"
+          },
+          {
+            "id": "cc",
+            "label": "Conditionally convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "cc"
+      }
+    ],
+    "hint": "Compare $\\frac{1}{\\ln(6n)}$ with $\\frac{1}{6n}$ for absolute convergence, then apply the Alternating Series Test.",
+    "solution": "Since $\\ln(6n) < 6n$ for $n \\ge 2$, $\\frac{1}{\\ln(6n)} > \\frac{1}{6n}$, so $\\sum |a_n|$ diverges by comparison with $\\frac{1}{6}\\sum \\frac{1}{n}$. Meanwhile, $b_n = \\frac{1}{\\ln(6n)}$ decreases to $0$, so the alternating series converges by the Alternating Series Test. Thus it is conditionally convergent."
+  },
+  {
+    "id": "wa-11.5-6",
+    "unit": 11,
+    "subunit": "11.5",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.5 #6",
+    "conceptType": "alternating_series_estimation",
+    "prompt": "Approximate the sum of the series $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{(4n)!}$ correct to four decimal places.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "numeric",
+        "answer": "-0.0416",
+        "tolerance": 0.0001
+      }
+    ],
+    "hint": "Use the Alternating Series Estimation Theorem: stop when the first omitted term $b_{n+1} < 0.00005$.",
+    "solution": "Here $b_1 = \\frac{1}{4!} = \\frac{1}{24} \\approx 0.041667$ and $b_2 = \\frac{1}{8!} = \\frac{1}{40320} \\approx 0.0000248 < 0.00005$. Using $s_2 = -\\frac{1}{24} + \\frac{1}{40320} \\approx -0.041642$, rounding to four decimal places gives $-0.0416$."
+  },
+  {
+    "id": "wa-11.5-7",
+    "unit": 11,
+    "subunit": "11.5",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.5 #7",
+    "conceptType": "alternating_series_estimation",
+    "prompt": "Approximate the sum of the series $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n^7}$ correct to four decimal places.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "numeric",
+        "answer": "0.9926",
+        "tolerance": 0.0001
+      }
+    ],
+    "hint": "Use the Alternating Series Estimation Theorem to find how many terms make $b_{n+1} < 0.00005$.",
+    "solution": "We have $b_4 = \\frac{1}{4^7} \\approx 0.0000610$ and $b_5 = \\frac{1}{5^7} = 0.0000128 < 0.00005$. Thus $s_4 = 1 - \\frac{1}{2^7} + \\frac{1}{3^7} - \\frac{1}{4^7} \\approx 0.992584$, which rounds to $0.9926$."
+  },
+  {
+    "id": "wa-11.6-1",
+    "unit": 11,
+    "subunit": "11.6",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.6 #1",
+    "conceptType": "ratio_test",
+    "prompt": "Use the Ratio Test to determine whether the series $\\sum_{n=1}^{\\infty} \\frac{n}{8^n}$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Identify $a_n$",
+        "prefix": "a_n =",
+        "kind": "expression",
+        "answer": "\\frac{n}{8^n}",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Evaluate the limit",
+        "prefix": "\\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| =",
+        "kind": "expression",
+        "answer": "\\frac{1}{8}",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "Conclusion",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Compute $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$ and compare the limit to $1$.",
+    "solution": "With $a_n = \\frac{n}{8^n}$, we get $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = \\lim_{n\\to\\infty} \\frac{n+1}{8^{n+1}} \\cdot \\frac{8^n}{n} = \\lim_{n\\to\\infty} \\frac{n+1}{8n} = \\frac{1}{8} < 1$, so the series is convergent."
+  },
+  {
+    "id": "wa-11.6-2",
+    "unit": 11,
+    "subunit": "11.6",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.6 #2",
+    "conceptType": "ratio_test",
+    "prompt": "Use the Ratio Test to determine whether the series $\\sum_{k=1}^{\\infty} \\frac{7}{k!}$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Identify $a_k$",
+        "prefix": "a_k =",
+        "kind": "expression",
+        "answer": "\\frac{7}{k!}",
+        "variables": [
+          "k"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Evaluate the limit",
+        "prefix": "\\lim_{k \\to \\infty} \\left|\\frac{a_{k+1}}{a_k}\\right| =",
+        "kind": "expression",
+        "answer": "0",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "Conclusion",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Use $(k+1)! = (k+1)k!$ when simplifying $\\left|\\frac{a_{k+1}}{a_k}\\right|$.",
+    "solution": "With $a_k = \\frac{7}{k!}$, $\\lim_{k\\to\\infty} \\left|\\frac{a_{k+1}}{a_k}\\right| = \\lim_{k\\to\\infty} \\frac{7}{(k+1)!} \\cdot \\frac{k!}{7} = \\lim_{k\\to\\infty} \\frac{1}{k+1} = 0 < 1$, so the series is convergent."
+  },
+  {
+    "id": "wa-11.6-3",
+    "unit": 11,
+    "subunit": "11.6",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.6 #3",
+    "conceptType": "ratio_test",
+    "prompt": "Use the Ratio Test to determine whether the series $\\sum_{n=1}^{\\infty} \\frac{2 \\cdot 4 \\cdot 6 \\cdots (2n)}{n!}$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Identify $a_n$",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "a",
+            "label": "$\\frac{2 \\cdot 4 \\cdot 6 \\cdots (2n)}{n}$"
+          },
+          {
+            "id": "b",
+            "label": "$\\frac{(2n)!}{n}$"
+          },
+          {
+            "id": "c",
+            "label": "$\\frac{(2n)!}{n!}$"
+          },
+          {
+            "id": "d",
+            "label": "$\\frac{2 \\cdot 4 \\cdot 6 \\cdots (2n)}{n!}$"
+          },
+          {
+            "id": "e",
+            "label": "$\\frac{2n!}{n!}$"
+          }
+        ],
+        "answer": "d"
+      },
+      {
+        "id": "b",
+        "label": "Evaluate the limit",
+        "prefix": "\\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| =",
+        "kind": "expression",
+        "answer": "2",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "Conclusion",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Note that $a_{n+1}$ appends one factor of $2(n+1)$ in the numerator and $(n+1)$ in the denominator.",
+    "solution": "Here $a_n = \\frac{2 \\cdot 4 \\cdot 6 \\cdots (2n)}{n!}$, so $\\frac{a_{n+1}}{a_n} = \\frac{2(n+1)}{n+1} = 2$. Since $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = 2 > 1$, the series is divergent."
+  },
+  {
+    "id": "wa-11.6-4",
+    "unit": 11,
+    "subunit": "11.6",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.6 #4",
+    "conceptType": "root_test",
+    "prompt": "Use the Root Test to determine whether the series $\\sum_{n=1}^{\\infty} \\left(\\frac{n^2 + 9}{7n^2 + 9}\\right)^n$ is convergent or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Identify $a_n$",
+        "prefix": "a_n =",
+        "kind": "expression",
+        "answer": "\\left(\\frac{n^2 + 9}{7n^2 + 9}\\right)^n",
+        "variables": [
+          "n"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Evaluate the limit",
+        "prefix": "\\lim_{n \\to \\infty} \\sqrt[n]{|a_n|} =",
+        "kind": "expression",
+        "answer": "\\frac{1}{7}",
+        "variables": []
+      },
+      {
+        "id": "c",
+        "label": "Conclusion",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Take the $n$-th root of $|a_n|$ and evaluate the limit as $n \\to \\infty$.",
+    "solution": "With $a_n = \\left(\\frac{n^2+9}{7n^2+9}\\right)^n$, $\\lim_{n\\to\\infty} \\sqrt[n]{|a_n|} = \\lim_{n\\to\\infty} \\frac{n^2+9}{7n^2+9} = \\frac{1}{7} < 1$, so the series is convergent by the Root Test."
+  },
+  {
+    "id": "wa-11.6-5",
+    "unit": 11,
+    "subunit": "11.6",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.6 #5",
+    "conceptType": "root_test",
+    "prompt": "Use any test to determine whether the series $\\sum_{n=2}^{\\infty} \\left(\\frac{2n}{\\ln(n)}\\right)^n$ is absolutely convergent, conditionally convergent, or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "ac",
+            "label": "Absolutely convergent"
+          },
+          {
+            "id": "cc",
+            "label": "Conditionally convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Apply the Root Test: compute $\\lim_{n\\to\\infty} \\frac{2n}{\\ln(n)}$.",
+    "solution": "By the Root Test, $\\lim_{n\\to\\infty} \\sqrt[n]{|a_n|} = \\lim_{n\\to\\infty} \\frac{2n}{\\ln(n)} = \\infty > 1$ (by L'Hôpital's Rule), so the series is divergent."
+  },
+  {
+    "id": "wa-11.6-6",
+    "unit": 11,
+    "subunit": "11.6",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.6 #6",
+    "conceptType": "absolute_convergence_comparison",
+    "prompt": "Use any test to determine whether the series $\\sum_{n=1}^{\\infty} \\frac{(-1)^n \\arctan(n)}{n^8}$ is absolutely convergent, conditionally convergent, or divergent.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "ac",
+            "label": "Absolutely convergent"
+          },
+          {
+            "id": "cc",
+            "label": "Conditionally convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "ac"
+      }
+    ],
+    "hint": "Use the bound $|\\arctan(n)| < \\frac{\\pi}{2}$ to compare $\\sum |a_n|$ with a $p$-series.",
+    "solution": "Since $|a_n| = \\frac{\\arctan(n)}{n^8} < \\frac{\\pi/2}{n^8}$ and $\\frac{\\pi}{2}\\sum_{n=1}^{\\infty} \\frac{1}{n^8}$ is a convergent $p$-series ($p = 8 > 1$), $\\sum |a_n|$ converges by the Comparison Test. Hence the series is absolutely convergent."
+  },
+  {
+    "id": "wa-11.7-1",
+    "unit": 11,
+    "subunit": "11.7",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.7 #1",
+    "conceptType": "series_strategy_divergence",
+    "prompt": "Test the series $\\sum_{n=1}^{\\infty} \\frac{e^n}{n^2}$ for convergence or divergence.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Use the Test for Divergence (or Ratio Test).",
+    "solution": "Since $\\lim_{n\\to\\infty} \\frac{e^n}{n^2} = \\infty \\ne 0$ (by L'Hôpital's Rule), the series is divergent by the Test for Divergence."
+  },
+  {
+    "id": "wa-11.7-2",
+    "unit": 11,
+    "subunit": "11.7",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.7 #2",
+    "conceptType": "series_strategy_integral",
+    "prompt": "Test the series $\\sum_{n=8}^{\\infty} \\frac{1}{n\\sqrt{\\ln(5n)}}$ for convergence or divergence.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "Apply the Integral Test using the substitution $u = \\ln(5x)$.",
+    "solution": "Let $f(x) = \\frac{1}{x\\sqrt{\\ln(5x)}}$, which is positive, continuous, and decreasing for $x \\ge 8$. With $u = \\ln(5x)$ ($du = \\frac{dx}{x}$), $\\int_8^{\\infty} \\frac{dx}{x\\sqrt{\\ln(5x)}} = \\left[2\\sqrt{\\ln(5x)}\\right]_8^{\\infty} = \\infty$. By the Integral Test, the series is divergent."
+  },
+  {
+    "id": "wa-11.7-3",
+    "unit": 11,
+    "subunit": "11.7",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.7 #3",
+    "conceptType": "series_strategy_ratio",
+    "prompt": "Test the series $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{n^4}{3^n}$ for convergence or divergence.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Apply the Ratio Test (or the Alternating Series Test).",
+    "solution": "By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = \\lim_{n\\to\\infty} \\frac{(n+1)^4}{3^{n+1}} \\cdot \\frac{3^n}{n^4} = \\frac{1}{3} < 1$, so the series converges absolutely (and hence is convergent)."
+  },
+  {
+    "id": "wa-11.7-4",
+    "unit": 11,
+    "subunit": "11.7",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.7 #4",
+    "conceptType": "series_strategy_ratio",
+    "prompt": "Test the series $\\sum_{n=0}^{\\infty} (-1)^n \\frac{\\pi^{9n}}{(2n)!}$ for convergence or divergence.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Factorials strongly suggest the Ratio Test.",
+    "solution": "By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = \\lim_{n\\to\\infty} \\frac{\\pi^{9}}{(2n+2)(2n+1)} = 0 < 1$, so the series converges absolutely (and hence is convergent)."
+  },
+  {
+    "id": "wa-11.7-5",
+    "unit": 11,
+    "subunit": "11.7",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.7 #5",
+    "conceptType": "series_strategy_root",
+    "prompt": "Test the series $\\sum_{k=1}^{\\infty} \\frac{7^{k-1} 5^{k+1}}{k^k}$ for convergence or divergence.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "c",
+            "label": "Convergent"
+          },
+          {
+            "id": "d",
+            "label": "Divergent"
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "hint": "Because every factor is raised to the $k$-th power (up to constants), use the Root Test.",
+    "solution": "Rewrite $a_k = \\frac{5}{7} \\left(\\frac{35}{k}\\right)^k$. By the Root Test, $\\lim_{k\\to\\infty} \\sqrt[k]{|a_k|} = \\lim_{k\\to\\infty} \\left(\\frac{5}{7}\\right)^{1/k} \\frac{35}{k} = 0 < 1$, so the series is convergent."
+  },
+  {
+    "id": "wa-11.8-1",
+    "unit": 11,
+    "subunit": "11.8",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.8 #1",
+    "conceptType": "power_series_radius_interval",
+    "prompt": "Find the radius of convergence $R$ and interval of convergence $I$ of the series $\\sum_{n=1}^{\\infty} 9(-1)^n n x^n$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "1",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "prefix": "I =",
+        "kind": "interval",
+        "answer": "(-1, 1)"
+      }
+    ],
+    "hint": "Use the Ratio Test to find $R$, then test the endpoints $x = -1$ and $x = 1$ separately.",
+    "solution": "By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{9(-1)^{n+1}(n+1)x^{n+1}}{9(-1)^n n x^n}\\right| = |x| < 1$, so $R = 1$. At $x = \\pm 1$, the terms $9(\\mp 1)^n n$ do not approach $0$, so the series diverges at both endpoints. Thus $I = (-1, 1)$."
+  },
+  {
+    "id": "wa-11.8-2",
+    "unit": 11,
+    "subunit": "11.8",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.8 #2",
+    "conceptType": "power_series_radius_interval",
+    "prompt": "Find the radius of convergence $R$ and interval of convergence $I$ of the series $\\sum_{n=1}^{\\infty} \\frac{x^{n+4}}{3n!}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "\\infty",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "prefix": "I =",
+        "kind": "interval",
+        "answer": "(-\\infty, \\infty)"
+      }
+    ],
+    "hint": "Apply the Ratio Test to $\\frac{x^{n+4}}{3n!}$.",
+    "solution": "By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{x^{n+5}}{3(n+1)!} \\cdot \\frac{3n!}{x^{n+4}}\\right| = \\lim_{n\\to\\infty} \\frac{|x|}{n+1} = 0 < 1$ for all $x \\in \\mathbb{R}$. Thus $R = \\infty$ and $I = (-\\infty, \\infty)$."
+  },
+  {
+    "id": "wa-11.8-3",
+    "unit": 11,
+    "subunit": "11.8",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.8 #3",
+    "conceptType": "power_series_radius_interval",
+    "prompt": "Find the radius of convergence $R$ and interval of convergence $I$ of the series $\\sum_{n=1}^{\\infty} \\frac{(-1)^n 9^n}{\\sqrt{n}} x^n$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "\\frac{1}{9}",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "prefix": "I =",
+        "kind": "interval",
+        "answer": "(-\\frac{1}{9}, \\frac{1}{9}]"
+      }
+    ],
+    "hint": "Find $R$ via the Ratio Test, then test $x = -\\frac{1}{9}$ and $x = \\frac{1}{9}$.",
+    "solution": "By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = \\lim_{n\\to\\infty} 9|x|\\sqrt{\\frac{n}{n+1}} = 9|x| < 1 \\iff |x| < \\frac{1}{9}$, so $R = \\frac{1}{9}$. At $x = -\\frac{1}{9}$, the series becomes $\\sum \\frac{1}{\\sqrt{n}}$, which diverges ($p = \\frac{1}{2} \\le 1$). At $x = \\frac{1}{9}$, it becomes $\\sum \\frac{(-1)^n}{\\sqrt{n}}$, which converges by the Alternating Series Test. Thus $I = \\left(-\\frac{1}{9}, \\frac{1}{9}\\right]$."
+  },
+  {
+    "id": "wa-11.8-4",
+    "unit": 11,
+    "subunit": "11.8",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.8 #4",
+    "conceptType": "power_series_radius_interval",
+    "prompt": "Find the radius of convergence $R$ and interval of convergence $I$ of the series $\\sum_{n=0}^{\\infty} \\frac{(x - 2)^n}{n^3 + 1}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "1",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "prefix": "I =",
+        "kind": "interval",
+        "answer": "[1, 3]"
+      }
+    ],
+    "hint": "Center is $2$; find $R$ with the Ratio Test and check endpoints $x = 1$ and $x = 3$.",
+    "solution": "By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = |x - 2| < 1$, so $R = 1$ and the open interval is $(1, 3)$. At both endpoints ($x = 1$ and $x = 3$), $|x-2| = 1$, and $\\sum \\frac{1}{n^3+1}$ converges by comparison with $\\sum \\frac{1}{n^3}$ ($p = 3 > 1$). Thus $I = [1, 3]$."
+  },
+  {
+    "id": "wa-11.8-5",
+    "unit": 11,
+    "subunit": "11.8",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.8 #5",
+    "conceptType": "power_series_radius_interval",
+    "prompt": "Find the radius of convergence $R$ and interval of convergence $I$ of the series $\\sum_{n=1}^{\\infty} \\frac{(x - 4)^n}{n^n}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "\\infty",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "prefix": "I =",
+        "kind": "interval",
+        "answer": "(-\\infty, \\infty)"
+      }
+    ],
+    "hint": "Use the Root Test on $\\left|\\frac{(x-4)^n}{n^n}\\right|$.",
+    "solution": "By the Root Test, $\\lim_{n\\to\\infty} \\sqrt[n]{|a_n|} = \\lim_{n\\to\\infty} \\frac{|x - 4|}{n} = 0 < 1$ for all $x \\in \\mathbb{R}$. Hence $R = \\infty$ and $I = (-\\infty, \\infty)$."
+  },
+  {
+    "id": "wa-11.8-6",
+    "unit": 11,
+    "subunit": "11.8",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.8 #6",
+    "conceptType": "power_series_radius_interval",
+    "prompt": "Find the radius of convergence $R$ and interval of convergence $I$ of the series $\\sum_{n=1}^{\\infty} \\frac{x^n}{1 \\cdot 3 \\cdot 5 \\cdots (2n - 1)}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "\\infty",
+        "variables": []
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "prefix": "I =",
+        "kind": "interval",
+        "answer": "(-\\infty, \\infty)"
+      }
+    ],
+    "hint": "Apply the Ratio Test; the denominator gains a factor of $(2n+1)$ from $n$ to $n+1$.",
+    "solution": "By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = \\lim_{n\\to\\infty} \\frac{|x|}{2n+1} = 0 < 1$ for all $x \\in \\mathbb{R}$. Thus $R = \\infty$ and $I = (-\\infty, \\infty)$."
+  },
+  {
+    "id": "wa-11.9-1",
+    "unit": 11,
+    "subunit": "11.9",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.9 #1",
+    "conceptType": "power_series_geometric_representation",
+    "prompt": "Find a power series representation for $f(x) = \\frac{2}{3 - x}$ centered at $x = 0$, and determine its interval of convergence.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Power series representation",
+        "prefix": "f(x) = \\sum_{n=0}^{\\infty} \\left(",
+        "suffix": "\\right)",
+        "kind": "expression",
+        "answer": "\\frac{2}{3}\\left(\\frac{x}{3}\\right)^n",
+        "variables": [
+          "x",
+          "n"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "kind": "interval",
+        "answer": "(-3, 3)"
+      }
+    ],
+    "hint": "Factor $3$ out of the denominator to put $f(x)$ in the form $\\frac{a}{1-r}$.",
+    "solution": "Write $f(x) = \\frac{2}{3(1 - x/3)} = \\frac{2}{3}\\sum_{n=0}^{\\infty} \\left(\\frac{x}{3}\\right)^n = \\sum_{n=0}^{\\infty} \\frac{2}{3}\\left(\\frac{x}{3}\\right)^n$. The geometric series converges when $\\left|\\frac{x}{3}\\right| < 1$, i.e., on $(-3, 3)$."
+  },
+  {
+    "id": "wa-11.9-2",
+    "unit": 11,
+    "subunit": "11.9",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.9 #2",
+    "conceptType": "power_series_geometric_representation",
+    "prompt": "Find a power series representation for $f(x) = \\frac{x^2}{x^4 + 81}$ centered at $x = 0$, and determine its interval of convergence.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Power series representation",
+        "prefix": "f(x) = \\sum_{n=0}^{\\infty} \\left(",
+        "suffix": "\\right)",
+        "kind": "expression",
+        "answer": "\\frac{x^2}{81}\\left(-\\frac{x^4}{81}\\right)^n",
+        "variables": [
+          "x",
+          "n"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Interval of convergence",
+        "kind": "interval",
+        "answer": "(-3, 3)"
+      }
+    ],
+    "hint": "Rewrite as $\\frac{x^2}{81} \\cdot \\frac{1}{1 - (-x^4/81)}$ and use the geometric series formula.",
+    "solution": "$f(x) = \\frac{x^2}{81} \\cdot \\frac{1}{1 - (-x^4/81)} = \\sum_{n=0}^{\\infty} \\frac{x^2}{81}\\left(-\\frac{x^4}{81}\\right)^n$. Convergence holds for $\\left|-\\frac{x^4}{81}\\right| < 1 \\iff x^4 < 81 \\iff |x| < 3$, so $I = (-3, 3)$."
+  },
+  {
+    "id": "wa-11.9-3",
+    "unit": 11,
+    "subunit": "11.9",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.9 #3",
+    "conceptType": "power_series_term_by_term_integration",
+    "prompt": "Find a power series representation for $g(x) = x^3 \\ln(1 + x)$ centered at $x = 0$, evaluate $\\int x^3 \\ln(1 + x)\\,dx$ as a power series, and find the radius of convergence $R$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Power series for $g(x)$",
+        "prefix": "g(x) = \\sum_{n=1}^{\\infty} \\left(",
+        "suffix": "\\right)",
+        "kind": "expression",
+        "answer": "\\frac{(-1)^{n-1} x^{n+3}}{n}",
+        "variables": [
+          "x",
+          "n"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Indefinite integral",
+        "prefix": "\\int x^3 \\ln(1 + x)\\,dx = C + \\sum_{n=1}^{\\infty} \\left(",
+        "suffix": "\\right)",
+        "kind": "expression",
+        "answer": "\\frac{(-1)^{n-1} x^{n+4}}{n(n + 4)}",
+        "variables": [
+          "x",
+          "n"
+        ]
+      },
+      {
+        "id": "c",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "1",
+        "variables": []
+      }
+    ],
+    "hint": "Start from $\\ln(1+x) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1} x^n}{n}$ ($R = 1$), multiply by $x^3$, and integrate term by term.",
+    "solution": "Since $\\ln(1+x) = \\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{x^n}{n}$ for $|x| < 1$, multiplying by $x^3$ gives $g(x) = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1} x^{n+3}}{n}$. Integrating term by term yields $C + \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1} x^{n+4}}{n(n+4)}$, with radius of convergence $R = 1$."
+  },
+  {
+    "id": "wa-11.9-4",
+    "unit": 11,
+    "subunit": "11.9",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.9 #4",
+    "conceptType": "power_series_numerical_approximation",
+    "prompt": "Consider the series $\\arctan(x) = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\frac{x^7}{7} + \\cdots$. Use it to compute $\\arctan(0.4)$ correct to five decimal places.",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "\\arctan(0.4) \\approx",
+        "kind": "numeric",
+        "answer": "0.38051",
+        "tolerance": 1.5e-05
+      }
+    ],
+    "hint": "Substitute $x = 0.4$ and sum enough terms until the next omitted term is less than $5 \\times 10^{-6}$.",
+    "solution": "At $x = 0.4$, $\\frac{0.4^{11}}{11} \\approx 3.8 \\times 10^{-6} < 5 \\times 10^{-6}$. Summing the first five terms gives $0.4 - \\frac{0.4^3}{3} + \\frac{0.4^5}{5} - \\frac{0.4^7}{7} + \\frac{0.4^9}{9} \\approx 0.38051$."
+  },
+  {
+    "id": "wa-11.10-1",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #1",
+    "conceptType": "taylor_coefficient_formula",
+    "prompt": "If $f(x) = \\sum_{n=0}^{\\infty} b_n (x - 7)^n$ for all $x$, write a formula for $b_9$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "a",
+            "label": "$b_9 = \\frac{f^{(9)}(9)}{7!}$"
+          },
+          {
+            "id": "b",
+            "label": "$b_9 = \\frac{f^{(7)}(7)}{9!}$"
+          },
+          {
+            "id": "c",
+            "label": "$b_9 = \\frac{f'(7)}{7!}$"
+          },
+          {
+            "id": "d",
+            "label": "$b_9 = \\frac{f^{(9)}(7)}{9!}$"
+          },
+          {
+            "id": "e",
+            "label": "$b_9 = \\frac{f'(7)}{9!}$"
+          }
+        ],
+        "answer": "d"
+      }
+    ],
+    "hint": "In a Taylor series centered at $a$, the $n$-th coefficient is $b_n = \\frac{f^{(n)}(a)}{n!}$.",
+    "solution": "By Taylor's theorem, the coefficient of $(x - a)^n$ in the Taylor series centered at $a = 7$ is $b_n = \\frac{f^{(n)}(7)}{n!}$, so $b_9 = \\frac{f^{(9)}(7)}{9!}$."
+  },
+  {
+    "id": "wa-11.10-2",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #2",
+    "conceptType": "taylor_series_from_derivatives",
+    "prompt": "Find the Taylor series for $f$ centered at $5$ if $f^{(n)}(5) = \\frac{(-1)^n n!}{2^n(n + 1)}$, and find its radius of convergence $R$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Taylor series",
+        "prefix": "f(x) = \\sum_{n=0}^{\\infty} \\left(",
+        "suffix": "\\right)",
+        "kind": "expression",
+        "answer": "\\frac{(-1)^n (x - 5)^n}{2^n(n + 1)}",
+        "variables": [
+          "x",
+          "n"
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Radius of convergence",
+        "prefix": "R =",
+        "kind": "expression",
+        "answer": "2",
+        "variables": []
+      }
+    ],
+    "hint": "Form $c_n = \\frac{f^{(n)}(5)}{n!}$ and apply the Ratio Test for $R$.",
+    "solution": "The $n$-th Taylor coefficient is $c_n = \\frac{f^{(n)}(5)}{n!} = \\frac{(-1)^n}{2^n(n+1)}$, giving $\\sum_{n=0}^{\\infty} \\frac{(-1)^n (x-5)^n}{2^n(n+1)}$. By the Ratio Test, $\\lim_{n\\to\\infty} \\left|\\frac{(x-5)^{n+1}}{2^{n+1}(n+2)} \\cdot \\frac{2^n(n+1)}{(x-5)^n}\\right| = \\frac{|x-5|}{2} < 1 \\iff |x-5| < 2$, so $R = 2$."
+  },
+  {
+    "id": "wa-11.10-3",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #3",
+    "conceptType": "taylor_series_first_terms",
+    "prompt": "Use the definition of a Taylor series to find the first four nonzero terms of the series for $f(x) = 4\\cos^2(x)$ centered at $a = 0$. (Write your answer as a comma-separated list.)",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "tuple",
+        "answer": "4, -4x^2, \\frac{4}{3}x^4, -\\frac{8}{45}x^6",
+        "variables": [
+          "x"
+        ]
+      }
+    ],
+    "hint": "Compute $f^{(n)}(0)$ directly (or use $4\\cos^2 x = 2 + 2\\cos(2x)$).",
+    "solution": "Evaluating derivatives at $0$: $f(0)=4$, $f'(0)=0$, $f''(0)=-8$, $f^{(3)}(0)=0$, $f^{(4)}(0)=32$, $f^{(5)}(0)=0$, $f^{(6)}(0)=-128$. Thus the first four nonzero terms are $4, -4x^2, \\frac{4}{3}x^4, -\\frac{8}{45}x^6$."
+  },
+  {
+    "id": "wa-11.10-4",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #4",
+    "conceptType": "maclaurin_series_substitution",
+    "prompt": "Use a known Maclaurin series to obtain the Maclaurin series for $f(x) = x\\cos(2x)$.",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "f(x) = \\sum_{n=0}^{\\infty} \\left(",
+        "suffix": "\\right)",
+        "kind": "expression",
+        "answer": "\\frac{(-1)^n 2^{2n} x^{2n+1}}{(2n)!}",
+        "variables": [
+          "x",
+          "n"
+        ]
+      }
+    ],
+    "hint": "Substitute $u = 2x$ into $\\cos(u) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n u^{2n}}{(2n)!}$, then multiply by $x$.",
+    "solution": "Since $\\cos(2x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n (2x)^{2n}}{(2n)!}$, multiplying by $x$ gives $x\\cos(2x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n 2^{2n} x^{2n+1}}{(2n)!}$."
+  },
+  {
+    "id": "wa-11.10-5",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #5",
+    "conceptType": "maclaurin_series_substitution",
+    "prompt": "Use a known Maclaurin series to obtain the Maclaurin series for $f(x) = 2x\\cos\\left(\\frac{1}{5}x^2\\right)$.",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "f(x) = \\sum_{n=0}^{\\infty} \\left(",
+        "suffix": "\\right)",
+        "kind": "expression",
+        "answer": "\\frac{2(-1)^n x^{4n+1}}{5^{2n}(2n)!}",
+        "variables": [
+          "x",
+          "n"
+        ]
+      }
+    ],
+    "hint": "Substitute $u = \\frac{1}{5}x^2$ into the Maclaurin series for $\\cos(u)$ and multiply by $2x$.",
+    "solution": "Since $\\cos\\left(\\frac{1}{5}x^2\\right) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n \\left(\\frac{1}{5}x^2\\right)^{2n}}{(2n)!} = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{4n}}{5^{2n}(2n)!}$, multiplying by $2x$ yields $\\sum_{n=0}^{\\infty} \\frac{2(-1)^n x^{4n+1}}{5^{2n}(2n)!}$."
+  },
+  {
+    "id": "wa-11.10-6",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #6",
+    "conceptType": "maclaurin_series_recognition",
+    "prompt": "Find the function represented by the power series $\\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{8n}}{n!}$.",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "f(x) =",
+        "kind": "expression",
+        "answer": "e^{-x^8}",
+        "variables": [
+          "x"
+        ]
+      }
+    ],
+    "hint": "Compare with $e^u = \\sum_{n=0}^{\\infty} \\frac{u^n}{n!}$ after writing $(-1)^n x^{8n} = (-x^8)^n$.",
+    "solution": "$\\sum_{n=0}^{\\infty} \\frac{(-x^8)^n}{n!} = e^{-x^8}$."
+  },
+  {
+    "id": "wa-11.10-7",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #7",
+    "conceptType": "maclaurin_series_recognition",
+    "prompt": "Find the function represented by the power series $\\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n+1}}{8^{2n+1}(2n+1)}$.",
+    "parts": [
+      {
+        "id": "a",
+        "prefix": "f(x) =",
+        "kind": "expression",
+        "answer": "\\arctan\\left(\\frac{x}{8}\\right)",
+        "variables": [
+          "x"
+        ]
+      }
+    ],
+    "hint": "Recall $\\arctan(u) = \\sum_{n=0}^{\\infty} (-1)^n \\frac{u^{2n+1}}{2n+1}$ with $u = \\frac{x}{8}$.",
+    "solution": "Rewriting the series as $\\sum_{n=0}^{\\infty} (-1)^n \\frac{(x/8)^{2n+1}}{2n+1}$, we recognize the Maclaurin series for $\\arctan(u)$ with $u = \\frac{x}{8}$, so $f(x) = \\arctan\\left(\\frac{x}{8}\\right)$."
+  },
+  {
+    "id": "wa-11.10-8",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #8",
+    "conceptType": "maclaurin_series_sum",
+    "prompt": "Find the sum of the series $\\sum_{n=0}^{\\infty} \\frac{5^n}{6^n n!}$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "e^{5/6}",
+        "variables": []
+      }
+    ],
+    "hint": "Rewrite $\\frac{5^n}{6^n n!} = \\frac{(5/6)^n}{n!}$ and use the Maclaurin series for $e^x$.",
+    "solution": "$\\sum_{n=0}^{\\infty} \\frac{(5/6)^n}{n!} = e^{5/6}$."
+  },
+  {
+    "id": "wa-11.10-9",
+    "unit": 11,
+    "subunit": "11.10",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.10 #9",
+    "conceptType": "maclaurin_series_sum",
+    "prompt": "Find the sum of the series $1 - \\ln(2) + \\frac{(\\ln(2))^2}{2!} - \\frac{(\\ln(2))^3}{3!} + \\cdots$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "expression",
+        "answer": "\\frac{1}{2}",
+        "variables": []
+      }
+    ],
+    "hint": "Recognize this as the Maclaurin series for $e^x$ evaluated at $x = -\\ln(2)$.",
+    "solution": "The series is $\\sum_{n=0}^{\\infty} \\frac{(-\\ln 2)^n}{n!} = e^{-\\ln 2} = \\frac{1}{2}$."
+  },
+  {
+    "id": "wa-11.11-1",
+    "unit": 11,
+    "subunit": "11.11",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.11 #1",
+    "conceptType": "taylor_error_term_count",
+    "prompt": "How many nonzero terms of the Maclaurin series for $\\ln(1 + x)$ do you need to use to estimate $\\ln(1.4)$ to within $0.0001$?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "numeric",
+        "answer": "7",
+        "tolerance": 0.001
+      }
+    ],
+    "hint": "Use the Alternating Series Estimation Theorem on $\\ln(1+0.4) = \\sum_{n=1}^{\\infty} (-1)^{n-1}\\frac{0.4^n}{n}$: find the smallest $n$ with $\\frac{0.4^{n+1}}{n+1} < 0.0001$.",
+    "solution": "At $x = 0.4$, $|R_n| \\le b_{n+1} = \\frac{0.4^{n+1}}{n+1}$. Testing values: for $n = 6$, $b_7 = \\frac{0.4^7}{7} \\approx 2.34 \\times 10^{-4} > 0.0001$; for $n = 7$, $b_8 = \\frac{0.4^8}{8} \\approx 8.19 \\times 10^{-5} < 0.0001$. Thus $7$ nonzero terms are needed."
+  },
+  {
+    "id": "wa-11.11-2",
+    "unit": 11,
+    "subunit": "11.11",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.11 #2",
+    "conceptType": "taylor_error_interval",
+    "prompt": "Use the Alternating Series Estimation Theorem or Taylor's Inequality to estimate the range of values of $x$ for which the approximation $\\sin(x) \\approx x - \\frac{x^3}{6}$ is accurate to within $|\\text{error}| < 0.01$. (Write your answer using interval notation, rounded to three decimal places.)",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "interval",
+        "answer": "(-1.037, 1.037)"
+      }
+    ],
+    "hint": "Bound the error by the magnitude of the next Maclaurin term $\\frac{|x|^5}{5!} < 0.01$.",
+    "solution": "By the Alternating Series Estimation Theorem (or Taylor's Inequality with $|f^{(5)}(c)| \\le 1$), $|\\text{error}| \\le \\frac{|x|^5}{120} < 0.01 \\implies |x|^5 < 1.2 \\implies |x| < 1.2^{1/5} \\approx 1.0371$. Rounded to three decimal places, the interval is $(-1.037, 1.037)$."
+  },
+  {
+    "id": "wa-11.11-3",
+    "unit": 11,
+    "subunit": "11.11",
+    "source": "webassign",
+    "sourceLabel": "WebAssign 11.11 #3",
+    "conceptType": "taylor_error_interval",
+    "prompt": "Use the Alternating Series Estimation Theorem or Taylor's Inequality to estimate the range of values of $x$ for which the approximation $\\arctan(x) \\approx x - \\frac{x^3}{3} + \\frac{x^5}{5}$ is accurate to within $|\\text{error}| < 0.05$. (Write your answer using interval notation, rounded to three decimal places.)",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "interval",
+        "answer": "(-0.861, 0.861)"
+      }
+    ],
+    "hint": "For $|x| \\le 1$, use the Alternating Series Estimation Theorem with the next term $\\frac{|x|^7}{7} < 0.05$.",
+    "solution": "For $|x| \\le 1$, the Maclaurin series for $\\arctan(x)$ is alternating, so by the Alternating Series Estimation Theorem $|\\text{error}| \\le \\frac{|x|^7}{7} < 0.05 \\implies |x|^7 < 0.35 \\implies |x| < 0.35^{1/7} \\approx 0.8607$. Rounded to three decimal places, the interval is $(-0.861, 0.861)$."
+  }
+]
