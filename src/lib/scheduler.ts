@@ -1,4 +1,5 @@
 import type { Question } from '../types/question';
+import { instantiateQuestion } from './questionGenerator';
 
 export interface ReviewItem {
   conceptType: string;
@@ -58,7 +59,7 @@ export function pickNextPracticeQuestion(
   progress: SubunitProgress
 ): Question | null {
   if (pool.length === 0) return null;
-  if (pool.length === 1) return pool[0];
+  if (pool.length === 1) return instantiateQuestion(pool[0]);
 
   const candidates = pool.filter((q) => q.id !== progress.lastQuestionId);
   const answeredSet = new Set(progress.answeredIds);
@@ -72,7 +73,7 @@ export function pickNextPracticeQuestion(
     );
     if (dueMatch.length > 0) {
       const unseenDue = dueMatch.find((q) => !answeredSet.has(q.id));
-      return unseenDue ?? dueMatch[0];
+      return instantiateQuestion(unseenDue ?? dueMatch[0]);
     }
   }
 
@@ -91,7 +92,7 @@ export function pickNextPracticeQuestion(
   });
 
   scored.sort((a, b) => b.score - a.score);
-  return scored[0].q;
+  return instantiateQuestion(scored[0].q);
 }
 
 /**
@@ -182,7 +183,7 @@ export function buildUnitQuiz(
     }
   }
 
-  return picked;
+  return picked.map(instantiateQuestion);
 }
 
 export const UNEXAMINED_SUBUNITS = new Set(['10.1', '10.2', '10.3', '10.4']);
@@ -222,7 +223,7 @@ export function pickNextUnexaminedQuestion(
       (q) => q.conceptType === dueReview.conceptType && q.conceptType !== progress.lastConceptType
     );
     if (dueMatch.length > 0) {
-      return dueMatch.find((q) => !answeredSet.has(q.id)) ?? dueMatch[0];
+      return instantiateQuestion(dueMatch.find((q) => !answeredSet.has(q.id)) ?? dueMatch[0]);
     }
   }
 
@@ -238,7 +239,7 @@ export function pickNextUnexaminedQuestion(
   });
 
   scored.sort((a, b) => b.score - a.score);
-  return scored[0].q;
+  return instantiateQuestion(scored[0].q);
 }
 
 /**
@@ -339,6 +340,6 @@ export function buildFinalExam(
     [picked[i], picked[j]] = [picked[j], picked[i]];
   }
 
-  return { questions: picked, unexaminedSubunits: unexamined };
+  return { questions: picked.map(instantiateQuestion), unexaminedSubunits: unexamined };
 }
 
