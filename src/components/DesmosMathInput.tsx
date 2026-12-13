@@ -70,7 +70,7 @@ export const DesmosMathInput: React.FC<DesmosMathInputProps> = ({
   placeholder,
 }) => {
   const mfRef = useRef<MathfieldElement | null>(null);
-  const lastEmittedRef = useRef<string>(value);
+  const lastEmittedRef = useRef<string>('');
   const onChangeRef = useRef(onChange);
   const onSubmitRef = useRef(onSubmit);
   onChangeRef.current = onChange;
