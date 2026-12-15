@@ -30,11 +30,18 @@ export interface FinalExamProgress {
   seenIds: string[];
 }
 
+export interface NotesFrqProgress {
+  passedIds: string[];
+  bestScore: number;
+  total: number;
+}
+
 export interface AppProgress {
   subunits: Record<string, SubunitProgress>;
   quizzes: Record<number, UnitQuizProgress>;
   finalExam?: FinalExamProgress;
   unexaminedPractice?: SubunitProgress;
+  notesFrq?: NotesFrqProgress;
 }
 
 export function emptySubunitProgress(): SubunitProgress {

@@ -22,10 +22,13 @@ import {
   loadLocalSession,
   saveLocalState,
   type AppMode,
+  type FrqGroupFilter,
   type QuestionStatus,
   type SavePayload,
   type SessionSnapshot,
 } from './lib/saveState';
+import { NOTES_FRQ_ITEMS } from './data/notesFrq';
+import { gradeFrqApproach, type FrqGradeResult } from './lib/frqGrader';
 import { MathText } from './components/MathText';
 import { DesmosMathInput } from './components/DesmosMathInput';
 import { ConfettiBurst } from './components/ConfettiBurst';
@@ -96,10 +99,25 @@ export default function App() {
   const [importText, setImportText] = useState('');
   const [saveNotice, setSaveNotice] = useState('');
 
+  // Notes FRQ Test state
+  const [frqFilter, setFrqFilter] = useState<FrqGroupFilter>(boot.session?.frqFilter ?? 'All');
+  const [frqIds, setFrqIds] = useState<string[]>(
+    boot.session?.frqIds ?? NOTES_FRQ_ITEMS.map((item) => item.id)
+  );
+  const [frqIndex, setFrqIndex] = useState<number>(boot.session?.frqIndex ?? 0);
+  const [frqText, setFrqText] = useState<string>(boot.session?.frqText ?? '');
+  const [frqGrade, setFrqGrade] = useState<FrqGradeResult | null>(boot.session?.frqGrade ?? null);
+  const [frqResults, setFrqResults] = useState<{ id: string; passed: boolean }[]>(
+    boot.session?.frqResults ?? []
+  );
+  const [frqFinished, setFrqFinished] = useState<boolean>(boot.session?.frqFinished ?? false);
+
   const skipInitialModePickRef = useRef<boolean>(
     Boolean(
       boot.session &&
-        (boot.session.question !== null || boot.session.quizQuestions.length > 0)
+        (boot.session.question !== null ||
+          boot.session.quizQuestions.length > 0 ||
+          boot.session.mode.type === 'notesFrq')
     )
   );
 
@@ -117,6 +135,13 @@ export default function App() {
       quizIndex,
       quizResults,
       quizFinished,
+      frqFilter,
+      frqIds,
+      frqIndex,
+      frqText,
+      frqGrade,
+      frqResults,
+      frqFinished,
     });
   }, [
     progress,
@@ -132,10 +157,20 @@ export default function App() {
     quizIndex,
     quizResults,
     quizFinished,
+    frqFilter,
+    frqIds,
+    frqIndex,
+    frqText,
+    frqGrade,
+    frqResults,
+    frqFinished,
   ]);
 
   const currentUnitDef: UnitDef = useMemo(
-    () => CURRICULUM.find((u) => u.unit === (mode.type === 'final' || mode.type === 'unexamined' ? 10 : mode.unit)) ?? CURRICULUM[0],
+    () =>
+      CURRICULUM.find(
+        (u) => u.unit === (mode.type === 'practice' || mode.type === 'quiz' ? mode.unit : 10)
+      ) ?? CURRICULUM[0],
     [mode]
   );
 
@@ -435,6 +470,13 @@ export default function App() {
       quizIndex,
       quizResults,
       quizFinished,
+      frqFilter,
+      frqIds,
+      frqIndex,
+      frqText,
+      frqGrade,
+      frqResults,
+      frqFinished,
     },
   });
 
@@ -491,6 +533,13 @@ export default function App() {
       setQuizIndex(payload.session.quizIndex ?? 0);
       setQuizResults(payload.session.quizResults ?? []);
       setQuizFinished(Boolean(payload.session.quizFinished));
+      if (payload.session.frqFilter) setFrqFilter(payload.session.frqFilter);
+      if (payload.session.frqIds) setFrqIds(payload.session.frqIds);
+      if (typeof payload.session.frqIndex === 'number') setFrqIndex(payload.session.frqIndex);
+      if (typeof payload.session.frqText === 'string') setFrqText(payload.session.frqText);
+      if ('frqGrade' in payload.session) setFrqGrade(payload.session.frqGrade ?? null);
+      if (payload.session.frqResults) setFrqResults(payload.session.frqResults);
+      if (typeof payload.session.frqFinished === 'boolean') setFrqFinished(payload.session.frqFinished);
     }
     setSaveNotice('Save loaded.');
     setImportText('');
@@ -517,6 +566,79 @@ export default function App() {
       setSaveNotice(err instanceof Error ? err.message : 'Invalid save file.');
     } finally {
       e.target.value = '';
+    }
+  };
+
+  const startNotesFrq = (filter: FrqGroupFilter = frqFilter, shuffle = false, customIds?: string[]) => {
+    const baseItems = customIds
+      ? NOTES_FRQ_ITEMS.filter((it) => customIds.includes(it.id))
+      : filter === 'All'
+        ? NOTES_FRQ_ITEMS
+        : NOTES_FRQ_ITEMS.filter((it) => it.group === filter);
+    const ids = baseItems.map((it) => it.id);
+    if (shuffle) {
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+    }
+    setFrqFilter(filter);
+    setFrqIds(ids);
+    setFrqIndex(0);
+    setFrqText('');
+    setFrqGrade(null);
+    setFrqResults([]);
+    setFrqFinished(false);
+    setMode({ type: 'notesFrq' });
+  };
+
+  const activeFrqItem = useMemo(() => {
+    if (mode.type !== 'notesFrq') return null;
+    const id = frqIds[frqIndex];
+    return NOTES_FRQ_ITEMS.find((it) => it.id === id) ?? null;
+  }, [mode.type, frqIds, frqIndex]);
+
+  const handleCheckFrq = () => {
+    if (!activeFrqItem) return;
+    const res = gradeFrqApproach(activeFrqItem, frqText);
+    setFrqGrade(res);
+    if (res.passed) {
+      const praise = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+      setStatusMsg(praise);
+      setConfettiBig(false);
+      setConfettiKey((k) => k + 1);
+      setProgress((prev) => {
+        const curPassed = new Set(prev.notesFrq?.passedIds ?? []);
+        curPassed.add(activeFrqItem.id);
+        return {
+          ...prev,
+          notesFrq: {
+            passedIds: Array.from(curPassed),
+            bestScore: Math.max(prev.notesFrq?.bestScore ?? 0, curPassed.size),
+            total: NOTES_FRQ_ITEMS.length,
+          },
+        };
+      });
+    }
+  };
+
+  const handleNextFrq = () => {
+    if (!activeFrqItem) return;
+    const passed = Boolean(frqGrade?.passed);
+    const nextResults = [...frqResults, { id: activeFrqItem.id, passed }];
+    setFrqResults(nextResults);
+
+    if (frqIndex + 1 >= frqIds.length) {
+      setFrqFinished(true);
+      const score = nextResults.filter((r) => r.passed).length;
+      if (nextResults.length > 0 && score / nextResults.length >= 0.75) {
+        setConfettiBig(true);
+        setConfettiKey((k) => k + 1);
+      }
+    } else {
+      setFrqIndex(frqIndex + 1);
+      setFrqText('');
+      setFrqGrade(null);
     }
   };
 
@@ -567,7 +689,7 @@ export default function App() {
             <div key={unit.unit} className="unit-group">
               <button
                 type="button"
-                className={`unit-header ${mode.type !== 'final' && mode.type !== 'unexamined' && mode.unit === unit.unit ? 'active' : ''}`}
+                className={`unit-header ${mode.type !== 'final' && mode.type !== 'unexamined' && mode.type !== 'notesFrq' && mode.unit === unit.unit ? 'active' : ''}`}
                 onClick={() => setExpandedUnit(isExpanded ? -1 : unit.unit)}
               >
                 <span>Unit {unit.unit}: {unit.title}</span>
@@ -640,11 +762,198 @@ export default function App() {
               {progress.finalExam ? `${progress.finalExam.bestScore}/${progress.finalExam.total}` : '16 Qs'}
             </span>
           </button>
+
+          <button
+            type="button"
+            className={`subunit-btn final-btn ${mode.type === 'notesFrq' ? 'active' : ''}`}
+            onClick={() => {
+              if (frqIds.length > 0 && mode.type !== 'notesFrq') {
+                setMode({ type: 'notesFrq' });
+              } else {
+                startNotesFrq('All', false);
+              }
+            }}
+          >
+            <span>Notes FRQ Test</span>
+            <span className={`pill ${(progress.notesFrq?.passedIds.length ?? 0) >= NOTES_FRQ_ITEMS.length ? 'done' : ''}`}>
+              {progress.notesFrq && progress.notesFrq.passedIds.length > 0
+                ? `${progress.notesFrq.passedIds.length}/${NOTES_FRQ_ITEMS.length}`
+                : `${NOTES_FRQ_ITEMS.length} Qs`}
+            </span>
+          </button>
         </div>
       </aside>
 
       <main className="main">
-        {isAssessmentMode && quizFinished ? (
+        {mode.type === 'notesFrq' ? (
+          frqFinished ? (
+            <div className="card quiz-summary">
+              <div className="card-top">
+                <span className="crumb">Notes FRQ Test · {frqFilter}</span>
+                <span className="source-tag">
+                  {frqResults.filter((r) => r.passed).length} / {frqResults.length}
+                </span>
+              </div>
+
+              <div className="quiz-score">
+                {frqResults.filter((r) => r.passed).length} / {frqResults.length}
+              </div>
+
+              {frqResults.map((res, idx) => {
+                const item = NOTES_FRQ_ITEMS.find((it) => it.id === res.id);
+                if (!item) return null;
+                return (
+                  <div key={item.id} className="review-item">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                      <strong>Q{idx + 1} · {item.section} · {item.title}</strong>
+                      <span style={{ color: res.passed ? 'var(--success)' : 'var(--warn)', fontWeight: 600 }}>
+                        {res.passed ? 'Solid' : 'Review'}
+                      </span>
+                    </div>
+                    <div className="solution-box" style={{ marginTop: 6 }}>
+                      <MathText text={item.generalApproach} />
+                    </div>
+                  </div>
+                );
+              })}
+
+              <div className="actions">
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={frqResults.every((r) => r.passed)}
+                  onClick={() =>
+                    startNotesFrq(
+                      frqFilter,
+                      false,
+                      frqResults.filter((r) => !r.passed).map((r) => r.id)
+                    )
+                  }
+                >
+                  Practice Missed Only
+                </button>
+                <button type="button" className="btn primary" onClick={() => startNotesFrq(frqFilter, true)}>
+                  Shuffle &amp; Restart
+                </button>
+              </div>
+            </div>
+          ) : activeFrqItem ? (
+            <div className="card">
+              <div className="frq-filters">
+                {(['All', 'Exam 1', 'Exam 2', 'Exam 3', 'Unit 10', 'Complex'] as FrqGroupFilter[]).map((grp) => (
+                  <button
+                    key={grp}
+                    type="button"
+                    className={`frq-filter-pill ${frqFilter === grp ? 'active' : ''}`}
+                    onClick={() => startNotesFrq(grp, false)}
+                  >
+                    {grp}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="frq-filter-pill"
+                  onClick={() => startNotesFrq(frqFilter, true)}
+                >
+                  Shuffle
+                </button>
+              </div>
+
+              <div className="card-top">
+                <span className="crumb">
+                  Notes FRQ · {frqIndex + 1} / {frqIds.length} · {activeFrqItem.title}
+                </span>
+                <span className="source-tag">
+                  {activeFrqItem.section} · Notes {activeFrqItem.notesPages}
+                </span>
+              </div>
+
+              <div className="prompt">
+                <MathText text={activeFrqItem.examplePrompt} />
+              </div>
+
+              <div className="frq-ask">How do you solve this? Outline your general approach.</div>
+
+              <textarea
+                className="frq-textarea"
+                rows={4}
+                placeholder="Write the method, substitutions/tests, setup formula, and key checks (Cmd/Ctrl + Enter to check)..."
+                value={frqText}
+                onChange={(e) => setFrqText(e.target.value)}
+                onKeyDown={(e) => {
+                  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    handleCheckFrq();
+                  }
+                }}
+              />
+
+              <div className="actions">
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    if (!frqGrade) {
+                      setFrqGrade(gradeFrqApproach(activeFrqItem, ''));
+                    } else {
+                      handleNextFrq();
+                    }
+                  }}
+                >
+                  {frqGrade ? 'Skip to Next' : 'Reveal Approach'}
+                </button>
+
+                <div className="btn-group">
+                  <button type="button" className="btn primary" onClick={handleCheckFrq}>
+                    {frqGrade ? 'Recheck' : 'Check Approach'}
+                  </button>
+                  {frqGrade && (
+                    <button
+                      type="button"
+                      className={`btn ${frqGrade.passed ? 'success' : ''}`}
+                      onClick={handleNextFrq}
+                    >
+                      {frqIndex + 1 >= frqIds.length ? 'Finish FRQ' : 'Next →'}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {frqGrade && (
+                <>
+                  <div className={`feedback ${frqGrade.passed ? 'ok' : 'warn'}`}>
+                    {frqGrade.passed && (
+                      <span className="check-badge" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8" />
+                        </svg>
+                      </span>
+                    )}
+                    <span>
+                      {frqGrade.passed
+                        ? `${statusMsg || 'Nice work!'} (${frqGrade.matchedCount}/${frqGrade.totalCount} key steps)`
+                        : `${frqGrade.matchedCount}/${frqGrade.totalCount} key steps covered — revise or review below.`}
+                    </span>
+                  </div>
+
+                  <div className="frq-checklist">
+                    {frqGrade.breakdown.map((step, i) => (
+                      <div key={i} className={`frq-step ${step.matched ? 'hit' : 'miss'}`}>
+                        <span className="frq-step-mark">{step.matched ? '✓' : '○'}</span>
+                        <MathText text={step.label} />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="solution-box">
+                    <strong>Notes Approach: </strong>
+                    <MathText text={activeFrqItem.generalApproach} />
+                  </div>
+                </>
+              )}
+            </div>
+          ) : null
+        ) : isAssessmentMode && quizFinished ? (
           <div className="card quiz-summary">
             <div className="card-top">
               <span className="crumb">

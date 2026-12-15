@@ -1,11 +1,15 @@
 import type { Question } from '../types/question';
+import type { FrqGradeResult } from './frqGrader';
 import type { AppProgress } from './scheduler';
 
 export type AppMode =
   | { type: 'practice'; unit: number; subunit: string }
   | { type: 'quiz'; unit: number }
   | { type: 'unexamined' }
-  | { type: 'final' };
+  | { type: 'final' }
+  | { type: 'notesFrq' };
+
+export type FrqGroupFilter = 'All' | 'Exam 1' | 'Exam 2' | 'Exam 3' | 'Unit 10' | 'Complex';
 
 export type QuestionStatus = 'idle' | 'correct' | 'missing_c' | 'wrong' | 'revealed';
 
@@ -22,6 +26,13 @@ export interface SessionSnapshot {
   quizIndex: number;
   quizResults: { question: Question; correct: boolean }[];
   quizFinished: boolean;
+  frqFilter?: FrqGroupFilter;
+  frqIds?: string[];
+  frqIndex?: number;
+  frqText?: string;
+  frqGrade?: FrqGradeResult | null;
+  frqResults?: { id: string; passed: boolean }[];
+  frqFinished?: boolean;
 }
 
 export interface SavePayload {
