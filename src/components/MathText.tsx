@@ -33,7 +33,12 @@ export const MathText: React.FC<MathTextProps> = ({ text, className }) => {
     <span className={className}>
       {tokens.map((tok, i) => {
         if (tok.type === 'text') {
-          return <React.Fragment key={i}>{tok.value}</React.Fragment>;
+          const boldParts = tok.value.split(/\*\*([^*]+)\*\*/g);
+          return (
+            <React.Fragment key={i}>
+              {boldParts.map((seg, j) => (j % 2 === 1 ? <strong key={j}>{seg}</strong> : seg))}
+            </React.Fragment>
+          );
         }
         try {
           const html = katex.renderToString(tok.value, {

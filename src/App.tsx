@@ -861,7 +861,7 @@ export default function App() {
 
               <div className="card-top">
                 <span className="crumb">
-                  Notes FRQ · {frqIndex + 1} / {frqIds.length} · {activeFrqItem.title}
+                  Notes FRQ · {frqIndex + 1} / {frqIds.length} · <MathText text={activeFrqItem.title} />
                 </span>
                 <span className="source-tag">
                   {activeFrqItem.section} · Notes {activeFrqItem.notesPages}
