@@ -247,18 +247,21 @@ export default function App() {
     if (allCorrect) {
       let completedNow = false;
       if (mode.type === 'practice' && currentSubunitDef) {
+        const pool = getSubunitQuestions(mode.subunit);
         const cur = progress.subunits[mode.subunit] ?? emptySubunitProgress();
         const updated = recordPracticeOutcome(
           cur,
           activeQuestion,
           true,
-          currentSubunitDef.targetCorrect
+          currentSubunitDef.targetCorrect,
+          pool.length
         );
         completedNow = !cur.completed && updated.completed;
         setProgress((prev) => ({ ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } }));
       } else if (mode.type === 'unexamined') {
+        const uPoolSize = ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length;
         const cur = progress.unexaminedPractice ?? emptySubunitProgress();
-        const updated = recordPracticeOutcome(cur, activeQuestion, true, 12);
+        const updated = recordPracticeOutcome(cur, activeQuestion, true, 12, uPoolSize);
         completedNow = !cur.completed && updated.completed;
         setProgress((prev) => ({ ...prev, unexaminedPractice: updated }));
       }
@@ -292,22 +295,21 @@ export default function App() {
       setStatus('revealed');
       setStatusMsg('Review solution below, then continue.');
       if (mode.type === 'practice' && currentSubunitDef) {
-        setProgress((prev) => {
-          const cur = prev.subunits[mode.subunit] ?? emptySubunitProgress();
-          const updated = recordPracticeOutcome(
-            cur,
-            activeQuestion,
-            false,
-            currentSubunitDef.targetCorrect
-          );
-          return { ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } };
-        });
+        const pool = getSubunitQuestions(mode.subunit);
+        const cur = progress.subunits[mode.subunit] ?? emptySubunitProgress();
+        const updated = recordPracticeOutcome(
+          cur,
+          activeQuestion,
+          false,
+          currentSubunitDef.targetCorrect,
+          pool.length
+        );
+        setProgress((prev) => ({ ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } }));
       } else if (mode.type === 'unexamined') {
-        setProgress((prev) => {
-          const cur = prev.unexaminedPractice ?? emptySubunitProgress();
-          const updated = recordPracticeOutcome(cur, activeQuestion, false, 12);
-          return { ...prev, unexaminedPractice: updated };
-        });
+        const uPoolSize = ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length;
+        const cur = progress.unexaminedPractice ?? emptySubunitProgress();
+        const updated = recordPracticeOutcome(cur, activeQuestion, false, 12, uPoolSize);
+        setProgress((prev) => ({ ...prev, unexaminedPractice: updated }));
       }
     } else {
       setStatus('wrong');
@@ -386,26 +388,26 @@ export default function App() {
   const handleSkip = () => {
     if (!activeQuestion) return;
     if (mode.type === 'practice' && currentSubunitDef) {
-      setProgress((prev) => {
-        const cur = prev.subunits[mode.subunit] ?? emptySubunitProgress();
-        const updated = recordPracticeOutcome(
-          cur,
-          activeQuestion,
-          false,
-          currentSubunitDef.targetCorrect
-        );
-        const nextQ = pickNextPracticeQuestion(getSubunitQuestions(mode.subunit), updated);
-        setQuestion(nextQ);
-        return { ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } };
-      });
+      const pool = getSubunitQuestions(mode.subunit);
+      const cur = progress.subunits[mode.subunit] ?? emptySubunitProgress();
+      const updated = recordPracticeOutcome(
+        cur,
+        activeQuestion,
+        'skip',
+        currentSubunitDef.targetCorrect,
+        pool.length
+      );
+      const nextQ = pickNextPracticeQuestion(pool, updated);
+      setProgress((prev) => ({ ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } }));
+      setQuestion(nextQ);
       resetQuestionUi();
     } else if (mode.type === 'unexamined') {
-      setProgress((prev) => {
-        const cur = prev.unexaminedPractice ?? emptySubunitProgress();
-        const updated = recordPracticeOutcome(cur, activeQuestion, false, 12);
-        setQuestion(pickNextUnexaminedQuestion(ALL_QUESTIONS, updated));
-        return { ...prev, unexaminedPractice: updated };
-      });
+      const uPoolSize = ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length;
+      const cur = progress.unexaminedPractice ?? emptySubunitProgress();
+      const updated = recordPracticeOutcome(cur, activeQuestion, 'skip', 12, uPoolSize);
+      const nextQ = pickNextUnexaminedQuestion(ALL_QUESTIONS, updated);
+      setProgress((prev) => ({ ...prev, unexaminedPractice: updated }));
+      setQuestion(nextQ);
       resetQuestionUi();
     }
   };

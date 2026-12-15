@@ -10,6 +10,7 @@ export interface SubunitProgress {
   correctCount: number;
   completed: boolean;
   answeredIds: string[];
+  seenIds?: string[];
   masteredConcepts: string[];
   reviewQueue: ReviewItem[];
   lastQuestionId: string | null;
@@ -41,6 +42,7 @@ export function emptySubunitProgress(): SubunitProgress {
     correctCount: 0,
     completed: false,
     answeredIds: [],
+    seenIds: [],
     masteredConcepts: [],
     reviewQueue: [],
     lastQuestionId: null,
@@ -63,17 +65,21 @@ export function pickNextPracticeQuestion(
 
   const candidates = pool.filter((q) => q.id !== progress.lastQuestionId);
   const answeredSet = new Set(progress.answeredIds);
+  const seenSet = new Set(progress.seenIds ?? []);
   const masteredSet = new Set(progress.masteredConcepts);
+
+  // Strictly prefer problems not yet seen/skipped/answered in the current cycle
+  const unseenCandidates = candidates.filter((q) => !seenSet.has(q.id) && !answeredSet.has(q.id));
+  const activePool = unseenCandidates.length > 0 ? unseenCandidates : candidates;
 
   // 1. Check due review item (missed earlier, now cooled down)
   const dueReview = progress.reviewQueue.find((r) => r.cooldown <= 0);
   if (dueReview) {
-    const dueMatch = candidates.filter(
+    const dueMatch = activePool.filter(
       (q) => q.conceptType === dueReview.conceptType && q.conceptType !== progress.lastConceptType
     );
     if (dueMatch.length > 0) {
-      const unseenDue = dueMatch.find((q) => !answeredSet.has(q.id));
-      return instantiateQuestion(unseenDue ?? dueMatch[0]);
+      return instantiateQuestion(dueMatch[0]);
     }
   }
 
@@ -82,9 +88,10 @@ export function pickNextPracticeQuestion(
   // - unmastered concept types (+50)
   // - different concept type from last question (+40)
   // - checkpoint / exam questions mixed in early (+15)
-  const scored = candidates.map((q) => {
+  const scored = activePool.map((q) => {
     let score = 0;
-    if (!answeredSet.has(q.id)) score += 100;
+    if (!seenSet.has(q.id)) score += 100;
+    if (!answeredSet.has(q.id)) score += 60;
     if (!masteredSet.has(q.conceptType)) score += 50;
     if (q.conceptType !== progress.lastConceptType) score += 40;
     if (q.source === 'checkpoint' || q.source === 'exam') score += 15;
@@ -96,31 +103,40 @@ export function pickNextPracticeQuestion(
 }
 
 /**
- * Updates subunit progress after finishing a question (either solved or revealed/moved on).
+ * Updates subunit progress after finishing or skipping a question.
  */
 export function recordPracticeOutcome(
   prev: SubunitProgress,
   question: Question,
-  solvedCorrectly: boolean,
-  targetCorrect: number
+  outcome: boolean | 'skip',
+  targetCorrect: number,
+  poolSize?: number
 ): SubunitProgress {
   const answeredSet = new Set(prev.answeredIds);
+  const seenSet = new Set(prev.seenIds ?? []);
   const masteredSet = new Set(prev.masteredConcepts);
+
+  seenSet.add(question.id);
+  if (poolSize && seenSet.size >= poolSize) {
+    // Once all problems in the section have been seen, start a fresh cycle keeping only the current question marked seen
+    seenSet.clear();
+    seenSet.add(question.id);
+  }
 
   // Tick down existing cooldowns
   let nextReview = prev.reviewQueue
     .map((item) => ({ ...item, cooldown: item.cooldown - 1 }))
-    .filter((item) => !(solvedCorrectly && item.conceptType === question.conceptType));
+    .filter((item) => !(outcome === true && item.conceptType === question.conceptType));
 
   let nextCorrectCount = prev.correctCount;
-  if (solvedCorrectly) {
+  if (outcome === true) {
     if (!answeredSet.has(question.id)) {
       nextCorrectCount += 1;
     }
     answeredSet.add(question.id);
     masteredSet.add(question.conceptType);
-  } else {
-    // Schedule concept for follow-up after 1-2 other questions so user learns it without getting stuck
+  } else if (outcome === false) {
+    // Missed twice: schedule concept for follow-up after 1-2 other questions
     if (!nextReview.some((r) => r.conceptType === question.conceptType)) {
       nextReview = [...nextReview, { conceptType: question.conceptType, cooldown: 1 }];
     }
@@ -130,6 +146,7 @@ export function recordPracticeOutcome(
     correctCount: nextCorrectCount,
     completed: nextCorrectCount >= targetCorrect,
     answeredIds: Array.from(answeredSet),
+    seenIds: Array.from(seenSet),
     masteredConcepts: Array.from(masteredSet),
     reviewQueue: nextReview,
     lastQuestionId: question.id,
@@ -209,27 +226,32 @@ export function pickNextUnexaminedQuestion(
   const lastSubunit = pool.find((q) => q.id === progress.lastQuestionId)?.subunit ?? null;
   const candidates = pool.filter((q) => q.id !== progress.lastQuestionId);
   const answeredSet = new Set(progress.answeredIds);
+  const seenSet = new Set(progress.seenIds ?? []);
   const masteredSet = new Set(progress.masteredConcepts);
+
+  const unseenCandidates = candidates.filter((q) => !seenSet.has(q.id) && !answeredSet.has(q.id));
+  const activePool = unseenCandidates.length > 0 ? unseenCandidates : candidates;
 
   const countBySub: Record<string, number> = { '10.1': 0, '10.2': 0, '10.3': 0, '10.4': 0 };
   for (const q of pool) {
-    if (answeredSet.has(q.id)) countBySub[q.subunit] = (countBySub[q.subunit] ?? 0) + 1;
+    if (answeredSet.has(q.id) || seenSet.has(q.id)) countBySub[q.subunit] = (countBySub[q.subunit] ?? 0) + 1;
   }
   const minSubCount = Math.min(...Object.values(countBySub));
 
   const dueReview = progress.reviewQueue.find((r) => r.cooldown <= 0);
   if (dueReview) {
-    const dueMatch = candidates.filter(
+    const dueMatch = activePool.filter(
       (q) => q.conceptType === dueReview.conceptType && q.conceptType !== progress.lastConceptType
     );
     if (dueMatch.length > 0) {
-      return instantiateQuestion(dueMatch.find((q) => !answeredSet.has(q.id)) ?? dueMatch[0]);
+      return instantiateQuestion(dueMatch[0]);
     }
   }
 
-  const scored = candidates.map((q) => {
+  const scored = activePool.map((q) => {
     let score = 0;
-    if (!answeredSet.has(q.id)) score += 100;
+    if (!seenSet.has(q.id)) score += 100;
+    if (!answeredSet.has(q.id)) score += 60;
     if (!masteredSet.has(q.conceptType)) score += 50;
     if (q.conceptType !== progress.lastConceptType) score += 40;
     if ((countBySub[q.subunit] ?? 0) === minSubCount) score += 60;
