@@ -1026,14 +1026,14 @@ export default function App() {
 
               <div className="card-top">
                 <span className="crumb">
-                  Notes FRQ · {frqIndex + 1} / {frqIds.length} · <MathText text={activeFrqItem.title} />
+                  Notes FRQ · {frqIndex + 1} / {frqIds.length}
                 </span>
                 <span className="source-tag">
                   {frqIds.filter((id) => {
                     const r = (id === activeFrqItem.id ? frqText : frqResponses[id]) ?? '';
                     const f = (id === activeFrqItem.id ? frqFormula : frqFormulas[id]) ?? '';
                     return r.trim().length > 0 || f.trim().length > 0;
-                  }).length}/{frqIds.length} answered · Notes {activeFrqItem.notesPages}
+                  }).length}/{frqIds.length} answered
                 </span>
               </div>
 
