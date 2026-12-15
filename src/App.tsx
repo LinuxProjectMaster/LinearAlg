@@ -28,7 +28,7 @@ import {
   type SessionSnapshot,
 } from './lib/saveState';
 import { NOTES_FRQ_ITEMS } from './data/notesFrq';
-import { gradeFrqApproach, type FrqGradeResult } from './lib/frqGrader';
+import { formatFrqResponsesTxt, gradeFrqApproach, type FrqGradeResult } from './lib/frqGrader';
 import { MathText } from './components/MathText';
 import { DesmosMathInput } from './components/DesmosMathInput';
 import { ConfettiBurst } from './components/ConfettiBurst';
@@ -106,6 +106,10 @@ export default function App() {
   );
   const [frqIndex, setFrqIndex] = useState<number>(boot.session?.frqIndex ?? 0);
   const [frqText, setFrqText] = useState<string>(boot.session?.frqText ?? '');
+  const [frqResponses, setFrqResponses] = useState<Record<string, string>>(
+    boot.session?.frqResponses ?? {}
+  );
+  const [frqExportNotice, setFrqExportNotice] = useState('');
   const [frqGrade, setFrqGrade] = useState<FrqGradeResult | null>(boot.session?.frqGrade ?? null);
   const [frqResults, setFrqResults] = useState<{ id: string; passed: boolean }[]>(
     boot.session?.frqResults ?? []
@@ -139,6 +143,7 @@ export default function App() {
       frqIds,
       frqIndex,
       frqText,
+      frqResponses,
       frqGrade,
       frqResults,
       frqFinished,
@@ -161,6 +166,7 @@ export default function App() {
     frqIds,
     frqIndex,
     frqText,
+    frqResponses,
     frqGrade,
     frqResults,
     frqFinished,
@@ -474,6 +480,7 @@ export default function App() {
       frqIds,
       frqIndex,
       frqText,
+      frqResponses,
       frqGrade,
       frqResults,
       frqFinished,
@@ -537,6 +544,7 @@ export default function App() {
       if (payload.session.frqIds) setFrqIds(payload.session.frqIds);
       if (typeof payload.session.frqIndex === 'number') setFrqIndex(payload.session.frqIndex);
       if (typeof payload.session.frqText === 'string') setFrqText(payload.session.frqText);
+      if (payload.session.frqResponses) setFrqResponses(payload.session.frqResponses);
       if ('frqGrade' in payload.session) setFrqGrade(payload.session.frqGrade ?? null);
       if (payload.session.frqResults) setFrqResults(payload.session.frqResults);
       if (typeof payload.session.frqFinished === 'boolean') setFrqFinished(payload.session.frqFinished);
@@ -585,7 +593,8 @@ export default function App() {
     setFrqFilter(filter);
     setFrqIds(ids);
     setFrqIndex(0);
-    setFrqText('');
+    setFrqText(ids[0] ? (frqResponses[ids[0]] ?? '') : '');
+    setFrqExportNotice('');
     setFrqGrade(null);
     setFrqResults([]);
     setFrqFinished(false);
@@ -598,8 +607,44 @@ export default function App() {
     return NOTES_FRQ_ITEMS.find((it) => it.id === id) ?? null;
   }, [mode.type, frqIds, frqIndex]);
 
+  const handleFrqTextChange = (val: string) => {
+    setFrqText(val);
+    if (activeFrqItem) {
+      setFrqResponses((prev) => ({ ...prev, [activeFrqItem.id]: val }));
+    }
+  };
+
+  const handleDownloadFrqTxt = () => {
+    const latestResponses = activeFrqItem
+      ? { ...frqResponses, [activeFrqItem.id]: frqText }
+      : frqResponses;
+    const txt = formatFrqResponsesTxt(NOTES_FRQ_ITEMS, frqIds, latestResponses, frqFilter);
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `calc2-notes-frq-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setFrqExportNotice('Downloaded .txt');
+  };
+
+  const handleCopyFrqTxt = async () => {
+    const latestResponses = activeFrqItem
+      ? { ...frqResponses, [activeFrqItem.id]: frqText }
+      : frqResponses;
+    const txt = formatFrqResponsesTxt(NOTES_FRQ_ITEMS, frqIds, latestResponses, frqFilter);
+    try {
+      await navigator.clipboard.writeText(txt);
+      setFrqExportNotice('Copied .txt');
+    } catch {
+      setFrqExportNotice('Use Download .txt');
+    }
+  };
+
   const handleCheckFrq = () => {
     if (!activeFrqItem) return;
+    setFrqResponses((prev) => ({ ...prev, [activeFrqItem.id]: frqText }));
     const res = gradeFrqApproach(activeFrqItem, frqText);
     setFrqGrade(res);
     if (res.passed) {
@@ -622,10 +667,27 @@ export default function App() {
     }
   };
 
+  const handlePrevFrq = () => {
+    if (!activeFrqItem || frqIndex <= 0) return;
+    setFrqResponses((prev) => ({ ...prev, [activeFrqItem.id]: frqText }));
+    const prevIdx = frqIndex - 1;
+    const prevId = frqIds[prevIdx];
+    setFrqIndex(prevIdx);
+    setFrqText(frqResponses[prevId] ?? '');
+    setFrqGrade(null);
+  };
+
   const handleNextFrq = () => {
     if (!activeFrqItem) return;
-    const passed = Boolean(frqGrade?.passed);
-    const nextResults = [...frqResults, { id: activeFrqItem.id, passed }];
+    const updatedResponses = { ...frqResponses, [activeFrqItem.id]: frqText };
+    setFrqResponses(updatedResponses);
+
+    const hasResponse = frqText.trim().length > 0;
+    const passed = frqGrade ? frqGrade.passed : (hasResponse ? gradeFrqApproach(activeFrqItem, frqText).passed : false);
+    const nextResults = [
+      ...frqResults.filter((r) => r.id !== activeFrqItem.id),
+      { id: activeFrqItem.id, passed },
+    ];
     setFrqResults(nextResults);
 
     if (frqIndex + 1 >= frqIds.length) {
@@ -636,8 +698,10 @@ export default function App() {
         setConfettiKey((k) => k + 1);
       }
     } else {
-      setFrqIndex(frqIndex + 1);
-      setFrqText('');
+      const nextIdx = frqIndex + 1;
+      const nextId = frqIds[nextIdx];
+      setFrqIndex(nextIdx);
+      setFrqText(updatedResponses[nextId] ?? '');
       setFrqGrade(null);
     }
   };
@@ -802,14 +866,20 @@ export default function App() {
               {frqResults.map((res, idx) => {
                 const item = NOTES_FRQ_ITEMS.find((it) => it.id === res.id);
                 if (!item) return null;
+                const savedResp = (frqResponses[item.id] ?? '').trim();
                 return (
                   <div key={item.id} className="review-item">
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                      <strong>Q{idx + 1} · {item.section} · {item.title}</strong>
+                      <strong>Q{idx + 1} · {item.section} · <MathText text={item.title} /></strong>
                       <span style={{ color: res.passed ? 'var(--success)' : 'var(--warn)', fontWeight: 600 }}>
                         {res.passed ? 'Solid' : 'Review'}
                       </span>
                     </div>
+                    {savedResp && (
+                      <div style={{ marginBottom: 6, color: 'var(--muted)' }}>
+                        <strong>Yours:</strong> {savedResp}
+                      </div>
+                    )}
                     <div className="solution-box" style={{ marginTop: 6 }}>
                       <MathText text={item.generalApproach} />
                     </div>
@@ -818,23 +888,37 @@ export default function App() {
               })}
 
               <div className="actions">
-                <button
-                  type="button"
-                  className="btn"
-                  disabled={frqResults.every((r) => r.passed)}
-                  onClick={() =>
-                    startNotesFrq(
-                      frqFilter,
-                      false,
-                      frqResults.filter((r) => !r.passed).map((r) => r.id)
-                    )
-                  }
-                >
-                  Practice Missed Only
-                </button>
-                <button type="button" className="btn primary" onClick={() => startNotesFrq(frqFilter, true)}>
-                  Shuffle &amp; Restart
-                </button>
+                <div className="btn-group">
+                  <button type="button" className="btn primary" onClick={handleDownloadFrqTxt}>
+                    Download .txt
+                  </button>
+                  <button type="button" className="btn" onClick={handleCopyFrqTxt}>
+                    Copy .txt
+                  </button>
+                  {frqExportNotice && (
+                    <span className="save-notice" style={{ alignSelf: 'center' }}>{frqExportNotice}</span>
+                  )}
+                </div>
+
+                <div className="btn-group">
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={frqResults.every((r) => r.passed)}
+                    onClick={() =>
+                      startNotesFrq(
+                        frqFilter,
+                        false,
+                        frqResults.filter((r) => !r.passed).map((r) => r.id)
+                      )
+                    }
+                  >
+                    Practice Missed
+                  </button>
+                  <button type="button" className="btn" onClick={() => startNotesFrq(frqFilter, true)}>
+                    Shuffle &amp; Restart
+                  </button>
+                </div>
               </div>
             </div>
           ) : activeFrqItem ? (
@@ -857,6 +941,22 @@ export default function App() {
                 >
                   Shuffle
                 </button>
+                <button
+                  type="button"
+                  className="frq-filter-pill"
+                  onClick={handleDownloadFrqTxt}
+                  title="Download all FRQ responses as a .txt file"
+                >
+                  Download .txt
+                </button>
+                <button
+                  type="button"
+                  className="frq-filter-pill"
+                  onClick={handleCopyFrqTxt}
+                >
+                  Copy .txt
+                </button>
+                {frqExportNotice && <span className="save-notice">{frqExportNotice}</span>}
               </div>
 
               <div className="card-top">
@@ -879,7 +979,7 @@ export default function App() {
                 rows={4}
                 placeholder="Write the method, substitutions/tests, setup formula, and key checks (Cmd/Ctrl + Enter to check)..."
                 value={frqText}
-                onChange={(e) => setFrqText(e.target.value)}
+                onChange={(e) => handleFrqTextChange(e.target.value)}
                 onKeyDown={(e) => {
                   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
                     e.preventDefault();
@@ -889,33 +989,37 @@ export default function App() {
               />
 
               <div className="actions">
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    if (!frqGrade) {
-                      setFrqGrade(gradeFrqApproach(activeFrqItem, ''));
-                    } else {
-                      handleNextFrq();
-                    }
-                  }}
-                >
-                  {frqGrade ? 'Skip to Next' : 'Reveal Approach'}
-                </button>
+                <div className="btn-group">
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={frqIndex <= 0}
+                    onClick={handlePrevFrq}
+                  >
+                    ← Prev
+                  </button>
+                  {!frqGrade && (
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() => setFrqGrade(gradeFrqApproach(activeFrqItem, ''))}
+                    >
+                      Reveal Approach
+                    </button>
+                  )}
+                </div>
 
                 <div className="btn-group">
                   <button type="button" className="btn primary" onClick={handleCheckFrq}>
                     {frqGrade ? 'Recheck' : 'Check Approach'}
                   </button>
-                  {frqGrade && (
-                    <button
-                      type="button"
-                      className={`btn ${frqGrade.passed ? 'success' : ''}`}
-                      onClick={handleNextFrq}
-                    >
-                      {frqIndex + 1 >= frqIds.length ? 'Finish FRQ' : 'Next →'}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    className={`btn ${frqGrade?.passed ? 'success' : ''}`}
+                    onClick={handleNextFrq}
+                  >
+                    {frqIndex + 1 >= frqIds.length ? 'Finish FRQ' : 'Next →'}
+                  </button>
                 </div>
               </div>
 

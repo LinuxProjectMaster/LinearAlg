@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { NOTES_FRQ_ITEMS } from '../src/data/notesFrq.ts';
-import { gradeFrqApproach } from '../src/lib/frqGrader.ts';
+import { formatFrqResponsesTxt, gradeFrqApproach } from '../src/lib/frqGrader.ts';
 
 assert.ok(NOTES_FRQ_ITEMS.length >= 40, `Expected >=40 FRQ items, got ${NOTES_FRQ_ITEMS.length}`);
 
@@ -54,3 +54,16 @@ assert.equal(
 );
 
 console.log(`NOTES FRQ RUBRIC TESTS PASSED! (${NOTES_FRQ_ITEMS.length} types verified across all 45 notes pages)`);
+
+// 4. Test .txt export format
+const txtOut = formatFrqResponsesTxt(
+  NOTES_FRQ_ITEMS,
+  ['frq-6.3-shell', 'frq-complex-roots'],
+  { 'frq-6.3-shell': 'Use shell method 2pi x (top - bottom) dx' },
+  'All'
+);
+assert.ok(txtOut.includes('Answered: 1 / 2'));
+assert.ok(txtOut.includes('Q1 [frq-6.3-shell]'));
+assert.ok(txtOut.includes('Use shell method 2pi x (top - bottom) dx'));
+assert.ok(txtOut.includes('[No response]'));
+console.log('NOTES FRQ TXT EXPORT TESTS PASSED!');

@@ -30,6 +30,7 @@ export interface SessionSnapshot {
   frqIds?: string[];
   frqIndex?: number;
   frqText?: string;
+  frqResponses?: Record<string, string>;
   frqGrade?: FrqGradeResult | null;
   frqResults?: { id: string; passed: boolean }[];
   frqFinished?: boolean;
