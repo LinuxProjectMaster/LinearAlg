@@ -55,15 +55,17 @@ assert.equal(
 
 console.log(`NOTES FRQ RUBRIC TESTS PASSED! (${NOTES_FRQ_ITEMS.length} types verified across all 45 notes pages)`);
 
-// 4. Test .txt export format
+// 4. Test .txt export format (including optional formula space)
 const txtOut = formatFrqResponsesTxt(
   NOTES_FRQ_ITEMS,
-  ['frq-6.3-shell', 'frq-complex-roots'],
+  ['frq-6.3-shell', 'frq-complex-roots', 'frq-7.1-liate'],
   { 'frq-6.3-shell': 'Use shell method 2pi x (top - bottom) dx' },
-  'All'
+  'All',
+  { 'frq-complex-roots': 'w_k = r^{1/n} \\operatorname{cis}(\\frac{\\theta + 2k\\pi}{n})' }
 );
-assert.ok(txtOut.includes('Answered: 1 / 2'));
+assert.ok(txtOut.includes('Answered: 2 / 3'));
 assert.ok(txtOut.includes('Q1 [frq-6.3-shell]'));
 assert.ok(txtOut.includes('Use shell method 2pi x (top - bottom) dx'));
+assert.ok(txtOut.includes('My Formula (LaTeX): w_k = r^{1/n} \\operatorname{cis}(\\frac{\\theta + 2k\\pi}{n})'));
 assert.ok(txtOut.includes('[No response]'));
 console.log('NOTES FRQ TXT EXPORT TESTS PASSED!');

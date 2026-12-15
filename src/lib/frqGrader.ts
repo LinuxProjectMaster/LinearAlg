@@ -65,13 +65,18 @@ export function formatFrqResponsesTxt(
   items: NotesFrqItem[],
   orderedIds: string[],
   responses: Record<string, string>,
-  filterLabel = 'All'
+  filterLabel = 'All',
+  formulas: Record<string, string> = {}
 ): string {
   const ordered = orderedIds
     .map((id) => items.find((it) => it.id === id))
     .filter((it): it is NotesFrqItem => Boolean(it));
 
-  const answeredCount = ordered.filter((it) => (responses[it.id] ?? '').trim().length > 0).length;
+  const answeredCount = ordered.filter(
+    (it) =>
+      (responses[it.id] ?? '').trim().length > 0 ||
+      (formulas[it.id] ?? '').trim().length > 0
+  ).length;
   const lines: string[] = [
     'APMA 1110 - Calc II Notes FRQ Responses',
     `Section Filter: ${filterLabel}`,
@@ -82,11 +87,15 @@ export function formatFrqResponsesTxt(
 
   ordered.forEach((item, idx) => {
     const resp = (responses[item.id] ?? '').trim();
+    const form = (formulas[item.id] ?? '').trim();
     lines.push('============================================================');
     lines.push(`Q${idx + 1} [${item.id}] ${item.section} - ${item.title} (Notes ${item.notesPages})`);
     lines.push(`Question: ${item.examplePrompt}`);
     lines.push('My Approach:');
     lines.push(resp || '[No response]');
+    if (form) {
+      lines.push(`My Formula (LaTeX): ${form}`);
+    }
     lines.push('');
   });
 

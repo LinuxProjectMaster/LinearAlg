@@ -106,8 +106,12 @@ export default function App() {
   );
   const [frqIndex, setFrqIndex] = useState<number>(boot.session?.frqIndex ?? 0);
   const [frqText, setFrqText] = useState<string>(boot.session?.frqText ?? '');
+  const [frqFormula, setFrqFormula] = useState<string>(boot.session?.frqFormula ?? '');
   const [frqResponses, setFrqResponses] = useState<Record<string, string>>(
     boot.session?.frqResponses ?? {}
+  );
+  const [frqFormulas, setFrqFormulas] = useState<Record<string, string>>(
+    boot.session?.frqFormulas ?? {}
   );
   const [frqExportNotice, setFrqExportNotice] = useState('');
   const [frqGrade, setFrqGrade] = useState<FrqGradeResult | null>(boot.session?.frqGrade ?? null);
@@ -143,7 +147,9 @@ export default function App() {
       frqIds,
       frqIndex,
       frqText,
+      frqFormula,
       frqResponses,
+      frqFormulas,
       frqGrade,
       frqResults,
       frqFinished,
@@ -166,7 +172,9 @@ export default function App() {
     frqIds,
     frqIndex,
     frqText,
+    frqFormula,
     frqResponses,
+    frqFormulas,
     frqGrade,
     frqResults,
     frqFinished,
@@ -480,7 +488,9 @@ export default function App() {
       frqIds,
       frqIndex,
       frqText,
+      frqFormula,
       frqResponses,
+      frqFormulas,
       frqGrade,
       frqResults,
       frqFinished,
@@ -544,7 +554,9 @@ export default function App() {
       if (payload.session.frqIds) setFrqIds(payload.session.frqIds);
       if (typeof payload.session.frqIndex === 'number') setFrqIndex(payload.session.frqIndex);
       if (typeof payload.session.frqText === 'string') setFrqText(payload.session.frqText);
+      if (typeof payload.session.frqFormula === 'string') setFrqFormula(payload.session.frqFormula);
       if (payload.session.frqResponses) setFrqResponses(payload.session.frqResponses);
+      if (payload.session.frqFormulas) setFrqFormulas(payload.session.frqFormulas);
       if ('frqGrade' in payload.session) setFrqGrade(payload.session.frqGrade ?? null);
       if (payload.session.frqResults) setFrqResults(payload.session.frqResults);
       if (typeof payload.session.frqFinished === 'boolean') setFrqFinished(payload.session.frqFinished);
@@ -594,6 +606,7 @@ export default function App() {
     setFrqIds(ids);
     setFrqIndex(0);
     setFrqText(ids[0] ? (frqResponses[ids[0]] ?? '') : '');
+    setFrqFormula(ids[0] ? (frqFormulas[ids[0]] ?? '') : '');
     setFrqExportNotice('');
     setFrqGrade(null);
     setFrqResults([]);
@@ -614,11 +627,27 @@ export default function App() {
     }
   };
 
+  const handleFrqFormulaChange = (latex: string) => {
+    setFrqFormula(latex);
+    if (activeFrqItem) {
+      setFrqFormulas((prev) => ({ ...prev, [activeFrqItem.id]: latex }));
+    }
+  };
+
   const handleDownloadFrqTxt = () => {
     const latestResponses = activeFrqItem
       ? { ...frqResponses, [activeFrqItem.id]: frqText }
       : frqResponses;
-    const txt = formatFrqResponsesTxt(NOTES_FRQ_ITEMS, frqIds, latestResponses, frqFilter);
+    const latestFormulas = activeFrqItem
+      ? { ...frqFormulas, [activeFrqItem.id]: frqFormula }
+      : frqFormulas;
+    const txt = formatFrqResponsesTxt(
+      NOTES_FRQ_ITEMS,
+      frqIds,
+      latestResponses,
+      frqFilter,
+      latestFormulas
+    );
     const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -633,7 +662,16 @@ export default function App() {
     const latestResponses = activeFrqItem
       ? { ...frqResponses, [activeFrqItem.id]: frqText }
       : frqResponses;
-    const txt = formatFrqResponsesTxt(NOTES_FRQ_ITEMS, frqIds, latestResponses, frqFilter);
+    const latestFormulas = activeFrqItem
+      ? { ...frqFormulas, [activeFrqItem.id]: frqFormula }
+      : frqFormulas;
+    const txt = formatFrqResponsesTxt(
+      NOTES_FRQ_ITEMS,
+      frqIds,
+      latestResponses,
+      frqFilter,
+      latestFormulas
+    );
     try {
       await navigator.clipboard.writeText(txt);
       setFrqExportNotice('Copied .txt');
@@ -646,13 +684,17 @@ export default function App() {
     const latestResponses = activeFrqItem
       ? { ...frqResponses, [activeFrqItem.id]: frqText }
       : frqResponses;
+    const latestFormulas = activeFrqItem
+      ? { ...frqFormulas, [activeFrqItem.id]: frqFormula }
+      : frqFormulas;
     setFrqResponses(latestResponses);
+    setFrqFormulas(latestFormulas);
 
     const results = frqIds.map((id) => {
       const item = NOTES_FRQ_ITEMS.find((it) => it.id === id);
       if (!item) return { id, passed: false };
-      const resp = (latestResponses[id] ?? '').trim();
-      return { id, passed: resp.length > 0 && gradeFrqApproach(item, resp).passed };
+      const combined = `${latestResponses[id] ?? ''}\n${latestFormulas[id] ?? ''}`.trim();
+      return { id, passed: combined.length > 0 && gradeFrqApproach(item, combined).passed };
     });
 
     setFrqResults(results);
@@ -684,11 +726,14 @@ export default function App() {
   const handlePrevFrq = () => {
     if (!activeFrqItem || frqIndex <= 0) return;
     const updatedResponses = { ...frqResponses, [activeFrqItem.id]: frqText };
+    const updatedFormulas = { ...frqFormulas, [activeFrqItem.id]: frqFormula };
     setFrqResponses(updatedResponses);
+    setFrqFormulas(updatedFormulas);
     const prevIdx = frqIndex - 1;
     const prevId = frqIds[prevIdx];
     setFrqIndex(prevIdx);
     setFrqText(updatedResponses[prevId] ?? '');
+    setFrqFormula(updatedFormulas[prevId] ?? '');
   };
 
   const handleNextFrq = () => {
@@ -698,11 +743,14 @@ export default function App() {
       return;
     }
     const updatedResponses = { ...frqResponses, [activeFrqItem.id]: frqText };
+    const updatedFormulas = { ...frqFormulas, [activeFrqItem.id]: frqFormula };
     setFrqResponses(updatedResponses);
+    setFrqFormulas(updatedFormulas);
     const nextIdx = frqIndex + 1;
     const nextId = frqIds[nextIdx];
     setFrqIndex(nextIdx);
     setFrqText(updatedResponses[nextId] ?? '');
+    setFrqFormula(updatedFormulas[nextId] ?? '');
   };
 
   // Determine next subunit or Unit Quiz CTA when current subunit is complete
@@ -880,7 +928,8 @@ export default function App() {
                 const item = NOTES_FRQ_ITEMS.find((it) => it.id === res.id);
                 if (!item) return null;
                 const savedResp = (frqResponses[item.id] ?? '').trim();
-                const grade = gradeFrqApproach(item, savedResp);
+                const savedForm = (frqFormulas[item.id] ?? '').trim();
+                const grade = gradeFrqApproach(item, `${savedResp}\n${savedForm}`.trim());
                 return (
                   <div key={item.id} className="review-item">
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
@@ -892,6 +941,12 @@ export default function App() {
                     <div style={{ marginBottom: 6, color: 'var(--muted)' }}>
                       <strong>Yours:</strong> {savedResp || '[No response]'}
                     </div>
+                    {savedForm && (
+                      <div style={{ marginBottom: 6 }}>
+                        <strong>Formula: </strong>
+                        <MathText text={`$${savedForm}$`} />
+                      </div>
+                    )}
                     <div className="solution-box" style={{ marginTop: 6 }}>
                       <strong>Notes Approach: </strong>
                       <MathText text={item.generalApproach} />
@@ -974,7 +1029,11 @@ export default function App() {
                   Notes FRQ · {frqIndex + 1} / {frqIds.length} · <MathText text={activeFrqItem.title} />
                 </span>
                 <span className="source-tag">
-                  {frqIds.filter((id) => ((id === activeFrqItem.id ? frqText : frqResponses[id]) ?? '').trim().length > 0).length}/{frqIds.length} answered · Notes {activeFrqItem.notesPages}
+                  {frqIds.filter((id) => {
+                    const r = (id === activeFrqItem.id ? frqText : frqResponses[id]) ?? '';
+                    const f = (id === activeFrqItem.id ? frqFormula : frqFormulas[id]) ?? '';
+                    return r.trim().length > 0 || f.trim().length > 0;
+                  }).length}/{frqIds.length} answered · Notes {activeFrqItem.notesPages}
                 </span>
               </div>
 
@@ -987,7 +1046,7 @@ export default function App() {
               <textarea
                 className="frq-textarea"
                 rows={4}
-                placeholder="Write the method, substitutions/tests, setup formula, and key checks (Cmd/Ctrl + Enter for next)..."
+                placeholder="Write the method, substitutions/tests, and key checks..."
                 value={frqText}
                 onChange={(e) => handleFrqTextChange(e.target.value)}
                 onKeyDown={(e) => {
@@ -997,6 +1056,14 @@ export default function App() {
                   }
                 }}
               />
+
+              <div className="frq-ask">Formula / Setup (optional — type int, sum, pi, theta, sqrt)</div>
+              <div style={{ marginBottom: 14 }}>
+                <DesmosMathInput
+                  value={frqFormula}
+                  onChange={handleFrqFormulaChange}
+                />
+              </div>
 
               <div className="actions">
                 <button
