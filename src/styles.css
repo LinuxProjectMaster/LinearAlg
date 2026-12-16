@@ -519,6 +519,51 @@ body {
   background: #e2e8f0;
 }
 
+.matrix-size-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.matrix-size-picker select {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 12px;
+  background: var(--bg);
+}
+
+.multi-choice-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.choice-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.choice-btn.selected .choice-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .choices {
   display: flex;
   flex-direction: column;

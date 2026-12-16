@@ -1,5 +1,5 @@
 import type { Question } from '../types/question';
-import { instantiateQuestion } from './questionGenerator';
+import { instantiateQuestion } from './questionGenerator.ts';
 
 export interface ReviewItem {
   conceptType: string;
@@ -57,12 +57,6 @@ export function emptySubunitProgress(): SubunitProgress {
   };
 }
 
-/**
- * Selects the next practice question for a subunit so the learner:
- * 1) Never repeats the exact same question or consecutive concept type unnecessarily
- * 2) Covers WebAssign, Checkpoint, and Exam questions across diverse concept types
- * 3) Re-encounters any missed concept type after 1-2 intervening questions to ensure mastery
- */
 export function pickNextPracticeQuestion(
   pool: Question[],
   progress: SubunitProgress
@@ -75,11 +69,9 @@ export function pickNextPracticeQuestion(
   const seenSet = new Set(progress.seenIds ?? []);
   const masteredSet = new Set(progress.masteredConcepts);
 
-  // Strictly prefer problems not yet seen/skipped/answered in the current cycle
   const unseenCandidates = candidates.filter((q) => !seenSet.has(q.id) && !answeredSet.has(q.id));
   const activePool = unseenCandidates.length > 0 ? unseenCandidates : candidates;
 
-  // 1. Check due review item (missed earlier, now cooled down)
   const dueReview = progress.reviewQueue.find((r) => r.cooldown <= 0);
   if (dueReview) {
     const dueMatch = activePool.filter(
@@ -90,18 +82,13 @@ export function pickNextPracticeQuestion(
     }
   }
 
-  // Score candidates to prioritize:
-  // - unseen questions (+100)
-  // - unmastered concept types (+50)
-  // - different concept type from last question (+40)
-  // - checkpoint / exam questions mixed in early (+15)
   const scored = activePool.map((q) => {
     let score = 0;
     if (!seenSet.has(q.id)) score += 100;
     if (!answeredSet.has(q.id)) score += 60;
     if (!masteredSet.has(q.conceptType)) score += 50;
     if (q.conceptType !== progress.lastConceptType) score += 40;
-    if (q.source === 'checkpoint' || q.source === 'exam') score += 15;
+    if (q.source === 'exam' || q.source === 'webwork') score += 15;
     return { q, score };
   });
 
@@ -109,9 +96,6 @@ export function pickNextPracticeQuestion(
   return instantiateQuestion(scored[0].q);
 }
 
-/**
- * Updates subunit progress after finishing or skipping a question.
- */
 export function recordPracticeOutcome(
   prev: SubunitProgress,
   question: Question,
@@ -125,12 +109,10 @@ export function recordPracticeOutcome(
 
   seenSet.add(question.id);
   if (poolSize && seenSet.size >= poolSize) {
-    // Once all problems in the section have been seen, start a fresh cycle keeping only the current question marked seen
     seenSet.clear();
     seenSet.add(question.id);
   }
 
-  // Tick down existing cooldowns
   let nextReview = prev.reviewQueue
     .map((item) => ({ ...item, cooldown: item.cooldown - 1 }))
     .filter((item) => !(outcome === true && item.conceptType === question.conceptType));
@@ -143,7 +125,6 @@ export function recordPracticeOutcome(
     answeredSet.add(question.id);
     masteredSet.add(question.conceptType);
   } else if (outcome === false) {
-    // Missed twice: schedule concept for follow-up after 1-2 other questions
     if (!nextReview.some((r) => r.conceptType === question.conceptType)) {
       nextReview = [...nextReview, { conceptType: question.conceptType, cooldown: 1 }];
     }
@@ -161,10 +142,6 @@ export function recordPracticeOutcome(
   };
 }
 
-/**
- * Builds a Unit Quiz covering all subunits in the unit,
- * drawing from Exam, Checkpoint, and WebAssign questions with distinct concept types.
- */
 export function buildUnitQuiz(
   unitQuestions: Question[],
   subunitIds: string[],
@@ -174,29 +151,25 @@ export function buildUnitQuiz(
   const usedIds = new Set<string>();
   const usedConcepts = new Set<string>();
 
-  // First pass: pick 1 strong question (preferring exam/checkpoint) per subunit
+  const srcRank = (s: Question['source']) => (s === 'exam' ? 3 : s === 'webwork' ? 2 : 1);
+
   for (const sub of subunitIds) {
     if (picked.length >= count) break;
     const subPool = unitQuestions.filter((q) => q.subunit === sub && !usedIds.has(q.id));
     if (subPool.length === 0) continue;
-    subPool.sort((a, b) => {
-      const rank = (s: Question['source']) => (s === 'exam' ? 3 : s === 'checkpoint' ? 2 : 1);
-      return rank(b.source) - rank(a.source);
-    });
+    subPool.sort((a, b) => srcRank(b.source) - srcRank(a.source));
     const choice = subPool[0];
     picked.push(choice);
     usedIds.add(choice.id);
     usedConcepts.add(choice.conceptType);
   }
 
-  // Second pass: fill remaining slots with diverse concept types, preferring exam/checkpoint
   if (picked.length < count) {
     const remaining = unitQuestions
       .filter((q) => !usedIds.has(q.id))
       .sort((a, b) => {
         const conceptBonusA = usedConcepts.has(a.conceptType) ? 0 : 10;
         const conceptBonusB = usedConcepts.has(b.conceptType) ? 0 : 10;
-        const srcRank = (s: Question['source']) => (s === 'exam' ? 3 : s === 'checkpoint' ? 2 : 1);
         return conceptBonusB + srcRank(b.source) - (conceptBonusA + srcRank(a.source));
       });
     for (const q of remaining) {
@@ -210,19 +183,16 @@ export function buildUnitQuiz(
   return picked.map(instantiateQuestion);
 }
 
-export const UNEXAMINED_SUBUNITS = new Set(['10.1', '10.2', '10.3', '10.4']);
-
 /**
- * Returns the subunit IDs not covered on Exams 1, 2, or 3 (Unit 10: 10.1-10.4).
+ * Post-Exam 3 topics not covered on Exams 1, 2, or 3:
+ * 3.5 Markov Chains, 8.4 SVD, 10.1 Inner Product Spaces, 11.1 Quadratic Forms.
  */
+export const UNEXAMINED_SUBUNITS = new Set(['3.5', '8.4', '10.1', '11.1']);
+
 export function getUnexaminedSubunits(_allQuestions?: Question[], _allSubunits?: string[]): Set<string> {
   return new Set(UNEXAMINED_SUBUNITS);
 }
 
-/**
- * Picks the next question for the exclusive Unit 10 (non-Exam 1-3) practice mode,
- * cycling across 10.1, 10.2, 10.3, and 10.4 without getting stuck on one type.
- */
 export function pickNextUnexaminedQuestion(
   allQuestions: Question[],
   progress: SubunitProgress
@@ -239,9 +209,11 @@ export function pickNextUnexaminedQuestion(
   const unseenCandidates = candidates.filter((q) => !seenSet.has(q.id) && !answeredSet.has(q.id));
   const activePool = unseenCandidates.length > 0 ? unseenCandidates : candidates;
 
-  const countBySub: Record<string, number> = { '10.1': 0, '10.2': 0, '10.3': 0, '10.4': 0 };
+  const countBySub: Record<string, number> = { '3.5': 0, '8.4': 0, '10.1': 0, '11.1': 0 };
   for (const q of pool) {
-    if (answeredSet.has(q.id) || seenSet.has(q.id)) countBySub[q.subunit] = (countBySub[q.subunit] ?? 0) + 1;
+    if (answeredSet.has(q.id) || seenSet.has(q.id)) {
+      countBySub[q.subunit] = (countBySub[q.subunit] ?? 0) + 1;
+    }
   }
   const minSubCount = Math.min(...Object.values(countBySub));
 
@@ -263,7 +235,7 @@ export function pickNextUnexaminedQuestion(
     if (q.conceptType !== progress.lastConceptType) score += 40;
     if ((countBySub[q.subunit] ?? 0) === minSubCount) score += 60;
     if (q.subunit !== lastSubunit) score += 25;
-    if (q.source === 'checkpoint') score += 15;
+    if (q.source === 'exam' || q.source === 'webwork') score += 15;
     return { q, score };
   });
 
@@ -273,9 +245,8 @@ export function pickNextUnexaminedQuestion(
 
 /**
  * Builds a weighted Final Exam Practice set:
- * - Heavily weights Unit 10 (10.1-10.4, not covered on Exams 1-3): 10 of 16 questions (~62.5%)
- * - Includes 6 questions across Units 6, 7, 8, and 11 (prioritizing Exam/Checkpoint items)
- * - Prioritizes unseen questions across Retake/New Set runs and diverse conceptTypes
+ * - Heavily weights Post-Exam 3 topics (3.5, 8.4, 10.1, 11.1): 10 of 16 questions (~62.5%)
+ * - Includes 6 questions from Exam 1-3 units (1..8 excluding post-Exam 3 subunits)
  */
 export function buildFinalExam(
   allQuestions: Question[],
@@ -289,7 +260,7 @@ export function buildFinalExam(
   const usedIds = new Set<string>();
   const usedConcepts = new Set<string>();
 
-  const pickBestFromPool = (pool: Question[], preferCheckpointOrExam: boolean): Question | null => {
+  const pickBestFromPool = (pool: Question[], preferExamOrWebwork: boolean): Question | null => {
     const avail = pool.filter((q) => !usedIds.has(q.id));
     if (avail.length === 0) return null;
     avail.sort((a, b) => {
@@ -297,9 +268,9 @@ export function buildFinalExam(
         let s = 0;
         if (!seenSet.has(q.id)) s += 100;
         if (!usedConcepts.has(q.conceptType)) s += 30;
-        if (preferCheckpointOrExam) {
-          if (q.source === 'checkpoint') s += 20;
-          else if (q.source === 'exam') s += 15;
+        if (preferExamOrWebwork) {
+          if (q.source === 'exam') s += 20;
+          else if (q.source === 'webwork') s += 15;
         }
         return s;
       };
@@ -308,13 +279,12 @@ export function buildFinalExam(
     return avail[0];
   };
 
-  // 1. Heavy weight: 10 questions from Unit 10 (at least 2 from each of 10.1, 10.2, 10.3, 10.4)
-  const unit10Target = Math.min(10, Math.round(totalCount * 0.625));
-  const unit10Subs = ['10.1', '10.2', '10.3', '10.4'];
-  // 2 per subunit first (8 questions), then 2 more across 10.1-10.4
+  // 1. Heavy weight: 10 questions from Post-Exam 3 subunits (at least 2 per subunit)
+  const postExamTarget = Math.min(10, Math.round(totalCount * 0.625));
+  const postExamSubs = ['3.5', '8.4', '10.1', '11.1'];
   for (let round = 0; round < 2; round++) {
-    for (const sub of unit10Subs) {
-      if (picked.length >= unit10Target) break;
+    for (const sub of postExamSubs) {
+      if (picked.length >= postExamTarget) break;
       const chosen = pickBestFromPool(
         allQuestions.filter((q) => q.subunit === sub),
         true
@@ -326,7 +296,7 @@ export function buildFinalExam(
       }
     }
   }
-  while (picked.length < unit10Target) {
+  while (picked.length < postExamTarget) {
     const chosen = pickBestFromPool(
       allQuestions.filter((q) => unexamined.has(q.subunit)),
       true
@@ -337,12 +307,12 @@ export function buildFinalExam(
     usedConcepts.add(chosen.conceptType);
   }
 
-  // 2. Remaining slots (~37.5%): cover Exam 1-3 units (Units 6, 7, 8, 11)
-  const priorUnits = [6, 7, 8, 11];
+  // 2. Remaining slots: cover Exam 1-3 units
+  const priorUnits = [1, 2, 3, 4, 5, 6, 7, 8];
   for (const u of priorUnits) {
     if (picked.length >= totalCount) break;
     const chosen = pickBestFromPool(
-      allQuestions.filter((q) => q.unit === u),
+      allQuestions.filter((q) => q.unit === u && !unexamined.has(q.subunit)),
       true
     );
     if (chosen) {
@@ -352,12 +322,12 @@ export function buildFinalExam(
     }
   }
 
-  // Fill remaining slots (e.g. 2 more from Units 7 & 11)
   while (picked.length < totalCount) {
-    const chosen = pickBestFromPool(
-      allQuestions.filter((q) => !unexamined.has(q.subunit)),
-      true
-    ) ?? pickBestFromPool(allQuestions, true);
+    const chosen =
+      pickBestFromPool(
+        allQuestions.filter((q) => !unexamined.has(q.subunit)),
+        true
+      ) ?? pickBestFromPool(allQuestions, true);
     if (!chosen) break;
     picked.push(chosen);
     usedIds.add(chosen.id);
@@ -371,4 +341,3 @@ export function buildFinalExam(
 
   return { questions: picked.map(instantiateQuestion), unexaminedSubunits: unexamined };
 }
-

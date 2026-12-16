@@ -54,9 +54,9 @@ function getInitialBootState(): { progress: AppProgress; session: SessionSnapsho
 }
 
 const SOURCE_NAMES: Record<Question['source'], string> = {
-  webassign: 'WebAssign',
-  checkpoint: 'Checkpoint',
   exam: 'Exam',
+  notes: 'Notes',
+  webwork: 'WeBWorK',
 };
 
 const ENCOURAGEMENTS = [
@@ -71,9 +71,9 @@ const ENCOURAGEMENTS = [
 export default function App() {
   const boot = useMemo(getInitialBootState, []);
   const [progress, setProgress] = useState<AppProgress>(boot.progress);
-  const [expandedUnit, setExpandedUnit] = useState<number>(boot.session?.expandedUnit ?? 6);
+  const [expandedUnit, setExpandedUnit] = useState<number>(boot.session?.expandedUnit ?? 1);
   const [mode, setMode] = useState<AppMode>(
-    boot.session?.mode ?? { type: 'practice', unit: 6, subunit: '6.3' }
+    boot.session?.mode ?? { type: 'practice', unit: 1, subunit: '1.1' }
   );
 
   // Active practice question state
@@ -464,7 +464,7 @@ export default function App() {
   const handleResetProgress = () => {
     clearLocalState();
     setProgress({ subunits: {}, quizzes: {} });
-    openPractice(6, '6.3');
+    openPractice(1, '1.1');
   };
 
   const buildCurrentPayload = (): SavePayload => ({
@@ -526,7 +526,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `calc2-prep-save-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `apma3080-prep-save-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setSaveNotice('Downloaded save file.');
@@ -652,7 +652,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `calc2-notes-frq-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.download = `apma3080-notes-frq-${new Date().toISOString().slice(0, 10)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
     setFrqExportNotice('Downloaded .txt');
@@ -772,7 +772,7 @@ export default function App() {
       <ConfettiBurst triggerKey={confettiKey} big={confettiBig} />
       <aside className="sidebar">
         <div className="brand">
-          <span>Calc II Prep</span>
+          <span>APMA 3080 Prep</span>
           <div className="brand-actions">
             <button
               type="button"
@@ -855,7 +855,7 @@ export default function App() {
             className={`subunit-btn final-btn ${mode.type === 'unexamined' ? 'active' : ''}`}
             onClick={openUnexaminedPractice}
           >
-            <span>Non-Exam Practice (10.1–10.4)</span>
+            <span>Post-Exam 3 (3.5, 8.4, 10.1, 11.1)</span>
             <span className={`pill ${progress.unexaminedPractice?.completed ? 'done' : ''}`}>
               {progress.unexaminedPractice?.completed
                 ? '✓'
@@ -989,7 +989,7 @@ export default function App() {
           ) : activeFrqItem ? (
             <div className="card">
               <div className="frq-filters">
-                {(['All', 'Exam 1', 'Exam 2', 'Exam 3', 'Unit 10', 'Complex'] as FrqGroupFilter[]).map((grp) => (
+                {(['All', 'Exam 1', 'Exam 2', 'Exam 3', 'Post-Exam 3'] as FrqGroupFilter[]).map((grp) => (
                   <button
                     key={grp}
                     type="button"
@@ -1057,7 +1057,7 @@ export default function App() {
                 }}
               />
 
-              <div className="frq-ask">Formula / Setup (optional — type int, sum, pi, theta, sqrt)</div>
+              <div className="frq-ask">Formula / Setup (optional — insert vectors/matrices or type LaTeX)</div>
               <div style={{ marginBottom: 14 }}>
                 <DesmosMathInput
                   value={frqFormula}
@@ -1111,11 +1111,11 @@ export default function App() {
               return (
                 <div className="final-breakdown">
                   <span>
-                    Unit 10 (not on Exams 1–3):{' '}
+                    Post-Exam 3 (3.5, 8.4, 10.1, 11.1):{' '}
                     <strong>{highWeight.filter((r) => r.correct).length}/{highWeight.length}</strong>
                   </span>
                   <span>
-                    Exam 1–3 units (6, 7, 8, 11):{' '}
+                    Exam 1–3 topics (Units 1–8):{' '}
                     <strong>{priorExam.filter((r) => r.correct).length}/{priorExam.length}</strong>
                   </span>
                 </div>
@@ -1158,9 +1158,9 @@ export default function App() {
                   <button
                     type="button"
                     className="btn"
-                    onClick={() => openPractice(10, '10.1')}
+                    onClick={openUnexaminedPractice}
                   >
-                    Practice Unit 10
+                    Practice Post-Exam 3
                   </button>
                   <button type="button" className="btn primary" onClick={startFinalExam}>
                     New Final Set
@@ -1176,7 +1176,7 @@ export default function App() {
                 {mode.type === 'practice'
                   ? `Unit ${currentUnitDef.unit} › ${mode.subunit} ${currentSubunitDef?.title ?? ''}`
                   : mode.type === 'unexamined'
-                    ? `Non-Exam Practice › ${activeQuestion.subunit}`
+                    ? `Post-Exam 3 Practice › ${activeQuestion.subunit}`
                     : mode.type === 'final'
                       ? `Final Exam · ${quizIndex + 1} / ${quizQuestions.length}`
                       : `Unit ${currentUnitDef.unit} Quiz · ${quizIndex + 1} / ${quizQuestions.length}`}
@@ -1246,6 +1246,40 @@ export default function App() {
                             <MathText text={opt.label} />
                           </button>
                         ))}
+                      </div>
+                    ) : part.kind === 'multi_choice' && part.options ? (
+                      <div className="choices">
+                        <div className="multi-choice-note">
+                          {activeQuestion.source === 'exam'
+                            ? 'Select 1 or 2 correct statements:'
+                            : 'Select all correct statements:'}
+                        </div>
+                        {part.options.map((opt) => {
+                          const selectedSet = new Set(val.split(',').map((s) => s.trim()).filter(Boolean));
+                          const isSelected = selectedSet.has(opt.id);
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              disabled={locked}
+                              className={`choice-btn ${isSelected ? 'selected' : ''}`}
+                              onClick={() => {
+                                const next = new Set(selectedSet);
+                                if (next.has(opt.id)) next.delete(opt.id);
+                                else next.add(opt.id);
+                                setInputs((prev) => ({
+                                  ...prev,
+                                  [part.id]: Array.from(next).sort().join(','),
+                                }));
+                              }}
+                            >
+                              <span className="choice-check" aria-hidden="true">
+                                {isSelected ? '✓' : ''}
+                              </span>
+                              <MathText text={opt.label} />
+                            </button>
+                          );
+                        })}
                       </div>
                     ) : (
                       <div className="input-row">

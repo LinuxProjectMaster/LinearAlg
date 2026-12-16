@@ -1,0 +1,607 @@
+[
+  {
+    "id": "ww-06-01",
+    "unit": 4,
+    "subunit": "4.1",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P1",
+    "conceptType": "subspaces-of-r3-multi",
+    "prompt": "Which of the following sets are subspaces of $\\mathbb{R}^3$?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. $\\{(x,y,z) \\mid x + y + z = -9\\}$" },
+          { "id": "B", "label": "B. $\\{(x,y,z) \\mid x, y, z > 0\\}$" },
+          { "id": "C", "label": "C. $\\{(x, x+7, x-2) \\mid x \\in \\mathbb{R}\\}$" },
+          { "id": "D", "label": "D. $\\{(x,y,z) \\mid -7x+2y=0,\\; -5x+9z=0\\}$" },
+          { "id": "E", "label": "E. $\\{(x,y,z) \\mid x + y + z = 0\\}$" },
+          { "id": "F", "label": "F. $\\{(9x-3y, -4x+8y, -6x-8y) \\mid x,y \\in \\mathbb{R}\\}$" }
+        ],
+        "answer": ["D", "E", "F"]
+      }
+    ],
+    "hint": "Check if $(0,0,0)$ is in the set and if it is a homogeneous solution set or span.",
+    "solution": "**D, E, F.** A, B, C do not contain $(0,0,0)$. D and E are null spaces of homogeneous linear systems; F is $\\operatorname{span}\\{[9,-4,-6]^T, [-3,8,-8]^T\\}$."
+  },
+  {
+    "id": "ww-06-05",
+    "unit": 4,
+    "subunit": "4.1",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P5",
+    "conceptType": "subspace-axioms-r4",
+    "prompt": "Determine if the subset of $\\mathbb{R}^4$ consisting of vectors $\\begin{bmatrix} a \\\\ a+b \\\\ 5a+3b \\\\ 5b \\end{bmatrix}$ ($a,b\\in\\mathbb{R}$) is a subspace.",
+    "parts": [
+      {
+        "id": "zero",
+        "label": "Contains the zero vector:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "True"
+      },
+      {
+        "id": "add",
+        "label": "Closed under vector addition:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "True"
+      },
+      {
+        "id": "scal",
+        "label": "Closed under scalar multiplication:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "True"
+      },
+      {
+        "id": "sub",
+        "label": "Is a subspace of $\\mathbb{R}^4$:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "True"
+      }
+    ],
+    "hint": "Write the vector as $a\\begin{bmatrix}1\\\\1\\\\5\\\\0\\end{bmatrix} + b\\begin{bmatrix}0\\\\1\\\\3\\\\5\\end{bmatrix}$.",
+    "solution": "All **True** because it is $\\operatorname{span}\\{[1,1,5,0]^T, [0,1,3,5]^T\\}$."
+  },
+  {
+    "id": "ww-06-06",
+    "unit": 4,
+    "subunit": "4.1",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P6",
+    "conceptType": "subspace-failure-at-most-one-nonzero",
+    "prompt": "Determine if the subset of $\\mathbb{R}^3$ consisting of vectors $\\begin{bmatrix} a \\\\ b \\\\ c \\end{bmatrix}$ where **at most one** of $a, b, c$ is nonzero is a subspace.",
+    "parts": [
+      {
+        "id": "zero",
+        "label": "Contains the zero vector:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "True"
+      },
+      {
+        "id": "add",
+        "label": "Closed under vector addition:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "False"
+      },
+      {
+        "id": "scal",
+        "label": "Closed under scalar multiplication:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "True"
+      },
+      {
+        "id": "sub",
+        "label": "Is a subspace of $\\mathbb{R}^3$:",
+        "kind": "choice",
+        "options": [{ "id": "True", "label": "True" }, { "id": "False", "label": "False" }],
+        "answer": "False"
+      }
+    ],
+    "hint": "Add $\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$ and $\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$.",
+    "solution": "Zero vector and scalar multiples stay in the set, but $[1,0,0]^T + [0,0,1]^T = [1,0,1]^T$ has two nonzero entries, so it is **not** closed under addition and **not** a subspace."
+  },
+  {
+    "id": "ww-06-02",
+    "unit": 4,
+    "subunit": "4.2",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P2",
+    "conceptType": "basis-parametric-subspace",
+    "prompt": "Find a basis of the subspace of $\\mathbb{R}^4$ consisting of all vectors of the form $\\begin{bmatrix} x_1 \\\\ -3x_1 + x_2 \\\\ 2x_1 + 7x_2 \\\\ 3x_1 - 9x_2 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Basis:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 1 \\\\ -3 \\\\ 2 \\\\ 3 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 7 \\\\ -9 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Split into $x_1\\vec{v}_1 + x_2\\vec{v}_2$.",
+    "solution": "Factoring out $x_1$ and $x_2$ gives the linearly independent spanning set $\\left\\{\\begin{bmatrix}1\\\\-3\\\\2\\\\3\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\\\7\\\\-9\\end{bmatrix}\\right\\}$."
+  },
+  {
+    "id": "ww-06-03",
+    "unit": 4,
+    "subunit": "4.2",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P3",
+    "conceptType": "basis-parameter-r3",
+    "prompt": "The vectors $\\vec{v}_1 = \\begin{bmatrix}4\\\\-4\\\\0\\end{bmatrix}$, $\\vec{v}_2 = \\begin{bmatrix}-7\\\\2\\\\-7\\end{bmatrix}$, and $\\vec{v}_3 = \\begin{bmatrix}-12\\\\-8\\\\k\\end{bmatrix}$ form a basis for $\\mathbb{R}^3$ if and only if $k \\ne$ ?",
+    "parts": [{ "id": "a", "label": "$k \\ne$", "kind": "numeric", "answer": "-28" }],
+    "hint": "Form $A = [\\vec{v}_1\\;\\vec{v}_2\\;\\vec{v}_3]$ and find when $\\det(A) = 0$ (or row-reduce to see when the last pivot vanishes).",
+    "solution": "$\\det\\begin{bmatrix}4&-7&-12\\\\-4&2&-8\\\\0&-7&k\\end{bmatrix} = 0 \\iff k = -28$."
+  },
+  {
+    "id": "ww-06-04",
+    "unit": 4,
+    "subunit": "4.2",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P4",
+    "conceptType": "basis-of-plane-r3",
+    "prompt": "Find a basis of the subspace of $\\mathbb{R}^3$ defined by $-8x_1 - 7x_2 - 8x_3 = 0$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Basis:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -7 \\\\ 8 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -8 \\\\ 0 \\\\ 8 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Solve for $x_1 = -\\frac{7}{8}x_2 - x_3$ with $x_2, x_3$ free.",
+    "solution": "Any two independent vectors satisfying $-8x_1 - 7x_2 - 8x_3 = 0$, such as $\\left\\{\\begin{bmatrix}-7\\\\8\\\\0\\end{bmatrix}, \\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix}\\right\\}$, form a basis."
+  },
+  {
+    "id": "ww-06-07",
+    "unit": 4,
+    "subunit": "4.2",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P7",
+    "conceptType": "basis-concepts-multi",
+    "prompt": "Select the true statement(s) below:",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. A single vector by itself is linearly dependent" },
+          { "id": "B", "label": "B. A basis is a spanning set that is as large as possible" },
+          { "id": "C", "label": "C. The columns of an invertible $n\\times n$ matrix form a basis for $\\mathbb{R}^n$" },
+          { "id": "D", "label": "D. In some cases, the linear dependence relations among the columns of a matrix can be affected by elementary row operations" },
+          { "id": "E", "label": "E. If $H = \\operatorname{span}\\{b_1, \\dots, b_p\\}$, then $\\{b_1, \\dots, b_p\\}$ is a basis for $H$" }
+        ],
+        "answer": ["C"]
+      }
+    ],
+    "hint": "A basis is a **minimal** spanning set (linearly independent), and row operations preserve column linear dependence relations.",
+    "solution": "**C.** A single nonzero vector is independent; a basis is a *minimal* spanning set; row operations preserve column relations; spanning sets need not be independent."
+  },
+  {
+    "id": "ww-06-09",
+    "unit": 4,
+    "subunit": "4.2",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P9",
+    "conceptType": "subspace-dimensions",
+    "prompt": "Find the dimension of each subspace:\n\nA. $\\operatorname{span}\\left\\{\\begin{bmatrix}-2\\\\-2\\end{bmatrix}, \\begin{bmatrix}5\\\\5\\end{bmatrix}\\right\\}$\nB. $\\operatorname{span}\\left\\{\\begin{bmatrix}7\\\\-11\\end{bmatrix}, \\begin{bmatrix}-22\\\\33\\end{bmatrix}\\right\\}$\nC. $\\operatorname{span}\\left\\{\\begin{bmatrix}2\\\\2\\\\2\\end{bmatrix}, \\begin{bmatrix}-6\\\\-6\\\\-6\\end{bmatrix}, \\begin{bmatrix}4\\\\4\\\\4\\end{bmatrix}\\right\\}$\nD. $\\operatorname{span}\\left\\{\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}, \\begin{bmatrix}-3\\\\3\\\\-3\\end{bmatrix}, \\begin{bmatrix}2\\\\7\\\\8\\end{bmatrix}\\right\\}$\nE. $\\operatorname{span}\\left\\{\\begin{bmatrix}0\\\\0\\\\0\\end{bmatrix}, \\begin{bmatrix}4\\\\0\\\\0\\end{bmatrix}, \\begin{bmatrix}5\\\\-1\\\\0\\end{bmatrix}, \\begin{bmatrix}1\\\\5\\\\5\\end{bmatrix}\\right\\}$",
+    "parts": [
+      { "id": "a", "label": "Dim(A) =", "kind": "numeric", "answer": "1" },
+      { "id": "b", "label": "Dim(B) =", "kind": "numeric", "answer": "2" },
+      { "id": "c", "label": "Dim(C) =", "kind": "numeric", "answer": "1" },
+      { "id": "d", "label": "Dim(D) =", "kind": "numeric", "answer": "2" },
+      { "id": "e", "label": "Dim(E) =", "kind": "numeric", "answer": "3" }
+    ],
+    "hint": "Check carefully in B: $7(-33) - (-11)(-22) \\ne 0$ (watch out—not a scalar multiple!).",
+    "solution": "A: parallel ($1$). B: $7\\cdot 33 - (-11)(-22) = -11 \\ne 0$ ($2$). C: all multiples of $[1,1,1]^T$ ($1$). D: first two parallel, third independent ($2$). E: zero vector ignored, last 3 triangular ($3$)."
+  },
+  {
+    "id": "ww-06-11",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P11",
+    "conceptType": "kernel-and-image-2x2",
+    "prompt": "Let $A = \\begin{bmatrix} -8 & -16 \\\\ 6 & 12 \\end{bmatrix}$. Find bases for the kernel ($\\operatorname{Null}(A)$) and image ($\\operatorname{Col}(A)$) of $T(\\vec{x}) = A\\vec{x}$.",
+    "parts": [
+      {
+        "id": "ker",
+        "label": "Basis for $\\ker(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -2 \\\\ 1 \\end{bmatrix} \\right\\}"
+      },
+      {
+        "id": "im",
+        "label": "Basis for $\\operatorname{Im}(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -8 \\\\ 6 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Column 2 is $2 \\times$ column 1, so $2x_1 + 4x_2 = 0$ gives the kernel and column 1 spans the image.",
+    "solution": "RREF gives $x_1 + 2x_2 = 0 \\Rightarrow \\ker(A) = \\operatorname{span}\\{[-2,1]^T\\}$, while $\\operatorname{Im}(A) = \\operatorname{span}\\{[-8,6]^T\\}$."
+  },
+  {
+    "id": "ww-06-12",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "webwork",
+    "sourceLabel": "HW 06 · P12",
+    "conceptType": "kernel-and-image-2x3",
+    "prompt": "Let $A = \\begin{bmatrix} -6 & 0 & 2 \\\\ 6 & 0 & -2 \\end{bmatrix}$. Find bases for $\\ker(A)$ and $\\operatorname{Im}(A)$.",
+    "parts": [
+      {
+        "id": "ker",
+        "label": "Basis for $\\ker(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 3 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix} \\right\\}"
+      },
+      {
+        "id": "im",
+        "label": "Basis for $\\operatorname{Im}(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -6 \\\\ 6 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "$-6x_1 + 2x_3 = 0 \\Rightarrow x_3 = 3x_1$ and $x_2$ is free.",
+    "solution": "$\\ker(A)$ has basis $\\{[1,0,3]^T, [0,1,0]^T\\}$ and $\\operatorname{Im}(A)$ has basis $\\{[-6,6]^T\\}$."
+  },
+  {
+    "id": "ww-07-01",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "webwork",
+    "sourceLabel": "HW 07 · P1",
+    "conceptType": "column-space-basis-4x5",
+    "prompt": "Find a basis for the column space of $A = \\begin{bmatrix} 0 & 1 & -3 & 4 & 3 \\\\ 1 & 2 & -2 & -2 & -1 \\\\ 1 & 3 & -5 & 2 & 3 \\\\ 1 & 2 & -2 & -2 & -1 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Basis for $\\operatorname{Col}(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 3 \\\\ -1 \\\\ 3 \\\\ -1 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Row-reduce $A$ to locate pivot columns (columns $1, 2, 4$ or $1, 2, 5$ since col 4 and col 5 span the same direction beyond cols 1–2), then take the corresponding columns of **original** $A$.",
+    "solution": "Cols $1, 2, 4$ (equivalently $1, 2, 5$) of $A$ are linearly independent and span $\\operatorname{Col}(A)$ ($\\operatorname{rank}=3$)."
+  },
+  {
+    "id": "ww-07-02",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "webwork",
+    "sourceLabel": "HW 07 · P2",
+    "conceptType": "row-space-basis-3x5",
+    "prompt": "Find a basis for the row space of $A = \\begin{bmatrix} 2 & 2 & -2 & -4 & -3 \\\\ 4 & -1 & -5 & -8 & -5 \\\\ 0 & 5 & 1 & 0 & -1 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Basis for $\\operatorname{Row}(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 2 \\\\ 2 \\\\ -2 \\\\ -4 \\\\ -3 \\end{bmatrix}, \\begin{bmatrix} 4 \\\\ -1 \\\\ -5 \\\\ -8 \\\\ -5 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Notice $2R_1 - R_2 = R_3$, so row 3 is redundant!",
+    "solution": "Since $2R_1 - R_2 = [0, 5, 1, 0, -1] = R_3$, the first two rows (or the two nonzero rows of $\\operatorname{rref}(A)$) form a basis for $\\operatorname{Row}(A)$."
+  },
+  {
+    "id": "ww-07-04",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "webwork",
+    "sourceLabel": "HW 07 · P4 & P5",
+    "conceptType": "rank-nullity-theorem",
+    "prompt": "(a) Suppose $A$ is a $4\\times 12$ matrix and $T(\\vec{x}) = A\\vec{x}$ is onto. What is $\\operatorname{nullity}(A)$?\n(b) Suppose $B$ is an $n\\times m$ matrix of rank $3$, nullity $4$, and $\\operatorname{Col}(B) \\subseteq \\mathbb{R}^9$. Find the number of rows $n$ and columns $m$ of $B$.",
+    "parts": [
+      { "id": "a", "label": "(a) $\\operatorname{nullity}(A) =$", "kind": "numeric", "answer": "8" },
+      { "id": "b1", "label": "(b) Rows $n =$", "kind": "numeric", "answer": "9" },
+      { "id": "b2", "label": "Columns $m =$", "kind": "numeric", "answer": "7" }
+    ],
+    "hint": "Use $\\operatorname{rank}(M) + \\operatorname{nullity}(M) = \\text{number of columns}$, and $\\operatorname{Col}(M) \\subseteq \\mathbb{R}^{\\text{rows}}$.",
+    "solution": "(a) Onto $\\Rightarrow \\operatorname{rank}(A) = 4$, so $\\operatorname{nullity}(A) = 12 - 4 = 8$. (b) $\\operatorname{Col}(B)\\subseteq\\mathbb{R}^9 \\Rightarrow n=9$; $m = 3 + 4 = 7$."
+  },
+  {
+    "id": "ww-07-11",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "webwork",
+    "sourceLabel": "HW 07 · P11",
+    "conceptType": "matrix-with-given-image",
+    "prompt": "Let $W$ be the set of all vectors $\\begin{bmatrix} -2r - 5s - 5t \\\\ -3r + 4s - 3t \\\\ r - 5s + 2t \\\\ 5r - 4s \\end{bmatrix}$ with $r, s, t \\in \\mathbb{R}$. Find a $4\\times 3$ matrix $A$ (columns ordered by $r, s, t$) such that $W = \\operatorname{Im}(A)$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -2 & -5 & -5 \\\\ -3 & 4 & -3 \\\\ 1 & -5 & 2 \\\\ 5 & -4 & 0 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Read off the coefficients of $r, s, t$ as the 3 columns of $A$.",
+    "solution": "$A\\begin{bmatrix}r\\\\s\\\\t\\end{bmatrix}$ gives $A = \\begin{bmatrix}-2&-5&-5\\\\-3&4&-3\\\\1&-5&2\\\\5&-4&0\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-08-01",
+    "unit": 4,
+    "subunit": "4.4",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P1",
+    "conceptType": "standard-from-b-coords",
+    "prompt": "Consider the basis $B = \\left\\{ \\begin{bmatrix}-1\\\\-3\\end{bmatrix}, \\begin{bmatrix}5\\\\3\\end{bmatrix} \\right\\}$ of $\\mathbb{R}^2$. Find $\\vec{x} \\in \\mathbb{R}^2$ whose coordinate vector is $[\\vec{x}]_B = \\begin{bmatrix}4\\\\-4\\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$\\vec{x} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} -24 \\\\ -24 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Compute $\\vec{x} = 4\\vec{b}_1 - 4\\vec{b}_2$.",
+    "solution": "$4\\begin{bmatrix}-1\\\\-3\\end{bmatrix} - 4\\begin{bmatrix}5\\\\3\\end{bmatrix} = \\begin{bmatrix}-24\\\\-24\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-08-03",
+    "unit": 4,
+    "subunit": "4.4",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P3",
+    "conceptType": "coordinate-vector-r3",
+    "prompt": "Find the coordinate vector $[\\vec{x}]_B$ of $\\vec{x} = \\begin{bmatrix}4\\\\3\\\\-4\\end{bmatrix}$ with respect to $B = \\left\\{ \\begin{bmatrix}1\\\\3\\\\8\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\\\-4\\end{bmatrix}, \\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix} \\right\\}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$[\\vec{x}]_B =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 4 \\\\ -9 \\\\ -72 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Solve $c_1\\vec{b}_1 + c_2\\vec{b}_2 + c_3\\vec{b}_3 = \\vec{x}$ from top component down!",
+    "solution": "$c_1 = 4$, $3(4) + c_2 = 3 \\Rightarrow c_2 = -9$, $8(4) - 4(-9) + c_3 = -4 \\Rightarrow c_3 = -72$."
+  },
+  {
+    "id": "ww-08-10",
+    "unit": 4,
+    "subunit": "4.4",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P10",
+    "conceptType": "change-of-basis-from-graph",
+    "diagram": "/diagrams/Homework08_p10_img0.png",
+    "prompt": "From the figure, $\\mathcal{S} = \\{\\mathbf{e}_1, \\mathbf{e}_2\\}$ is the standard basis and $\\mathcal{B} = \\{\\mathbf{b}_1, \\mathbf{b}_2\\}$ is a custom basis for $\\mathbb{R}^2$.\n\n(a) Find the change-of-basis matrix $P_{\\mathcal{B}\\to\\mathcal{S}} = [\\mathbf{b}_1\\;\\mathbf{b}_2]$.\n(b) Find the change-of-basis matrix $P_{\\mathcal{S}\\to\\mathcal{B}}$ from $\\mathcal{S}$ to $\\mathcal{B}$.\n(c) Find $[3\\mathbf{b}_1 + 8\\mathbf{b}_2]_{\\mathcal{S}}$.\n(d) Find $[9\\mathbf{e}_1 + 8\\mathbf{e}_2]_{\\mathcal{B}}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $P_{\\mathcal{B}\\to\\mathcal{S}} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -1 & 2 \\\\ 2 & 3 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "(b) $P_{\\mathcal{S}\\to\\mathcal{B}} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -\\frac{3}{7} & \\frac{2}{7} \\\\ \\frac{2}{7} & \\frac{1}{7} \\end{bmatrix}"
+      },
+      {
+        "id": "c",
+        "label": "(c) $[3\\mathbf{b}_1 + 8\\mathbf{b}_2]_{\\mathcal{S}} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 13 \\\\ 30 \\end{bmatrix}"
+      },
+      {
+        "id": "d",
+        "label": "(d) $[9\\mathbf{e}_1 + 8\\mathbf{e}_2]_{\\mathcal{B}} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} -\\frac{11}{7} \\\\ \\frac{26}{7} \\end{bmatrix}"
+      }
+    ],
+    "hint": "Read $\\mathbf{b}_1 = (-1, 2)$ and $\\mathbf{b}_2 = (2, 3)$ from the plot, and invert $P_{\\mathcal{B}\\to\\mathcal{S}}$ for (b) and (d).",
+    "solution": "$P_{\\mathcal{B}\\to\\mathcal{S}} = \\begin{bmatrix}-1&2\\\\2&3\\end{bmatrix}$, $P_{\\mathcal{S}\\to\\mathcal{B}} = P_{\\mathcal{B}\\to\\mathcal{S}}^{-1} = \\frac{1}{-7}\\begin{bmatrix}3&-2\\\\-2&-1\\end{bmatrix}$, $[3\\mathbf{b}_1+8\\mathbf{b}_2]_{\\mathcal{S}} = \\begin{bmatrix}13\\\\30\\end{bmatrix}$, and $P_{\\mathcal{S}\\to\\mathcal{B}}\\begin{bmatrix}9\\\\8\\end{bmatrix} = \\begin{bmatrix}-11/7\\\\26/7\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-08-11",
+    "unit": 4,
+    "subunit": "4.4",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P11",
+    "conceptType": "read-custom-basis-grid",
+    "diagram": "/diagrams/Homework08_p11_img0.png",
+    "prompt": "The figure shows a basis $\\mathcal{B} = \\{\\mathbf{b}_1, \\mathbf{b}_2\\}$ for $\\mathbb{R}^2$ and a vector $\\mathbf{v}$. Find the $\\mathcal{B}$-coordinate vector $[\\mathbf{v}]_{\\mathcal{B}}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$[\\mathbf{v}]_{\\mathcal{B}} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 3 \\\\ -2 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Count grid steps along $\\mathbf{b}_1$ and along $\\mathbf{b}_2$ to reach the tip of $\\mathbf{v}$.",
+    "solution": "Moving $3$ units along $\\mathbf{b}_1$ and $-2$ units along $\\mathbf{b}_2$ reaches $\\mathbf{v} = 3\\mathbf{b}_1 - 2\\mathbf{b}_2$, so $[\\mathbf{v}]_{\\mathcal{B}} = \\begin{bmatrix}3\\\\-2\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-08-12",
+    "unit": 4,
+    "subunit": "4.4",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P12",
+    "conceptType": "change-of-basis-b-to-c",
+    "prompt": "Let $B = \\left\\{ \\begin{bmatrix}4\\\\-2\\end{bmatrix}, \\begin{bmatrix}2\\\\5\\end{bmatrix} \\right\\}$ and $C = \\left\\{ \\begin{bmatrix}-2\\\\3\\end{bmatrix}, \\begin{bmatrix}1\\\\-2\\end{bmatrix} \\right\\}$ be bases for $\\mathbb{R}^2$. Find $P$ such that $[\\vec{x}]_C = P[\\vec{x}]_B$ for all $\\vec{x} \\in \\mathbb{R}^2$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$P =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -6 & -9 \\\\ -8 & -16 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Compute $P = C^{-1} B$ where the columns of $B$ and $C$ are the basis vectors.",
+    "solution": "$C^{-1} = \\begin{bmatrix}-2&-1\\\\-3&-2\\end{bmatrix}$, so $P = C^{-1}B = \\begin{bmatrix}-2&-1\\\\-3&-2\\end{bmatrix}\\begin{bmatrix}4&2\\\\-2&5\\end{bmatrix} = \\begin{bmatrix}-6&-9\\\\-8&-16\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-08-04",
+    "unit": 5,
+    "subunit": "5.1",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P4",
+    "conceptType": "minors-and-cofactors",
+    "prompt": "For $A = \\begin{bmatrix} -2 & 4 & 8 \\\\ 9 & -6 & -2 \\\\ 7 & -1 & 9 \\end{bmatrix}$, find the minors $M_{11}, M_{12}, M_{23}$ and cofactors $C_{11}, C_{12}, C_{23}$.",
+    "parts": [
+      { "id": "m11", "label": "$M_{11} =$", "kind": "numeric", "answer": "-56" },
+      { "id": "c11", "label": "$C_{11} =$", "kind": "numeric", "answer": "-56" },
+      { "id": "m12", "label": "$M_{12} =$", "kind": "numeric", "answer": "95" },
+      { "id": "c12", "label": "$C_{12} =$", "kind": "numeric", "answer": "-95" },
+      { "id": "m23", "label": "$M_{23} =$", "kind": "numeric", "answer": "-26" },
+      { "id": "c23", "label": "$C_{23} =$", "kind": "numeric", "answer": "26" }
+    ],
+    "hint": "$M_{ij}$ is the $2\\times 2$ determinant after deleting row $i$ and col $j$, and $C_{ij} = (-1)^{i+j} M_{ij}$.",
+    "solution": "$M_{11} = (-6)(9)-(-2)(-1) = -56 = C_{11}$; $M_{12} = 9(9)-(-2)(7) = 95 \\Rightarrow C_{12}=-95$; $M_{23} = (-2)(-1)-4(7) = -26 \\Rightarrow C_{23}=+26$."
+  },
+  {
+    "id": "ww-08-05",
+    "unit": 5,
+    "subunit": "5.1",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P5 & P6",
+    "conceptType": "cofactor-expansion-4x4",
+    "prompt": "Find the determinants of:\n\n(a) $A = \\begin{bmatrix}-1&0&0&0\\\\0&4&0&0\\\\7&7&1&0\\\\8&9&4&5\\end{bmatrix}$, and (b) $M = \\begin{bmatrix}-1&0&0&1\\\\3&0&1&0\\\\0&2&0&-3\\\\0&2&-2&0\\end{bmatrix}$.",
+    "parts": [
+      { "id": "a", "label": "(a) $\\det(A) =$", "kind": "numeric", "answer": "-20" },
+      { "id": "b", "label": "(b) $\\det(M) =$", "kind": "numeric", "answer": "18" }
+    ],
+    "hint": "$A$ is lower triangular; for $M$, expand along row 1 or column 2 (most zeros).",
+    "solution": "(a) Product of diagonal entries: $(-1)(4)(1)(5) = -20$. (b) Cofactor expansion gives $\\det(M) = 18$."
+  },
+  {
+    "id": "ww-08-07",
+    "unit": 5,
+    "subunit": "5.1",
+    "source": "webwork",
+    "sourceLabel": "HW 08 · P7",
+    "conceptType": "cofactor-derivative-det",
+    "prompt": "Find the derivative $f'(x)$ where $f(x) = \\det\\begin{bmatrix} -7&-5&1&-5&9 \\\\ 8&0&2&7&-1 \\\\ 1&0&0&1&6 \\\\ x&-1&-5&2&-1 \\\\ 7&0&0&0&-7 \\end{bmatrix}$.",
+    "parts": [{ "id": "a", "label": "$f'(x) =$", "kind": "numeric", "answer": "-70" }],
+    "hint": "Expand along column 2 (only two nonzeros: $-5$ and $-1$), and note $x$ only multiplies the cofactor $C_{41}$!",
+    "solution": "The coefficient of $x$ in $f(x)$ is $C_{41} = (-1)^{4+1}\\det\\begin{bmatrix}-5&1&-5&9\\\\0&2&7&-1\\\\0&0&1&6\\\\0&0&0&-7\\end{bmatrix} = -(-5)(2)(1)(-7) = -70$, so $f'(x) = -70$."
+  },
+  {
+    "id": "ww-09-07",
+    "unit": 5,
+    "subunit": "5.1",
+    "source": "webwork",
+    "sourceLabel": "HW 09 · P7",
+    "conceptType": "cofactor-adjugate-inverse-3x3",
+    "prompt": "Let $A = \\begin{bmatrix}-2&0&1\\\\-2&-1&0\\\\1&-2&1\\end{bmatrix}$. Find:\n\n(a) $\\det(A)$, (b) the cofactor matrix $C$, (c) $\\operatorname{adj}(A)$, and (d) $A^{-1}$.",
+    "parts": [
+      { "id": "det", "label": "(a) $\\det(A) =$", "kind": "numeric", "answer": "7" },
+      {
+        "id": "cof",
+        "label": "(b) Cofactor matrix $C =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -1 & 2 & 5 \\\\ -2 & -3 & -4 \\\\ 1 & -2 & 2 \\end{bmatrix}"
+      },
+      {
+        "id": "adj",
+        "label": "(c) $\\operatorname{adj}(A) =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -1 & -2 & 1 \\\\ 2 & -3 & -2 \\\\ 5 & -4 & 2 \\end{bmatrix}"
+      },
+      {
+        "id": "inv",
+        "label": "(d) $A^{-1} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -\\frac{1}{7} & -\\frac{2}{7} & \\frac{1}{7} \\\\ \\frac{2}{7} & -\\frac{3}{7} & -\\frac{2}{7} \\\\ \\frac{5}{7} & -\\frac{4}{7} & \\frac{2}{7} \\end{bmatrix}"
+      }
+    ],
+    "hint": "$\\operatorname{adj}(A) = C^T$ and $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$.",
+    "solution": "$\\det(A)=7$, $C = \\begin{bmatrix}-1&2&5\\\\-2&-3&-4\\\\1&-2&2\\end{bmatrix}$, $\\operatorname{adj}(A) = C^T$, and $A^{-1} = \\frac{1}{7}\\operatorname{adj}(A)$."
+  },
+  {
+    "id": "ww-09-01",
+    "unit": 5,
+    "subunit": "5.2",
+    "source": "webwork",
+    "sourceLabel": "HW 09 · P1",
+    "conceptType": "determinant-algebra-rules",
+    "prompt": "If $A$ and $B$ are $4\\times 4$ matrices with $\\det(A) = -5$ and $\\det(B) = 7$, compute:",
+    "parts": [
+      { "id": "ab", "label": "$\\det(AB) =$", "kind": "numeric", "answer": "-35" },
+      { "id": "s3", "label": "$\\det(3A) =$", "kind": "numeric", "answer": "-405" },
+      { "id": "at", "label": "$\\det(A^T) =$", "kind": "numeric", "answer": "-5" },
+      { "id": "binv", "label": "$\\det(B^{-1}) =$", "kind": "expression", "answer": "\\frac{1}{7}" },
+      { "id": "b3", "label": "$\\det(B^3) =$", "kind": "numeric", "answer": "343" }
+    ],
+    "hint": "Remember $\\det(kA) = k^4 \\det(A)$ for a $4\\times 4$ matrix!",
+    "solution": "$\\det(AB)=-35$, $\\det(3A)=3^4(-5)=-405$, $\\det(A^T)=-5$, $\\det(B^{-1})=1/7$, $\\det(B^3)=7^3=343$."
+  },
+  {
+    "id": "ww-09-03",
+    "unit": 5,
+    "subunit": "5.2",
+    "source": "webwork",
+    "sourceLabel": "HW 09 · P3",
+    "conceptType": "determinant-of-power",
+    "prompt": "If $B = \\begin{bmatrix} 1 & 0 & 1 \\\\ 2 & 2 & -2 \\\\ 1 & -2 & 2 \\end{bmatrix}$, compute $\\det(B^5)$.",
+    "parts": [{ "id": "a", "label": "$\\det(B^5) =$", "kind": "numeric", "answer": "-7776" }],
+    "hint": "Compute $\\det(B)$ first, then use $\\det(B^5) = (\\det B)^5$.",
+    "solution": "$\\det(B) = 1(4-4) + 1(-4-2) = -6$, so $\\det(B^5) = (-6)^5 = -7776$."
+  },
+  {
+    "id": "ww-09-06",
+    "unit": 5,
+    "subunit": "5.2",
+    "source": "webwork",
+    "sourceLabel": "HW 09 · P6",
+    "conceptType": "determinant-multilinearity-rows",
+    "prompt": "If a $4\\times 4$ matrix $A$ with rows $\\vec{v}_1, \\vec{v}_2, \\vec{v}_3, \\vec{v}_4$ has $\\det(A) = -7$, find $\\det\\begin{bmatrix} \\vec{v}_1 \\\\ \\vec{v}_2 \\\\ 2\\vec{v}_3 + 4\\vec{v}_4 \\\\ 9\\vec{v}_3 + 5\\vec{v}_4 \\end{bmatrix}$.",
+    "parts": [{ "id": "a", "label": "$\\det =$", "kind": "numeric", "answer": "182" }],
+    "hint": "By multilinearity in rows 3 and 4, $\\det(\\dots, a\\vec{v}_3+b\\vec{v}_4, c\\vec{v}_3+d\\vec{v}_4) = (ad - bc)\\det(A)$.",
+    "solution": "$(2\\cdot 5 - 4\\cdot 9)\\det(A) = (-26)(-7) = 182$."
+  },
+  {
+    "id": "ww-09-08",
+    "unit": 5,
+    "subunit": "5.2",
+    "source": "webwork",
+    "sourceLabel": "HW 09 · P8",
+    "conceptType": "determinant-row-op-cases",
+    "prompt": "Suppose a $4\\times 4$ matrix $A$ with rows $\\vec{v}_1, \\vec{v}_2, \\vec{v}_3, \\vec{v}_4$ has $\\det(A) = -1$. Compute:",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $\\det\\begin{bmatrix}5\\vec{v}_1\\\\\\vec{v}_2\\\\\\vec{v}_3\\\\\\vec{v}_4\\end{bmatrix} =$",
+        "kind": "numeric",
+        "answer": "-5"
+      },
+      {
+        "id": "b",
+        "label": "(b) $\\det\\begin{bmatrix}\\vec{v}_4\\\\\\vec{v}_1\\\\\\vec{v}_2\\\\\\vec{v}_3\\end{bmatrix} =$",
+        "kind": "numeric",
+        "answer": "1"
+      },
+      {
+        "id": "c",
+        "label": "(c) $\\det\\begin{bmatrix}\\vec{v}_1\\\\\\vec{v}_2+9\\vec{v}_1\\\\\\vec{v}_3\\\\\\vec{v}_4\\end{bmatrix} =$",
+        "kind": "numeric",
+        "answer": "-1"
+      }
+    ],
+    "hint": "Cyclic shift of $4$ rows takes $3$ row swaps: $(-1)^3 = -1$.",
+    "solution": "(a) $5(-1) = -5$. (b) $3$ swaps give $(-1)^3(-1) = 1$. (c) Row replacement preserves $\\det = -1$."
+  },
+  {
+    "id": "ww-09-12",
+    "unit": 5,
+    "subunit": "5.2",
+    "source": "webwork",
+    "sourceLabel": "HW 09 · P12",
+    "conceptType": "determinant-column-linearity",
+    "prompt": "If $\\det\\begin{bmatrix}a&1&d\\\\b&1&e\\\\c&1&f\\end{bmatrix} = -3$ and $\\det\\begin{bmatrix}a&1&d\\\\b&2&e\\\\c&3&f\\end{bmatrix} = 2$, find:\n\n(a) $\\det\\begin{bmatrix}a&6&d\\\\b&6&e\\\\c&6&f\\end{bmatrix}$ and (b) $\\det\\begin{bmatrix}a&0&d\\\\b&-2&e\\\\c&-4&f\\end{bmatrix}$.",
+    "parts": [
+      { "id": "a", "label": "(a) $\\det =$", "kind": "numeric", "answer": "-18" },
+      { "id": "b", "label": "(b) $\\det =$", "kind": "numeric", "answer": "-10" }
+    ],
+    "hint": "Notice $[0, -2, -4]^T = 2[1, 1, 1]^T - 2[1, 2, 3]^T$ in column 2!",
+    "solution": "(a) $6(-3) = -18$. (b) By linearity in column 2, $2(-3) - 2(2) = -10$."
+  }
+]

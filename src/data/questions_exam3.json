@@ -1,0 +1,590 @@
+[
+  {
+    "id": "ex3-q8",
+    "unit": 3,
+    "subunit": "3.4",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q8",
+    "conceptType": "permuted-lu-solve",
+    "diagram": "/diagrams/ex3-heatplate.svg",
+    "prompt": "**(Project 3: Heat Flow)** Steady-state interior temperatures $T_1, T_2, T_3$ satisfy $M\\vec{T} = \\vec{c}$:\n\n$$\\begin{bmatrix}3&-1&-1\\\\-1&3&-1\\\\-1&-1&3\\end{bmatrix}\\begin{bmatrix}T_1\\\\T_2\\\\T_3\\end{bmatrix} = \\begin{bmatrix}60\\\\20\\\\20\\end{bmatrix}$$\n\nWith permuted LU factorization $PM = LU$:\n\n$$\\underbrace{\\begin{bmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{bmatrix}}_{P}\\begin{bmatrix}3&-1&-1\\\\-1&3&-1\\\\-1&-1&3\\end{bmatrix} = \\underbrace{\\begin{bmatrix}1&0&0\\\\1&1&0\\\\-3&-2&1\\end{bmatrix}}_{L}\\underbrace{\\begin{bmatrix}-1&3&-1\\\\0&-4&4\\\\0&0&4\\end{bmatrix}}_{U}$$\n\nFind $P\\vec{c}$, solve $L\\vec{y} = P\\vec{c}$ (forward substitution), and solve $U\\vec{T} = \\vec{y}$ (back substitution).",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$P\\vec{c} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 20 \\\\ 20 \\\\ 60 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "$\\vec{y} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 20 \\\\ 0 \\\\ 120 \\end{bmatrix}"
+      },
+      {
+        "id": "c",
+        "label": "$\\vec{T} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 40 \\\\ 30 \\\\ 30 \\end{bmatrix}"
+      }
+    ],
+    "hint": "$P$ rotates rows $(2, 3, 1)$ of $\\vec{c}$. Then solve $y_1=20, y_1+y_2=20, -3y_1-2y_2+y_3=60$, followed by $4T_3=120$, etc.",
+    "solution": "$P\\vec{c} = \\begin{bmatrix}20\\\\20\\\\60\\end{bmatrix}$. Forward substitution on $L\\vec{y} = P\\vec{c}$ gives $y_1=20, y_2=0, y_3=120$. Back substitution on $U\\vec{T} = \\vec{y}$ gives $T_3=30, T_2=30, T_1=40$."
+  },
+  {
+    "id": "notes-3.4-lu-find",
+    "unit": 3,
+    "subunit": "3.4",
+    "source": "notes",
+    "sourceLabel": "Notes §3.4 Ex. 2",
+    "conceptType": "find-lu-factorization",
+    "prompt": "Find the $LU$ factorization $A = LU$ (with $L$ unit lower triangular and $U$ upper triangular) of $A = \\begin{bmatrix} -3 & 1 & 2 \\\\ 6 & 2 & -5 \\\\ 9 & 5 & -6 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$L =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & 0 & 0 \\\\ -2 & 1 & 0 \\\\ -3 & 2 & 1 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "$U =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -3 & 1 & 2 \\\\ 0 & 4 & -1 \\\\ 0 & 0 & 2 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Eliminate below $-3$ with $2R_1+R_2\\to R_2$ and $3R_1+R_3\\to R_3$ (do NOT scale pivot rows), then $-2R_2+R_3\\to R_3$.",
+    "solution": "Dividing column 1 below $-3$ by $-3$ gives column 1 of $L$: $[1, -2, -3]^T$. After $A_1 = \\begin{bmatrix}-3&1&2\\\\0&4&-1\\\\0&8&0\\end{bmatrix}$, dividing $[4, 8]^T$ by $4$ gives $[1, 2]^T$ in col 2 of $L$, and $-2R_2+R_3\\to R_3$ gives $U = \\begin{bmatrix}-3&1&2\\\\0&4&-1\\\\0&0&2\\end{bmatrix}$."
+  },
+  {
+    "id": "notes-3.4-traffic",
+    "unit": 3,
+    "subunit": "3.4",
+    "source": "notes",
+    "sourceLabel": "Notes §3.4 Ex. 1",
+    "conceptType": "lu-solve-traffic",
+    "diagram": "/diagrams/notes-3.4-traffic.svg",
+    "prompt": "Given $A = LU = \\begin{bmatrix}1&0&0&0\\\\1&1&0&0\\\\1&2&1&0\\\\0&-1&-1&1\\end{bmatrix}\\begin{bmatrix}1&1&0\\\\0&-1&-1\\\\0&0&2\\\\0&0&0\\end{bmatrix}$ and $\\vec{b} = \\begin{bmatrix}160\\\\20\\\\-40\\\\60\\end{bmatrix}$, solve $L\\vec{y}=\\vec{b}$ and $U\\vec{x}=\\vec{y}$ for the traffic flows $\\vec{x}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$\\vec{y} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 160 \\\\ -140 \\\\ 80 \\\\ 0 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "$\\vec{x} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 60 \\\\ 100 \\\\ 40 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Solve $L\\vec{y}=\\vec{b}$ top-down, then $U\\vec{x}=\\vec{y}$ bottom-up.",
+    "solution": "$y_1=160, y_2=20-160=-140, y_3=-40-160-2(-140)=80, y_4=60+(-140)+80=0$. Then $2x_3=80 \\Rightarrow x_3=40$, $-x_2-40=-140 \\Rightarrow x_2=100$, $x_1+100=160 \\Rightarrow x_1=60$."
+  },
+  {
+    "id": "ex3-q1",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q1",
+    "conceptType": "char-poly-trace-diag",
+    "prompt": "Let $A$ be a $3\\times 3$ matrix with $\\det(A - \\lambda I) = -\\lambda(\\lambda - 1)(\\lambda - 3)$. Which of the following statements must be true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\operatorname{trace}(A) = 4$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\dim(E_{\\lambda=0}) > 1$"
+          },
+          {
+            "id": "C",
+            "label": "C. $A$ is similar to $\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$"
+          },
+          {
+            "id": "D",
+            "label": "D. $A$ is diagonalizable"
+          }
+        ],
+        "answer": [
+          "A",
+          "D"
+        ]
+      }
+    ],
+    "hint": "The roots of $\\det(A-\\lambda I)=0$ are the eigenvalues $0, 1, 3$. Trace equals the sum of eigenvalues, and $3$ distinct eigenvalues for a $3\\times 3$ matrix guarantees diagonalizability.",
+    "solution": "**A, D.** Eigenvalues are $0, 1, 3$ (all distinct), so $\\operatorname{trace}(A) = 0 + 1 + 3 = 4$ and $A$ is diagonalizable (similar to $\\operatorname{diag}(0,1,3)$, not $\\operatorname{diag}(1,1,3)$). Also $\\dim(E_{\\lambda=0}) = 1$."
+  },
+  {
+    "id": "ex3-q2",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q2",
+    "conceptType": "distinct-eigenvalues-eigenspace",
+    "prompt": "Let $A$ be an $n\\times n$ matrix with $n$ distinct eigenvalues $\\lambda_1, \\dots, \\lambda_n$, and let $E_{\\lambda_i} = \\{\\vec{x}\\in\\mathbb{R}^n \\mid A\\vec{x} = \\lambda_i\\vec{x}\\}$. Which of the following statements must be true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $A$ has $n$ linearly independent eigenvectors"
+          },
+          {
+            "id": "B",
+            "label": "B. There exist linearly independent vectors $\\{\\vec{u}, \\vec{v}\\}$ in the same $E_{\\lambda_i}$ for some $i$"
+          },
+          {
+            "id": "C",
+            "label": "C. If $\\lambda_1 \\ne \\lambda_2$, then $E_{\\lambda_1} \\cap E_{\\lambda_2} = \\{\\vec{0}\\}$"
+          },
+          {
+            "id": "D",
+            "label": "D. The set of all eigenvectors of $A$ for the eigenvalue $\\lambda_i$ is $E_{\\lambda_i}$"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ]
+      }
+    ],
+    "hint": "Eigenvectors from distinct eigenvalues are linearly independent; remember $\\vec{0} \\in E_{\\lambda_i}$ is NOT an eigenvector.",
+    "solution": "**A, C.** $n$ distinct eigenvalues yield $n$ linearly independent eigenvectors (each eigenspace is $1$-dimensional, so B is false). If $A\\vec{x}=\\lambda_1\\vec{x}=\\lambda_2\\vec{x}$ with $\\lambda_1\\neq\\lambda_2$, then $\\vec{x}=\\vec{0}$. D is false because eigenvectors must be nonzero."
+  },
+  {
+    "id": "ex3-q10",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q10",
+    "conceptType": "find-eigenvalues-eigenspaces",
+    "prompt": "Let $A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 3 \\end{bmatrix}$. Find all eigenvalues of $A$, and find a basis for each eigenspace.",
+    "parts": [
+      {
+        "id": "eigs",
+        "label": "Eigenvalues of $A$ (comma-separated):",
+        "kind": "number_set",
+        "answer": "2, 5"
+      },
+      {
+        "id": "e2",
+        "label": "Basis of $E_{\\lambda=2}$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix} \\right\\}"
+      },
+      {
+        "id": "e5",
+        "label": "Basis of $E_{\\lambda=5}$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Solve $\\det(A - \\lambda I) = (4-\\lambda)(3-\\lambda) - 2 = \\lambda^2 - 7\\lambda + 10 = 0$, then find $\\operatorname{Null}(A-\\lambda I)$.",
+    "solution": "$(\\lambda-2)(\\lambda-5)=0 \\Rightarrow \\lambda=2, 5$. For $\\lambda=2$: $(A-2I)\\vec{x}=0 \\Rightarrow 2x_1+x_2=0 \\Rightarrow \\left\\{\\begin{bmatrix}1\\\\-2\\end{bmatrix}\\right\\}$. For $\\lambda=5$: $(A-5I)\\vec{x}=0 \\Rightarrow -x_1+x_2=0 \\Rightarrow \\left\\{\\begin{bmatrix}1\\\\1\\end{bmatrix}\\right\\}$."
+  },
+  {
+    "id": "ex3-q13",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q13 (Bonus)",
+    "conceptType": "matrix-power-eigenbasis",
+    "prompt": "Given $A\\begin{bmatrix}1\\\\0\\end{bmatrix} = 2\\begin{bmatrix}1\\\\0\\end{bmatrix}$ and $A\\begin{bmatrix}0\\\\-1\\end{bmatrix} = (-1)\\begin{bmatrix}0\\\\-1\\end{bmatrix}$:\n\n(a) Write all eigenvalues of $A^k$ in terms of $k$ (for any positive integer $k$).\n(b) Let $\\vec{x} = \\begin{bmatrix}3\\\\2\\end{bmatrix}$. Find $(c_1, c_2)$ such that $\\vec{x} = c_1\\begin{bmatrix}1\\\\0\\end{bmatrix} + c_2\\begin{bmatrix}0\\\\-1\\end{bmatrix}$, and compute $A^k\\vec{x}$ in terms of $k$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) Eigenvalues of $A^k$ (comma-separated):",
+        "kind": "number_set",
+        "variables": [
+          "k"
+        ],
+        "answer": "2^k, (-1)^k"
+      },
+      {
+        "id": "b1",
+        "label": "(b) $(c_1, c_2) =$",
+        "kind": "tuple",
+        "answer": "(3, -2)"
+      },
+      {
+        "id": "b2",
+        "label": "$A^k\\vec{x} =$",
+        "kind": "vector",
+        "variables": [
+          "k"
+        ],
+        "answer": "\\begin{bmatrix} 3 \\cdot 2^k \\\\ 2(-1)^k \\end{bmatrix}"
+      }
+    ],
+    "hint": "If $A\\vec{v}=\\lambda\\vec{v}$, then $A^k\\vec{v}=\\lambda^k\\vec{v}$. Use linearity on $A^k(c_1\\vec{v}_1 + c_2\\vec{v}_2)$.",
+    "solution": "(a) $A^k$ has eigenvalues $2^k$ and $(-1)^k$. (b) $\\begin{bmatrix}3\\\\2\\end{bmatrix} = 3\\begin{bmatrix}1\\\\0\\end{bmatrix} - 2\\begin{bmatrix}0\\\\-1\\end{bmatrix}$, so $c_1=3, c_2=-2$ and $A^k\\vec{x} = 3\\cdot 2^k\\begin{bmatrix}1\\\\0\\end{bmatrix} - 2(-1)^k\\begin{bmatrix}0\\\\-1\\end{bmatrix} = \\begin{bmatrix}3\\cdot 2^k \\\\ 2(-1)^k\\end{bmatrix}$."
+  },
+  {
+    "id": "ex3-q5",
+    "unit": 6,
+    "subunit": "6.2",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q5",
+    "conceptType": "diagonalization-properties-mcp",
+    "prompt": "Let $P = [\\vec{v}_1\\;\\vec{v}_2]$ be an invertible $2\\times 2$ matrix and let $A = PDP^{-1}$, where $D = \\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix}$. Which of the following statements must be true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $A\\vec{v}_1 = 5\\vec{v}_1$"
+          },
+          {
+            "id": "B",
+            "label": "B. $A - 2I$ is not invertible"
+          },
+          {
+            "id": "C",
+            "label": "C. $A^2$ has eigenvalues $4$ and $10$"
+          },
+          {
+            "id": "D",
+            "label": "D. $2A$ has eigenvalues $4$ and $10$"
+          }
+        ],
+        "answer": [
+          "B",
+          "D"
+        ]
+      }
+    ],
+    "hint": "$A\\vec{v}_1 = 2\\vec{v}_1$ and $A\\vec{v}_2 = 5\\vec{v}_2$. Scaling $A$ by $2$ scales every eigenvalue by $2$.",
+    "solution": "**B, D.** Since $2$ is an eigenvalue of $A$, $\\det(A-2I)=0$ so $A-2I$ is not invertible. $2A = P(2D)P^{-1}$ has eigenvalues $4$ and $10$ (whereas $A^2$ has eigenvalues $4$ and $25$, and $A\\vec{v}_1=2\\vec{v}_1$)."
+  },
+  {
+    "id": "ex3-q6",
+    "unit": 7,
+    "subunit": "7.1",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q6",
+    "conceptType": "abstract-vector-space-subspace",
+    "prompt": "(a) On $V = \\mathbb{R}^2$, define vector addition as $\\begin{bmatrix}u_1\\\\u_2\\end{bmatrix} \\oplus \\begin{bmatrix}v_1\\\\v_2\\end{bmatrix} = \\begin{bmatrix}u_1+v_1+1 \\\\ u_2+v_2-4\\end{bmatrix}$ with ordinary scalar multiplication. Find the zero vector $\\vec{0}_V$ and the additive inverse of $\\begin{bmatrix}x\\\\y\\end{bmatrix}$.\n\n(b) Let $H = \\left\\{ \\begin{bmatrix}a&b\\\\c&d\\end{bmatrix} \\in \\mathbb{R}^{2\\times 2} \\;\\middle|\\; ad - bc = 0 \\right\\}$. Answer Yes or No below.",
+    "parts": [
+      {
+        "id": "a1",
+        "label": "(a) $\\vec{0}_V =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} -1 \\\\ 4 \\end{bmatrix}"
+      },
+      {
+        "id": "a2",
+        "label": "Additive inverse of $\\begin{bmatrix}x\\\\y\\end{bmatrix}$:",
+        "kind": "vector",
+        "variables": [
+          "x",
+          "y"
+        ],
+        "answer": "\\begin{bmatrix} -x - 2 \\\\ 8 - y \\end{bmatrix}"
+      },
+      {
+        "id": "b1",
+        "label": "(b)(i) Is $H$ closed under addition?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Yes",
+            "label": "Yes"
+          },
+          {
+            "id": "No",
+            "label": "No"
+          }
+        ],
+        "answer": "No"
+      },
+      {
+        "id": "b2",
+        "label": "(b)(ii) Is $H$ closed under scalar multiplication?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Yes",
+            "label": "Yes"
+          },
+          {
+            "id": "No",
+            "label": "No"
+          }
+        ],
+        "answer": "Yes"
+      },
+      {
+        "id": "b3",
+        "label": "(b)(iii) Is $H$ a subspace of $\\mathbb{R}^{2\\times 2}$?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Yes",
+            "label": "Yes"
+          },
+          {
+            "id": "No",
+            "label": "No"
+          }
+        ],
+        "answer": "No"
+      }
+    ],
+    "hint": "Solve $\\vec{u} \\oplus \\vec{0}_V = \\vec{u}$ and $\\begin{bmatrix}x\\\\y\\end{bmatrix} \\oplus \\begin{bmatrix}x'\\\\y'\\end{bmatrix} = \\vec{0}_V$. For (b), test $\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix} + \\begin{bmatrix}0&0\\\\0&1\\end{bmatrix} = I_2$.",
+    "solution": "(a) $\\vec{0}_V = \\begin{bmatrix}-1\\\\4\\end{bmatrix}$, inverse of $[x,y]^T$ satisfies $x+x'+1=-1 \\Rightarrow x'=-x-2$ and $y+y'-4=4 \\Rightarrow y'=8-y$. (b) $\\det\\left(\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}+\\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}\\right)=1\\ne 0$ (not closed under addition), $\\det(kM)=k^2\\det(M)=0$ (closed under scalar mult), so $H$ is **not** a subspace."
+  },
+  {
+    "id": "ex3-q7",
+    "unit": 8,
+    "subunit": "8.1",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q7",
+    "conceptType": "dot-product-norm-orthogonality",
+    "prompt": "(a) The vectors $\\begin{bmatrix}2\\\\-1\\\\k\\end{bmatrix}$ and $\\begin{bmatrix}3\\\\2\\\\1\\end{bmatrix}$ are orthogonal exactly when $k =$ ?\n(b) Find the length of $\\begin{bmatrix}2\\\\-3\\\\6\\end{bmatrix}$.\n(c) If $\\vec{u}\\cdot\\vec{v} = 0$, $\\|\\vec{u}\\| = 2$, and $\\|\\vec{v}\\| = 3$, find $\\|2\\vec{u} - \\vec{v}\\|$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $k =$",
+        "kind": "numeric",
+        "answer": "-4"
+      },
+      {
+        "id": "b",
+        "label": "(b) Length =",
+        "kind": "numeric",
+        "answer": "7"
+      },
+      {
+        "id": "c",
+        "label": "(c) $\\|2\\vec{u} - \\vec{v}\\| =$",
+        "kind": "numeric",
+        "answer": "5"
+      }
+    ],
+    "hint": "For (c), use the Pythagorean theorem: $\\|2\\vec{u}-\\vec{v}\\|^2 = 4\\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2$ since $\\vec{u}\\perp\\vec{v}$.",
+    "solution": "(a) $6 - 2 + k = 0 \\Rightarrow k = -4$. (b) $\\sqrt{4+9+36} = \\sqrt{49} = 7$. (c) $\\sqrt{4(4)+9} = \\sqrt{25} = 5$."
+  },
+  {
+    "id": "ex3-q9",
+    "unit": 8,
+    "subunit": "8.1",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q9",
+    "conceptType": "orthogonal-complement-basis",
+    "prompt": "Let $S = \\operatorname{Span}\\left\\{ \\begin{bmatrix}1\\\\0\\\\1\\\\1\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\\\-1\\\\2\\end{bmatrix} \\right\\} \\subseteq \\mathbb{R}^4$. Find a basis of $S^\\perp$, the set of all vectors in $\\mathbb{R}^4$ orthogonal to every vector in $S$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Basis of $S^\\perp$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -1 \\\\ 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ -2 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "$\\vec{x} \\in S^\\perp \\iff \\begin{bmatrix}1&0&1&1\\\\0&1&-1&2\\end{bmatrix}\\vec{x} = \\vec{0}$, which is already in RREF!",
+    "solution": "Setting $x_3=s, x_4=t$ gives $x_1=-s-t, x_2=s-2t$, so $\\left\\{\\begin{bmatrix}-1\\\\1\\\\1\\\\0\\end{bmatrix}, \\begin{bmatrix}-1\\\\-2\\\\0\\\\1\\end{bmatrix}\\right\\}$ is a basis of $S^\\perp$."
+  },
+  {
+    "id": "ex3-q4",
+    "unit": 8,
+    "subunit": "8.2",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q4",
+    "conceptType": "projection-subspace-mcp",
+    "prompt": "Let $\\{\\vec{w}_1, \\vec{w}_2\\}$ be an orthogonal set of nonzero vectors in $\\mathbb{R}^4$, let $W = \\operatorname{Span}\\{\\vec{w}_1, \\vec{w}_2\\}$, and let $\\vec{y} \\in \\mathbb{R}^4$. Which of the following statements must be true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\operatorname{proj}_W \\vec{y}$ is orthogonal to $W$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\operatorname{proj}_W \\vec{y}$ is orthogonal to $\\vec{y}$"
+          },
+          {
+            "id": "C",
+            "label": "C. $\\operatorname{proj}_W \\vec{y} = \\frac{\\vec{y}\\cdot\\vec{w}_1}{\\vec{w}_1\\cdot\\vec{w}_1}\\vec{w}_1 + \\frac{\\vec{y}\\cdot\\vec{w}_2}{\\vec{w}_2\\cdot\\vec{w}_2}\\vec{w}_2$"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\operatorname{proj}_W \\vec{y} = \\vec{y}$ if and only if $\\vec{y} \\in W$"
+          }
+        ],
+        "answer": [
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "hint": "$\\operatorname{proj}_W\\vec{y}$ lies IN $W$, while $\\vec{y} - \\operatorname{proj}_W\\vec{y}$ is orthogonal to $W$.",
+    "solution": "**C, D.** C is the orthogonal projection formula onto a subspace with orthogonal basis $\\{\\vec{w}_1, \\vec{w}_2\\}$. D holds because $\\operatorname{proj}_W\\vec{y} \\in W$ and leaves vectors in $W$ unchanged."
+  },
+  {
+    "id": "ex3-q11a",
+    "unit": 8,
+    "subunit": "8.2",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q11(a)",
+    "conceptType": "gram-schmidt-process",
+    "prompt": "Apply the Gram–Schmidt process to $\\left\\{ \\vec{a}_1 = \\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}, \\vec{a}_2 = \\begin{bmatrix}-2\\\\0\\\\1\\end{bmatrix} \\right\\}$ to obtain an orthogonal basis $\\{\\vec{w}_1, \\vec{w}_2\\}$ of $E_1$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Orthogonal basis $\\{\\vec{w}_1, \\vec{w}_2\\}$:",
+        "kind": "orthogonal_basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ -1 \\\\ 1 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Set $\\vec{w}_1 = \\vec{a}_1$ and $\\vec{w}_2 = \\vec{a}_2 - \\frac{\\vec{a}_2 \\cdot \\vec{w}_1}{\\vec{w}_1 \\cdot \\vec{w}_1}\\vec{w}_1$.",
+    "solution": "$\\vec{w}_1 = \\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$. Since $\\vec{a}_2\\cdot\\vec{w}_1 = 2$ and $\\vec{w}_1\\cdot\\vec{w}_1 = 2$, $\\vec{w}_2 = \\begin{bmatrix}-2\\\\0\\\\1\\end{bmatrix} - \\frac{2}{2}\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix} = \\begin{bmatrix}-1\\\\-1\\\\1\\end{bmatrix}$."
+  },
+  {
+    "id": "ex3-q3",
+    "unit": 8,
+    "subunit": "8.3",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q3",
+    "conceptType": "symmetric-matrix-eigenspaces-mcp",
+    "prompt": "Let $A$ be a real symmetric $3\\times 3$ matrix with eigenvalues $\\lambda = 2, 5$, and $E_\\lambda = \\{\\vec{x}\\in\\mathbb{R}^3 \\mid A\\vec{x} = \\lambda\\vec{x}\\}$. Given $\\vec{u}, \\vec{v} \\in E_{\\lambda=2}$ with $\\vec{v}$ not a scalar multiple of $\\vec{u}$, and $\\vec{w} \\in E_{\\lambda=5}$. Which of the following statements must be true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\operatorname{proj}_{E_{\\lambda=2}} \\vec{w} = \\vec{0}$"
+          },
+          {
+            "id": "B",
+            "label": "B. $A$ is not diagonalizable"
+          },
+          {
+            "id": "C",
+            "label": "C. If $Q$ is an invertible matrix whose columns are eigenvectors of $A$, then $Q^{-1} = Q^T$"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\vec{w} \\cdot \\vec{u} = 0$ and $\\vec{w} \\cdot \\vec{v} = 0$"
+          }
+        ],
+        "answer": [
+          "A",
+          "D"
+        ]
+      }
+    ],
+    "hint": "For a symmetric matrix, eigenvectors from distinct eigenvalues are orthogonal. Also check whether $Q$'s columns are guaranteed to be unit vectors & mutually orthogonal in $E_2$!",
+    "solution": "**A, D.** By Theorem 8.21, $\\vec{w} \\perp E_{\\lambda=2}$, so $\\vec{w}\\cdot\\vec{u}=0$, $\\vec{w}\\cdot\\vec{v}=0$, and $\\operatorname{proj}_{E_{\\lambda=2}}\\vec{w} = \\vec{0}$. C is false unless the columns of $Q$ are orthonormal."
+  },
+  {
+    "id": "ex3-q11b",
+    "unit": 8,
+    "subunit": "8.3",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q11(b)",
+    "conceptType": "orthogonal-diagonalization-symmetric",
+    "prompt": "Let $A = \\begin{bmatrix} 2 & 1 & 2 \\\\ 1 & 2 & 2 \\\\ 2 & 2 & 5 \\end{bmatrix}$, which has $E_7 = \\operatorname{Span}\\left\\{\\begin{bmatrix}1\\\\1\\\\2\\end{bmatrix}\\right\\}$ and orthogonal basis $\\left\\{\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}, \\begin{bmatrix}-1\\\\-1\\\\1\\end{bmatrix}\\right\\}$ of $E_1$. With $D = \\begin{bmatrix} 7 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$, find an orthogonal matrix $Q$ such that $A = Q D Q^{-1} = Q D Q^T$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$Q =$",
+        "kind": "matrix",
+        "orthoTarget": {
+          "A": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              5
+            ]
+          ],
+          "D": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "answer": "\\begin{bmatrix} \\frac{1}{\\sqrt{6}} & -\\frac{1}{\\sqrt{2}} & -\\frac{1}{\\sqrt{3}} \\\\ \\frac{1}{\\sqrt{6}} & \\frac{1}{\\sqrt{2}} & -\\frac{1}{\\sqrt{3}} \\\\ \\frac{2}{\\sqrt{6}} & 0 & \\frac{1}{\\sqrt{3}} \\end{bmatrix}"
+      }
+    ],
+    "hint": "Normalize each orthogonal eigenvector by dividing by its length ($\\sqrt{6}, \\sqrt{2}, \\sqrt{3}$) and place them as columns of $Q$ matching the eigenvalues $7, 1, 1$ in $D$.",
+    "solution": "Normalizing $[1,1,2]^T$, $[-1,1,0]^T$, $[-1,-1,1]^T$ gives $Q = \\begin{bmatrix}1/\\sqrt{6}&-1/\\sqrt{2}&-1/\\sqrt{3}\\\\1/\\sqrt{6}&1/\\sqrt{2}&-1/\\sqrt{3}\\\\2/\\sqrt{6}&0&1/\\sqrt{3}\\end{bmatrix}$."
+  },
+  {
+    "id": "ex3-q12",
+    "unit": 8,
+    "subunit": "8.5",
+    "source": "exam",
+    "sourceLabel": "Exam 3 · Q12",
+    "conceptType": "least-squares-line",
+    "prompt": "Find the line $y = c_0 + c_1 x$ that best fits the data points $(-1, 4), (0, 3), (1, 8)$ using the least-squares method.\n\n(a) Write the coefficient matrix $A$ in $A\\vec{c} = \\vec{y}$ where $\\vec{c} = \\begin{bmatrix}c_0\\\\c_1\\end{bmatrix}$.\n(b) Find $A^T A$ and $A^T \\vec{y}$ for the normal equation $A^T A \\vec{c} = A^T \\vec{y}$.\n(c) Find the best-fit line $y = c_0 + c_1 x$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & -1 \\\\ 1 & 0 \\\\ 1 & 1 \\end{bmatrix}"
+      },
+      {
+        "id": "b1",
+        "label": "(b) $A^T A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\end{bmatrix}"
+      },
+      {
+        "id": "b2",
+        "label": "$A^T \\vec{y} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 15 \\\\ 4 \\end{bmatrix}"
+      },
+      {
+        "id": "c",
+        "label": "(c) Best-fit line:",
+        "kind": "equation",
+        "variables": [
+          "x",
+          "y"
+        ],
+        "answer": "y = 5 + 2x"
+      }
+    ],
+    "hint": "Plug each $(x_i, y_i)$ into $c_0 + c_1 x_i = y_i$ to form $A\\vec{c} = \\vec{y}$, then solve $A^T A \\vec{c} = A^T \\vec{y}$.",
+    "solution": "$A = \\begin{bmatrix}1&-1\\\\1&0\\\\1&1\\end{bmatrix}, \\vec{y} = \\begin{bmatrix}4\\\\3\\\\8\\end{bmatrix}$. Then $A^T A = \\begin{bmatrix}3&0\\\\0&2\\end{bmatrix}$ and $A^T\\vec{y} = \\begin{bmatrix}15\\\\4\\end{bmatrix}$, giving $c_0 = 5, c_1 = 2$, so $y = 5 + 2x$."
+  }
+]

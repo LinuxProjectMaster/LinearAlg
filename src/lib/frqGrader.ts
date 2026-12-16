@@ -6,10 +6,10 @@ export interface FrqKeyPoint {
 
 export interface NotesFrqItem {
   id: string;
-  section: string;      // e.g. "6.3", "7.3", "Complex"
-  group: 'Exam 1' | 'Exam 2' | 'Exam 3' | 'Unit 10' | 'Complex';
+  section: string;      // e.g. "1.1", "4.3", "8.2"
+  group: 'Exam 1' | 'Exam 2' | 'Exam 3' | 'Post-Exam 3';
   title: string;        // short type name
-  notesPages: string;   // e.g. "pp. 2–3"
+  notesPages: string;   // e.g. "pp. 1–2"
   examplePrompt: string;
   keyPoints: FrqKeyPoint[];
   generalApproach: string;
@@ -78,7 +78,7 @@ export function formatFrqResponsesTxt(
       (formulas[it.id] ?? '').trim().length > 0
   ).length;
   const lines: string[] = [
-    'APMA 1110 - Calc II Notes FRQ Responses',
+    'APMA 3080 - Linear Algebra Notes FRQ Responses',
     `Section Filter: ${filterLabel}`,
     `Exported: ${new Date().toISOString()}`,
     `Answered: ${answeredCount} / ${ordered.length}`,

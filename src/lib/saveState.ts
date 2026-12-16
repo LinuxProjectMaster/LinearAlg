@@ -9,7 +9,7 @@ export type AppMode =
   | { type: 'final' }
   | { type: 'notesFrq' };
 
-export type FrqGroupFilter = 'All' | 'Exam 1' | 'Exam 2' | 'Exam 3' | 'Unit 10' | 'Complex';
+export type FrqGroupFilter = 'All' | 'Exam 1' | 'Exam 2' | 'Exam 3' | 'Post-Exam 3';
 
 export type QuestionStatus = 'idle' | 'correct' | 'missing_c' | 'wrong' | 'revealed';
 
@@ -45,8 +45,8 @@ export interface SavePayload {
   session?: SessionSnapshot;
 }
 
-export const PROGRESS_STORAGE_KEY = 'calc2_prep_progress_v1';
-export const SESSION_STORAGE_KEY = 'calc2_prep_session_v1';
+export const PROGRESS_STORAGE_KEY = 'la_prep_progress_v1';
+export const SESSION_STORAGE_KEY = 'la_prep_session_v1';
 
 function toBase64Url(str: string): string {
   const bytes = new TextEncoder().encode(str);
@@ -69,7 +69,7 @@ function fromBase64Url(b64: string): string {
 }
 
 export function encodeSaveCode(payload: SavePayload): string {
-  return `C2P1:${toBase64Url(JSON.stringify(payload))}`;
+  return `LAP1:${toBase64Url(JSON.stringify(payload))}`;
 }
 
 export function decodeSaveInput(rawInput: string): SavePayload {
@@ -78,14 +78,13 @@ export function decodeSaveInput(rawInput: string): SavePayload {
     throw new Error('Paste a save code, save link, or choose a JSON file.');
   }
 
-  // Extract #save=... if a full URL or hash was pasted
   const hashMatch = trimmed.match(/#save=([^&\s]+)/);
   if (hashMatch) {
     trimmed = decodeURIComponent(hashMatch[1]);
   }
 
   let jsonText = trimmed;
-  if (trimmed.startsWith('C2P1:')) {
+  if (trimmed.startsWith('LAP1:')) {
     jsonText = fromBase64Url(trimmed.slice(5));
   } else if (!trimmed.startsWith('{')) {
     jsonText = fromBase64Url(trimmed);
@@ -100,7 +99,7 @@ export function decodeSaveInput(rawInput: string): SavePayload {
     !parsed.progress.subunits ||
     !parsed.progress.quizzes
   ) {
-    throw new Error('Invalid Calc II Prep save data.');
+    throw new Error('Invalid Linear Algebra Prep save data.');
   }
 
   return {

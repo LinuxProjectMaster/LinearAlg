@@ -16,7 +16,12 @@ for (const base of ALL_QUESTIONS) {
     seenAnswers.add(JSON.stringify(q.parts.map((p) => p.answer)));
 
     for (const part of q.parts) {
-      const exp = Array.isArray(part.answer) ? part.answer[0] : part.answer;
+      const exp =
+        part.kind === 'multi_choice' && Array.isArray(part.answer)
+          ? part.answer.join(',')
+          : Array.isArray(part.answer)
+            ? part.answer[0]
+            : part.answer;
       const res = gradePart(part, exp);
       assert.equal(
         res.correct,

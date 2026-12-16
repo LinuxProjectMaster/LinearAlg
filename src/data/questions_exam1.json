@@ -1,0 +1,646 @@
+[
+  {
+    "id": "ex1-q1",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q1",
+    "conceptType": "homogeneous-system-solutions",
+    "prompt": "A homogeneous linear system with $4$ equations and $3$ variables can lead to",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. a unique solution"
+          },
+          {
+            "id": "B",
+            "label": "B. no solution"
+          },
+          {
+            "id": "C",
+            "label": "C. infinitely many solutions"
+          },
+          {
+            "id": "D",
+            "label": "D. exactly $3$ solutions"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ]
+      }
+    ],
+    "hint": "Every homogeneous system $A\\vec{x}=\\vec{0}$ is consistent because $\\vec{x}=\\vec{0}$ is always a solution.",
+    "solution": "**A, C.** Any homogeneous linear system has $\\vec{x}=\\vec{0}$ as a solution, so it can never have no solution or finitely many ($>1$) solutions. Depending on whether all $3$ columns are pivot columns, it has either a unique solution ($\\vec{0}$) or infinitely many solutions."
+  },
+  {
+    "id": "ex1-q7",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q7",
+    "conceptType": "ref-rref-classification",
+    "prompt": "For each matrix below, determine whether it is **RREF** (reduced row echelon form), **REF** (row echelon form, not reduced), or **Neither**:\n\n$$(i)\\;\\begin{bmatrix}1&0&2&1&0\\\\0&1&3&1&0\\\\0&0&0&0&1\\end{bmatrix}, \\quad (ii)\\;\\begin{bmatrix}1&-1&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{bmatrix}, \\quad (iii)\\;\\begin{bmatrix}1&-1&0\\\\0&1&0\\\\0&0&0\\\\0&0&1\\end{bmatrix}, \\quad (iv)\\;\\begin{bmatrix}1&-3&0&4&-4\\\\0&0&1&5&3\\\\0&0&0&0&1\\end{bmatrix}$$",
+    "parts": [
+      {
+        "id": "m1",
+        "label": "Matrix (i):",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "RREF",
+            "label": "RREF"
+          },
+          {
+            "id": "REF",
+            "label": "REF"
+          },
+          {
+            "id": "Neither",
+            "label": "Neither"
+          }
+        ],
+        "answer": "RREF"
+      },
+      {
+        "id": "m2",
+        "label": "Matrix (ii):",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "RREF",
+            "label": "RREF"
+          },
+          {
+            "id": "REF",
+            "label": "REF"
+          },
+          {
+            "id": "Neither",
+            "label": "Neither"
+          }
+        ],
+        "answer": "Neither"
+      },
+      {
+        "id": "m3",
+        "label": "Matrix (iii):",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "RREF",
+            "label": "RREF"
+          },
+          {
+            "id": "REF",
+            "label": "REF"
+          },
+          {
+            "id": "Neither",
+            "label": "Neither"
+          }
+        ],
+        "answer": "Neither"
+      },
+      {
+        "id": "m4",
+        "label": "Matrix (iv):",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "RREF",
+            "label": "RREF"
+          },
+          {
+            "id": "REF",
+            "label": "REF"
+          },
+          {
+            "id": "Neither",
+            "label": "Neither"
+          }
+        ],
+        "answer": "REF"
+      }
+    ],
+    "hint": "For REF: all zero rows at bottom, each leading entry strictly right of the one above. For RREF: leading entries are $1$ and the only nonzero entry in their column.",
+    "solution": "(i) **RREF** (leading $1$s in cols $1,2,5$ with zeros above and below). (ii) **Neither** (row 3's pivot is left of row 2's). (iii) **Neither** (zero row 3 appears above nonzero row 4). (iv) **REF** (echelon staircase holds, but col 5 has $-4, 3$ above the leading $1$)."
+  },
+  {
+    "id": "ex1-q8",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q8",
+    "conceptType": "traffic-flow-system",
+    "diagram": "/diagrams/ex1-traffic.svg",
+    "prompt": "The figure shows the traffic flow (vehicles per hour) through a network of streets. State (do not solve) the flow-balance equation at each intersection $A, B, C, D$ (use `x_1`, `x_2`, `x_3`, `x_4`, `x_5`).",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Intersection $A$ (top-left):",
+        "kind": "equation",
+        "variables": [
+          "x_1",
+          "x_2"
+        ],
+        "answer": "x_1 + x_2 = 300"
+      },
+      {
+        "id": "b",
+        "label": "Intersection $B$ (top-right):",
+        "kind": "equation",
+        "variables": [
+          "x_1",
+          "x_3",
+          "x_4"
+        ],
+        "answer": "x_1 + x_3 - x_4 = 150"
+      },
+      {
+        "id": "c",
+        "label": "Intersection $C$ (bottom-left):",
+        "kind": "equation",
+        "variables": [
+          "x_2",
+          "x_3",
+          "x_5"
+        ],
+        "answer": "x_2 - x_3 - x_5 = -200"
+      },
+      {
+        "id": "d",
+        "label": "Intersection $D$ (bottom-right):",
+        "kind": "equation",
+        "variables": [
+          "x_4",
+          "x_5"
+        ],
+        "answer": "x_4 + x_5 = 350"
+      }
+    ],
+    "hint": "At each intersection, set total flow **in** equal to total flow **out**.",
+    "solution": "Balancing inflow = outflow at each node: $A:\\; 300 = x_1 + x_2$, $B:\\; x_1 + x_3 = x_4 + 150$, $C:\\; 200 + x_2 = x_3 + x_5$, $D:\\; x_4 + x_5 = 350$."
+  },
+  {
+    "id": "ex1-q9",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q9",
+    "conceptType": "solve-ax-b-free-vars",
+    "prompt": "Solve for $\\vec{x}$ of $A\\vec{x} = \\vec{b}$ where $A = \\begin{bmatrix} 2 & -1 & 0 & 0 & 0 \\\\ 0 & 3 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 1 \\end{bmatrix}$ and $\\vec{b} = \\begin{bmatrix} 1 \\\\ 0 \\\\ -1 \\end{bmatrix}$. Let $x_4 = t$ and $x_5 = s$ be the free parameters.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$\\vec{x} =$",
+        "kind": "vector",
+        "variables": [
+          "s",
+          "t"
+        ],
+        "answer": "\\begin{bmatrix} \\frac{1}{2} - \\frac{t}{6} \\\\ -\\frac{t}{3} \\\\ -1 - s \\\\ t \\\\ s \\end{bmatrix}"
+      }
+    ],
+    "hint": "Columns $1, 2, 3$ are pivot columns and columns $4, 5$ are non-pivot (free) columns. Back-substitute from row 3 up to row 1.",
+    "solution": "With $x_4 = t$ and $x_5 = s$: row 3 gives $x_3 = -1 - s$; row 2 gives $3x_2 + t = 0 \\Rightarrow x_2 = -\\frac{t}{3}$; row 1 gives $2x_1 - x_2 = 1 \\Rightarrow x_1 = \\frac{1}{2} - \\frac{t}{6}$."
+  },
+  {
+    "id": "ex1-q10",
+    "unit": 2,
+    "subunit": "2.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q10",
+    "conceptType": "linear-combination-param",
+    "prompt": "Find all values of $k$, if any, such that $\\begin{bmatrix} 2 \\\\ 4 \\end{bmatrix}$ can be written as a linear combination of $\\left\\{ \\begin{bmatrix} 3 \\\\ 8 \\end{bmatrix}, \\begin{bmatrix} k \\\\ 2 \\end{bmatrix} \\right\\}$. Enter an equation or inequality in $k$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "equation",
+        "variables": [
+          "k"
+        ],
+        "answer": "k \\ne \\frac{3}{4}"
+      }
+    ],
+    "hint": "Row-reduce the augmented matrix $\\begin{bmatrix} 3 & k & 2 \\\\ 8 & 2 & 4 \\end{bmatrix}$ using $-\\frac{8}{3}R_1 + R_2 \\to R_2$ and check when the system is consistent.",
+    "solution": "$\\begin{bmatrix} 3 & k & 2 \\\\ 8 & 2 & 4 \\end{bmatrix} \\sim \\begin{bmatrix} 3 & k & 2 \\\\ 0 & 2 - \\frac{8}{3}k & -\\frac{4}{3} \\end{bmatrix}$. Since the RHS entry $-\\frac{4}{3} \\neq 0$, consistency requires $2 - \\frac{8}{3}k \\neq 0$, so $k \\neq \\frac{3}{4}$."
+  },
+  {
+    "id": "ex1-q2",
+    "unit": 2,
+    "subunit": "2.2",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q2",
+    "conceptType": "spanning-r3",
+    "prompt": "Which of the following sets spans $\\mathbb{R}^3$?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\left\\{\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}, \\begin{bmatrix}1\\\\-4\\\\4\\end{bmatrix}, \\begin{bmatrix}3\\\\-1\\\\1\\end{bmatrix}\\right\\}$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\left\\{\\begin{bmatrix}1\\\\-1\\\\3\\end{bmatrix}, \\begin{bmatrix}0\\\\-2\\\\2\\end{bmatrix}\\right\\}$"
+          },
+          {
+            "id": "C",
+            "label": "C. the set consisting of column vectors of a matrix $A_{3\\times 5}$ that has $3$ pivot columns in its reduced echelon form"
+          },
+          {
+            "id": "D",
+            "label": "D. any linearly independent set $\\{\\vec{u}, \\vec{v}, \\vec{w}\\}$, where $\\vec{u}, \\vec{v}, \\vec{w} \\in \\mathbb{R}^3$"
+          }
+        ],
+        "answer": [
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "hint": "A set spans $\\mathbb{R}^3$ iff the matrix with those columns has a pivot in all $3$ rows.",
+    "solution": "**C, D.** In A, columns 2 and 3 give $(-4)(1) - (-1)(4) = 0$, so there are only $2$ pivots. In B, $2$ vectors cannot span $\\mathbb{R}^3$. C gives $3$ pivots in $3$ rows, and D gives $3$ independent vectors in $\\mathbb{R}^3$, which always span $\\mathbb{R}^3$."
+  },
+  {
+    "id": "ex1-q5",
+    "unit": 2,
+    "subunit": "2.2",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q5",
+    "conceptType": "span-consistent-infinite",
+    "prompt": "Given $\\vec{a}_1, \\vec{a}_2, \\vec{a}_3 \\in \\mathbb{R}^3$ and $A = [\\vec{a}_1\\;\\vec{a}_2\\;\\vec{a}_3]$, suppose the linear system $A\\vec{x} = \\vec{b}$ for a certain $\\vec{b} \\in \\mathbb{R}^3$ has infinitely many solutions. Then",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\vec{b} \\in \\operatorname{span}\\{\\vec{a}_1, \\vec{a}_2, \\vec{a}_3\\}$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\{\\vec{a}_1, \\vec{a}_2, \\vec{a}_3\\}$ is linearly independent"
+          },
+          {
+            "id": "C",
+            "label": "C. $\\{\\vec{a}_1, \\vec{a}_2, \\vec{a}_3\\}$ spans $\\mathbb{R}^3$"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\vec{b}$ is a linear combination of $\\{\\vec{a}_1, \\vec{a}_2, \\vec{a}_3\\}$"
+          }
+        ],
+        "answer": [
+          "A",
+          "D"
+        ]
+      }
+    ],
+    "hint": "If $A\\vec{x}=\\vec{b}$ has infinitely many solutions, the system is consistent AND has at least one free variable.",
+    "solution": "**A, D.** Consistency of $A\\vec{x}=\\vec{b}$ means $\\vec{b}$ is a linear combination of $\\vec{a}_1,\\vec{a}_2,\\vec{a}_3$, i.e., $\\vec{b} \\in \\operatorname{span}\\{\\vec{a}_1,\\vec{a}_2,\\vec{a}_3\\}$. Infinitely many solutions implies a free variable, so the $3\\times 3$ matrix has $<3$ pivots (neither independent nor spanning $\\mathbb{R}^3$)."
+  },
+  {
+    "id": "ex1-q12",
+    "unit": 2,
+    "subunit": "2.2",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q12",
+    "conceptType": "not-in-span-param",
+    "prompt": "Find all values of $h$ (if any) such that the vector $\\vec{u} = \\begin{bmatrix} 0 \\\\ h \\\\ 1 \\end{bmatrix}$ does **not** belong to $S = \\operatorname{span}\\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix} \\right\\}$. Enter an equation or inequality in $h$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "equation",
+        "variables": [
+          "h"
+        ],
+        "answer": "h \\ne -1"
+      }
+    ],
+    "hint": "Row-reduce $\\begin{bmatrix} 1 & 1 & 0 \\\\ 0 & 2 & h \\\\ 1 & -1 & 1 \\end{bmatrix}$ and find when the system is **inconsistent**.",
+    "solution": "$-R_1 + R_3 \\to R_3$ gives $\\begin{bmatrix}1&1&0\\\\0&2&h\\\\0&-2&1\\end{bmatrix}$, and $R_2 + R_3 \\to R_3$ gives $\\begin{bmatrix}1&1&0\\\\0&2&h\\\\0&0&1+h\\end{bmatrix}$. The system is inconsistent iff $1 + h \\neq 0$, i.e. $h \\neq -1$."
+  },
+  {
+    "id": "ex1-q3",
+    "unit": 2,
+    "subunit": "2.3",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q3",
+    "conceptType": "linear-independence-mcp",
+    "prompt": "Which of the following sets is linearly independent?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\operatorname{span}\\left\\{\\begin{bmatrix}1\\\\0\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\end{bmatrix}\\right\\}$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\left\\{\\begin{bmatrix}1\\\\2\\\\4\\end{bmatrix}, \\begin{bmatrix}1\\\\-1\\\\3\\end{bmatrix}\\right\\}$"
+          },
+          {
+            "id": "C",
+            "label": "C. $\\left\\{\\begin{bmatrix}1\\\\2\\end{bmatrix}, \\begin{bmatrix}2\\\\3\\end{bmatrix}, \\begin{bmatrix}7\\\\9\\end{bmatrix}\\right\\}$"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\left\\{\\begin{bmatrix}0\\\\0\\\\0\\end{bmatrix}, \\begin{bmatrix}1\\\\2\\\\4\\end{bmatrix}, \\begin{bmatrix}1\\\\-1\\\\3\\end{bmatrix}\\right\\}$"
+          }
+        ],
+        "answer": [
+          "B"
+        ]
+      }
+    ],
+    "hint": "Check for the zero vector, $m > n$ vectors in $\\mathbb{R}^n$, and whether one vector is a multiple of another.",
+    "solution": "**B.** A is a whole subspace (contains $\\vec{0}$ and infinitely many dependent vectors). C has $3$ vectors in $\\mathbb{R}^2$ ($m > n \\Rightarrow$ dependent). D contains $\\vec{0}$. Only B consists of two non-parallel vectors in $\\mathbb{R}^3$."
+  },
+  {
+    "id": "ex1-q4",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q4",
+    "conceptType": "linearity-1to1-onto",
+    "prompt": "Given a linear transformation $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ such that $T\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix} = \\vec{u}$, $T\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix} = \\vec{v}$, and $T\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix} = \\vec{u} + \\vec{v}$ where $\\vec{u}, \\vec{v} \\in \\mathbb{R}^3$, then",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $T\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix} = \\vec{u} + \\vec{v}$"
+          },
+          {
+            "id": "B",
+            "label": "B. $T$ is one-to-one"
+          },
+          {
+            "id": "C",
+            "label": "C. $T$ is not onto"
+          },
+          {
+            "id": "D",
+            "label": "D. not enough information to tell if $T$ is one-to-one or onto"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ]
+      }
+    ],
+    "hint": "Compute $T(\\vec{e}_2) = T\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix} - T\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix} - T\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$.",
+    "solution": "**A, C.** By linearity, $T(\\vec{e}_1 + \\vec{e}_3) = \\vec{u} + \\vec{v}$. Subtracting from $T(\\vec{e}_1+\\vec{e}_2+\\vec{e}_3)=\\vec{u}+\\vec{v}$ gives $T(\\vec{e}_2) = \\vec{0}$, so $T$ is not one-to-one. Because $T:\\mathbb{R}^3 \\to \\mathbb{R}^3$ is square, not one-to-one implies not onto."
+  },
+  {
+    "id": "ex1-q6",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q6",
+    "conceptType": "domain-codomain-1to1-onto",
+    "prompt": "$T(\\vec{x}) = A\\vec{x}$ is a nonzero linear transformation, where $A$ has $m$ rows and $n$ columns.\n\n(a) State Domain($T$) and Codomain($T$) (e.g. `R^n` or `R^m`).\n(b) For each case, fill **Y** (Yes), **N** (No), or **CND** (Can't be determined).",
+    "parts": [
+      {
+        "id": "dom",
+        "label": "Domain($T$) =",
+        "kind": "expression",
+        "answer": "R^n"
+      },
+      {
+        "id": "cod",
+        "label": "Codomain($T$) =",
+        "kind": "expression",
+        "answer": "R^m"
+      },
+      {
+        "id": "r1c1",
+        "label": "If $m=4, n=3$: does $A\\vec{x}=\\vec{0}$ have $\\vec{x}=\\vec{0}$ as its only solution?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "CND"
+      },
+      {
+        "id": "r1c2",
+        "label": "If $m=4, n=3$: is $T$ 1-1?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "CND"
+      },
+      {
+        "id": "r1c3",
+        "label": "If $m=4, n=3$: is $T$ onto?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "N"
+      },
+      {
+        "id": "r2c1",
+        "label": "If $m=3, n=4$: does $A\\vec{x}=\\vec{0}$ have $\\vec{x}=\\vec{0}$ as its only solution?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "N"
+      },
+      {
+        "id": "r2c2",
+        "label": "If $m=3, n=4$: is $T$ 1-1?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "N"
+      },
+      {
+        "id": "r2c3",
+        "label": "If $m=3, n=4$: is $T$ onto?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "CND"
+      },
+      {
+        "id": "r3c1",
+        "label": "If $m=n=4$ and $\\operatorname{range}(T)=\\mathbb{R}^4$: does $A\\vec{x}=\\vec{0}$ have $\\vec{x}=\\vec{0}$ as its only solution?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "Y"
+      },
+      {
+        "id": "r3c2",
+        "label": "If $m=n=4$ and $\\operatorname{range}(T)=\\mathbb{R}^4$: is $T$ 1-1?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "Y"
+      },
+      {
+        "id": "r3c3",
+        "label": "If $m=n=4$ and $\\operatorname{range}(T)=\\mathbb{R}^4$: is $T$ onto?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Y",
+            "label": "Y"
+          },
+          {
+            "id": "N",
+            "label": "N"
+          },
+          {
+            "id": "CND",
+            "label": "CND"
+          }
+        ],
+        "answer": "Y"
+      }
+    ],
+    "hint": "An $m\\times n$ matrix maps $\\mathbb{R}^n \\to \\mathbb{R}^m$ and has at most $\\min(m, n)$ pivots.",
+    "solution": "Domain $= \\mathbb{R}^n$, Codomain $= \\mathbb{R}^m$. For $4\\times 3$: max 3 pivots cannot fill 4 rows (onto = N), 3 col pivots possible (CND). For $3\\times 4$: max 3 pivots leaves a free variable (only $\\vec{0}$ = N, 1-1 = N), 3 row pivots possible (CND). For $4\\times 4$ onto: all 4 pivots exist, so Y, Y, Y."
+  },
+  {
+    "id": "ex1-q11",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "exam",
+    "sourceLabel": "Exam 1 · Q11",
+    "conceptType": "standard-matrix-preimage",
+    "prompt": "Given $T\\begin{bmatrix} x_1 \\\\ x_2 \\end{bmatrix} = \\begin{bmatrix} x_1 + x_2 \\\\ 2x_1 - x_2 \\\\ 2x_2 \\end{bmatrix}$:\n\n(a) Find the transformation matrix $A$ such that $T(\\vec{x}) = A\\vec{x}$.\n(b) Find all values of $t$ in $\\vec{w} = \\begin{bmatrix} 0 \\\\ 3 \\\\ t \\end{bmatrix}$ such that $\\vec{w}$ has a unique preimage under $T$, and find that unique preimage $\\vec{x}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & 1 \\\\ 2 & -1 \\\\ 0 & 2 \\end{bmatrix}"
+      },
+      {
+        "id": "b1",
+        "label": "(b) $t =$",
+        "kind": "numeric",
+        "answer": "-2"
+      },
+      {
+        "id": "b2",
+        "label": "Unique preimage $\\vec{x} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix}"
+      }
+    ],
+    "hint": "The columns of $A$ are $T(\\vec{e}_1)$ and $T(\\vec{e}_2)$. Then row-reduce $[A \\mid \\vec{w}]$.",
+    "solution": "(a) $A = \\begin{bmatrix}1&1\\\\2&-1\\\\0&2\\end{bmatrix}$. (b) Reducing $\\begin{bmatrix}1&1&0\\\\2&-1&3\\\\0&2&t\\end{bmatrix}$ gives $\\begin{bmatrix}1&1&0\\\\0&-3&3\\\\0&0&t+2\\end{bmatrix}$. Consistency requires $t+2=0 \\Rightarrow t=-2$, giving $x_2=-1, x_1=1$, so $\\vec{x}=\\begin{bmatrix}1\\\\-1\\end{bmatrix}$."
+  }
+]

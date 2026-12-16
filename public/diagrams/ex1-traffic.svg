@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#0f172a">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <!-- External inflows/outflows -->
+  <line x1="20" y1="45" x2="108" y2="45" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="24" y="36" font-weight="600">300</text>
+  <line x1="296" y1="45" x2="380" y2="45" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="352" y="36" font-weight="600">150</text>
+  <line x1="20" y1="175" x2="108" y2="175" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="24" y="166" font-weight="600">200</text>
+  <line x1="296" y1="175" x2="380" y2="175" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="352" y="166" font-weight="600">350</text>
+
+  <!-- Internal roads -->
+  <!-- x1: top-left to top-right -->
+  <line x1="142" y1="45" x2="262" y2="45" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="196" y="32" font-style="italic" font-weight="600">x₁</text>
+  <!-- x2: top-left to bottom-left -->
+  <line x1="125" y1="62" x2="125" y2="156" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="100" y="114" font-style="italic" font-weight="600">x₂</text>
+  <!-- x3: bottom-left to top-right -->
+  <line x1="138" y1="162" x2="265" y2="57" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="206" y="124" font-style="italic" font-weight="600">x₃</text>
+  <!-- x4: top-right to bottom-right -->
+  <line x1="280" y1="62" x2="280" y2="156" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="290" y="114" font-style="italic" font-weight="600">x₄</text>
+  <!-- x5: bottom-left to bottom-right -->
+  <line x1="142" y1="175" x2="262" y2="175" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="196" y="196" font-style="italic" font-weight="600">x₅</text>
+
+  <!-- Intersections -->
+  <circle cx="125" cy="45" r="15" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="125" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">A</text>
+  <circle cx="280" cy="45" r="15" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="280" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">B</text>
+  <circle cx="125" cy="175" r="15" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="125" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">C</text>
+  <circle cx="280" cy="175" r="15" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="280" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">D</text>
+</svg>

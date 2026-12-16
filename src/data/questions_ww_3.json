@@ -1,0 +1,791 @@
+[
+  {
+    "id": "ww-10-01",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P1",
+    "conceptType": "char-poly-3x3",
+    "prompt": "Find the characteristic polynomial $p(\\lambda) = \\det(A - \\lambda I)$ of $A = \\begin{bmatrix} -3 & 4 & 0 \\\\ 0 & 2 & 4 \\\\ -5 & -1 & 0 \\end{bmatrix}$ (in terms of $\\lambda$ or $x$).",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$p(x) =$",
+        "kind": "expression",
+        "variables": ["x"],
+        "answer": "-x^3 - x^2 + 2x - 92"
+      }
+    ],
+    "hint": "Expand $\\det(A - xI)$ along row 1: $(-3-x)(x^2 - 2x + 4) - 4(20)$.",
+    "solution": "$\\det(A - xI) = (-3-x)((2-x)(-x) + 4) - 4(0 + 20) = -x^3 - x^2 + 2x - 92$."
+  },
+  {
+    "id": "ww-10-02",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P2",
+    "conceptType": "3x3-eigenvalues-and-bases",
+    "prompt": "The matrix $A = \\begin{bmatrix} 0 & -4 & 0 \\\\ 0 & -2 & 0 \\\\ 0 & 2 & 0 \\end{bmatrix}$ has two real eigenvalues: $\\lambda_1$ (multiplicity $1$) and $\\lambda_2$ (multiplicity $2$). Find $\\lambda_1, \\lambda_2$ and a basis for each eigenspace.",
+    "parts": [
+      { "id": "l1", "label": "$\\lambda_1$ (multiplicity 1) =", "kind": "numeric", "answer": "-2" },
+      {
+        "id": "b1",
+        "label": "Basis for $E_{\\lambda_1}$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix} \\right\\}"
+      },
+      { "id": "l2", "label": "$\\lambda_2$ (multiplicity 2) =", "kind": "numeric", "answer": "0" },
+      {
+        "id": "b2",
+        "label": "Basis for $E_{\\lambda_2}$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Notice columns 1 and 3 of $A$ are all zeros, so $\\det(A - \\lambda I) = -\\lambda^2(\\lambda + 2)$.",
+    "solution": "$\\lambda_1 = -2$ with basis $\\{[2,1,-1]^T\\}$, and $\\lambda_2 = 0$ with basis $\\{[1,0,0]^T, [0,0,1]^T\\}$."
+  },
+  {
+    "id": "ww-10-03",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P3",
+    "conceptType": "eigenvalues-from-trace-det",
+    "prompt": "Suppose the trace of a $2\\times 2$ matrix $A$ is $\\operatorname{tr}(A) = 11$ and $\\det(A) = 24$. Find the eigenvalues of $A$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Eigenvalues (comma-separated):",
+        "kind": "number_set",
+        "answer": "3, 8"
+      }
+    ],
+    "hint": "For a $2\\times 2$ matrix, the characteristic equation is $\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0$.",
+    "solution": "$\\lambda^2 - 11\\lambda + 24 = (\\lambda - 3)(\\lambda - 8) = 0 \\Rightarrow \\lambda = 3, 8$."
+  },
+  {
+    "id": "ww-10-04",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P4",
+    "conceptType": "zero-eigenvalue-param",
+    "prompt": "Let $A = \\begin{bmatrix} 6 & -1 \\\\ -3 & k \\end{bmatrix}$. For $A$ to have $0$ as an eigenvalue, $k$ must be:",
+    "parts": [{ "id": "a", "label": "$k =$", "kind": "expression", "answer": "\\frac{1}{2}" }],
+    "hint": "$0$ is an eigenvalue iff $\\det(A) = 0$.",
+    "solution": "$\\det(A) = 6k - 3 = 0 \\Rightarrow k = \\frac{1}{2}$."
+  },
+  {
+    "id": "ww-10-06",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P6",
+    "conceptType": "eigenvector-and-eigenvalue-check",
+    "prompt": "(a) The matrix $A = \\begin{bmatrix} 4 & -10 \\\\ -1 & 1 \\end{bmatrix}$ has eigenvalue $\\lambda = 6$. Find a basis for $E_{\\lambda=6}$.\n(b) The matrix $B = \\begin{bmatrix} 4 & 5 \\\\ 2 & 1 \\end{bmatrix}$ has eigenvector $\\vec{v} = \\begin{bmatrix} -10 \\\\ -4 \\end{bmatrix}$. Find the corresponding eigenvalue $\\lambda$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) Basis for $E_{\\lambda=6}$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -5 \\\\ 1 \\end{bmatrix} \\right\\}"
+      },
+      { "id": "b", "label": "(b) $\\lambda =$", "kind": "numeric", "answer": "6" }
+    ],
+    "hint": "For (b), compute $B\\vec{v}$ directly without finding the characteristic polynomial.",
+    "solution": "(a) $(A-6I)\\vec{x} = \\begin{bmatrix}-2&-10\\\\-1&-5\\end{bmatrix}\\vec{x} = \\vec{0} \\Rightarrow \\left\\{\\begin{bmatrix}-5\\\\1\\end{bmatrix}\\right\\}$. (b) $B\\begin{bmatrix}-10\\\\-4\\end{bmatrix} = \\begin{bmatrix}-60\\\\-24\\end{bmatrix} = 6\\vec{v} \\Rightarrow \\lambda = 6$."
+  },
+  {
+    "id": "ww-10-16",
+    "unit": 6,
+    "subunit": "6.1",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P16",
+    "conceptType": "eigenvalue-matrix-transforms",
+    "prompt": "Suppose $A$ is an invertible $n\\times n$ matrix and $\\vec{v}$ is an eigenvector of $A$ with eigenvalue $7$. Find the associated eigenvalue of $\\vec{v}$ for each matrix:",
+    "parts": [
+      { "id": "a", "label": "$A^9$:", "kind": "expression", "answer": "7^9" },
+      { "id": "b", "label": "$A^{-1}$:", "kind": "expression", "answer": "\\frac{1}{7}" },
+      { "id": "c", "label": "$A - 6I_n$:", "kind": "numeric", "answer": "1" },
+      { "id": "d", "label": "$4A$:", "kind": "numeric", "answer": "28" }
+    ],
+    "hint": "Apply each operator to $\\vec{v}$ using $A\\vec{v} = 7\\vec{v}$.",
+    "solution": "$A^9\\vec{v} = 7^9\\vec{v}$, $A^{-1}\\vec{v} = \\frac{1}{7}\\vec{v}$, $(A-6I)\\vec{v} = (7-6)\\vec{v} = 1\\vec{v}$, and $(4A)\\vec{v} = 28\\vec{v}$."
+  },
+  {
+    "id": "ww-10-07",
+    "unit": 6,
+    "subunit": "6.2",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P7",
+    "conceptType": "matrix-power-formula-n",
+    "prompt": "Let $M = \\begin{bmatrix} 4 & 4 \\\\ -2 & -2 \\end{bmatrix}$. Find a formula for $M^n$ for any positive integer $n$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$M^n =$",
+        "kind": "matrix",
+        "variables": ["n"],
+        "answer": "\\begin{bmatrix} 2^{n+1} & 2^{n+1} \\\\ -2^n & -2^n \\end{bmatrix}"
+      }
+    ],
+    "hint": "Eigenvalues are $\\lambda = 2$ and $\\lambda = 0$; diagonalize $M = P D P^{-1}$ and compute $P D^n P^{-1}$.",
+    "solution": "With $P = \\begin{bmatrix}2&1\\\\-1&-1\\end{bmatrix}$ and $D = \\begin{bmatrix}2&0\\\\0&0\\end{bmatrix}$, $M^n = P D^n P^{-1} = 2^{n-1} M = \\begin{bmatrix}2^{n+1}&2^{n+1}\\\\-2^n&-2^n\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-10-08",
+    "unit": 6,
+    "subunit": "6.2",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P8",
+    "conceptType": "diagonalize-2x2-s-d",
+    "prompt": "Let $A = \\begin{bmatrix} -8 & 0.5 \\\\ -142.5 & 9 \\end{bmatrix}$. Find $D$ (with $\\lambda_1 < \\lambda_2$ on the diagonal) and an invertible matrix $S$ such that $S^{-1} A S = D$.",
+    "parts": [
+      {
+        "id": "d",
+        "label": "$D =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -\\frac{1}{2} & 0 \\\\ 0 & \\frac{3}{2} \\end{bmatrix}"
+      },
+      {
+        "id": "s",
+        "label": "$S =$",
+        "kind": "matrix",
+        "diagTarget": {
+          "A": [[-8, 0.5], [-142.5, 9]],
+          "D": [[-0.5, 0], [0, 1.5]]
+        },
+        "answer": "\\begin{bmatrix} 1 & 1 \\\\ 15 & 19 \\end{bmatrix}"
+      }
+    ],
+    "hint": "$\\operatorname{tr}(A)=1$ and $\\det(A) = -72 + 71.25 = -\\frac{3}{4}$, so $\\lambda^2 - \\lambda - \\frac{3}{4} = 0$.",
+    "solution": "Eigenvalues are $-\\frac{1}{2}$ and $\\frac{3}{2}$ with eigenvectors $[1, 15]^T$ and $[1, 19]^T$, so $S = \\begin{bmatrix}1&1\\\\15&19\\end{bmatrix}$ and $D = \\begin{bmatrix}-1/2&0\\\\0&3/2\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-10-10",
+    "unit": 6,
+    "subunit": "6.2",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P10",
+    "conceptType": "reconstruct-matrix-from-eigenspaces",
+    "prompt": "Find the $2\\times 2$ matrix $A$ for which $E_4 = \\operatorname{span}\\left\\{\\begin{bmatrix}1\\\\1\\end{bmatrix}\\right\\}$ and $E_5 = \\operatorname{span}\\left\\{\\begin{bmatrix}5\\\\6\\end{bmatrix}\\right\\}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -1 & 5 \\\\ -6 & 10 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Compute $A = P D P^{-1}$ with $P = \\begin{bmatrix}1&5\\\\1&6\\end{bmatrix}$ and $D = \\begin{bmatrix}4&0\\\\0&5\\end{bmatrix}$.",
+    "solution": "$P^{-1} = \\begin{bmatrix}6&-5\\\\-1&1\\end{bmatrix}$, so $A = \\begin{bmatrix}1&5\\\\1&6\\end{bmatrix}\\begin{bmatrix}4&0\\\\0&5\\end{bmatrix}\\begin{bmatrix}6&-5\\\\-1&1\\end{bmatrix} = \\begin{bmatrix}-1&5\\\\-6&10\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-10-11",
+    "unit": 6,
+    "subunit": "6.2",
+    "source": "webwork",
+    "sourceLabel": "HW 10 · P11",
+    "conceptType": "multiplicity-vs-eigenspace-dim",
+    "prompt": "The matrix $C = \\begin{bmatrix} 4 & 0 & 0 \\\\ 12 & 0 & 0 \\\\ 8 & 0 & 0 \\end{bmatrix}$ has two distinct eigenvalues $\\lambda_1 < \\lambda_2$. Find each eigenvalue, its algebraic multiplicity, the dimension of its eigenspace, and whether $C$ is diagonalizable.",
+    "parts": [
+      { "id": "l1", "label": "Smaller eigenvalue $\\lambda_1 =$", "kind": "numeric", "answer": "0" },
+      { "id": "m1", "label": "Algebraic multiplicity of $\\lambda_1$:", "kind": "numeric", "answer": "2" },
+      { "id": "d1", "label": "$\\dim(E_{\\lambda_1}) =$", "kind": "numeric", "answer": "2" },
+      { "id": "l2", "label": "Larger eigenvalue $\\lambda_2 =$", "kind": "numeric", "answer": "4" },
+      { "id": "m2", "label": "Algebraic multiplicity of $\\lambda_2$:", "kind": "numeric", "answer": "1" },
+      { "id": "d2", "label": "$\\dim(E_{\\lambda_2}) =$", "kind": "numeric", "answer": "1" },
+      {
+        "id": "diag",
+        "label": "Is $C$ diagonalizable?",
+        "kind": "choice",
+        "options": [
+          { "id": "yes", "label": "Diagonalizable" },
+          { "id": "no", "label": "Not diagonalizable" }
+        ],
+        "answer": "yes"
+      }
+    ],
+    "hint": "$C$ is lower triangular, so its eigenvalues are its diagonal entries $4, 0, 0$.",
+    "solution": "$\\lambda_1 = 0$ has multiplicity $2$ and $\\operatorname{nullity}(C)=2$; $\\lambda_2 = 4$ has multiplicity $1$ and $\\dim(E_4)=1$. Since $2+1=3$, $C$ is **diagonalizable**."
+  },
+  {
+    "id": "ww-11-12",
+    "unit": 6,
+    "subunit": "6.2",
+    "source": "webwork",
+    "sourceLabel": "HW 11 · P12",
+    "conceptType": "recurrence-via-diagonalization",
+    "prompt": "Consider the sequence $a_1 = 2, a_2 = 1, a_{n+1} = -16a_{n-1} + 10a_n$.\n\n(a) Find $M$ such that $\\begin{bmatrix}a_n\\\\a_{n+1}\\end{bmatrix} = M\\begin{bmatrix}a_{n-1}\\\\a_n\\end{bmatrix}$.\n(b) Find $D$ (with $\\lambda_1 < \\lambda_2$) and $P$ such that $M = P D P^{-1}$.\n(c) Compute $a_6$ and the explicit formula for $a_n$.",
+    "parts": [
+      {
+        "id": "m",
+        "label": "(a) $M =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 0 & 1 \\\\ -16 & 10 \\end{bmatrix}"
+      },
+      {
+        "id": "d",
+        "label": "(b) $D =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 2 & 0 \\\\ 0 & 8 \\end{bmatrix}"
+      },
+      {
+        "id": "p",
+        "label": "$P =$",
+        "kind": "matrix",
+        "diagTarget": {
+          "A": [[0, 1], [-16, 10]],
+          "D": [[2, 0], [0, 8]]
+        },
+        "answer": "\\begin{bmatrix} 1 & 1 \\\\ 2 & 8 \\end{bmatrix}"
+      },
+      { "id": "a6", "label": "(c) $a_6 =$", "kind": "numeric", "answer": "-16304" },
+      {
+        "id": "an",
+        "label": "$a_n =$",
+        "kind": "expression",
+        "variables": ["n"],
+        "answer": "\\frac{5}{2}\\cdot 2^{n-1} - \\frac{1}{2}\\cdot 8^{n-1}"
+      }
+    ],
+    "hint": "Eigenvalues of $M$ are $2$ and $8$. Note $\\begin{bmatrix}a_n\\\\a_{n+1}\\end{bmatrix} = M^{n-1}\\begin{bmatrix}2\\\\1\\end{bmatrix}$ and write $\\begin{bmatrix}2\\\\1\\end{bmatrix} = \\frac{5}{2}\\begin{bmatrix}1\\\\2\\end{bmatrix} - \\frac{1}{2}\\begin{bmatrix}1\\\\8\\end{bmatrix}$.",
+    "solution": "$M=\\begin{bmatrix}0&1\\\\-16&10\\end{bmatrix}$, $D=\\begin{bmatrix}2&0\\\\0&8\\end{bmatrix}$, $P=\\begin{bmatrix}1&1\\\\2&8\\end{bmatrix}$, $a_n = \\frac{5}{2}\\cdot 2^{n-1} - \\frac{1}{2}\\cdot 8^{n-1}$, so $a_6 = 80 - 16384 = -16304$."
+  },
+  {
+    "id": "ww-13-01",
+    "unit": 7,
+    "subunit": "7.1",
+    "source": "webwork",
+    "sourceLabel": "HW 13 · P1",
+    "conceptType": "custom-vector-space-operations",
+    "prompt": "Let $V = \\mathbb{R}^2$ with $(u_1, u_2) \\boxplus (v_1, v_2) := (u_1+v_1-3, u_2+v_2+1)$ and $a \\boxdot (u_1, u_2) := (au_1-3a+3, au_2+a-1)$. Find:",
+    "parts": [
+      { "id": "sum", "label": "$(5, 9) \\boxplus (-5, 4) =$", "kind": "tuple", "answer": "(-3, 14)" },
+      { "id": "scal", "label": "$-4 \\boxdot (5, 9) =$", "kind": "tuple", "answer": "(-5, -41)" },
+      { "id": "zero", "label": "Zero vector $\\vec{0}_V =$", "kind": "tuple", "answer": "(3, -1)" },
+      {
+        "id": "inv",
+        "label": "Additive inverse $\\boxminus(x, y) =$",
+        "kind": "vector",
+        "variables": ["x", "y"],
+        "answer": "(6 - x, -2 - y)"
+      }
+    ],
+    "hint": "Solve $(x, y) \\boxplus \\vec{0}_V = (x, y)$ to get $\\vec{0}_V$, then $(x, y) \\boxplus (x', y') = \\vec{0}_V$.",
+    "solution": "$(5,9)\\boxplus(-5,4)=(-3,14)$, $-4\\boxdot(5,9)=(-5,-41)$, $\\vec{0}_V=(3,-1)$, and $\\boxminus(x,y)=(6-x, -2-y)$."
+  },
+  {
+    "id": "ww-13-03",
+    "unit": 7,
+    "subunit": "7.1",
+    "source": "webwork",
+    "sourceLabel": "HW 13 · P3",
+    "conceptType": "matrix-space-subspaces",
+    "prompt": "Which of the following subsets of $\\mathbb{R}^{3\\times 3}$ are subspaces of $\\mathbb{R}^{3\\times 3}$?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. The $3\\times 3$ matrices whose entries are all integers" },
+          { "id": "B", "label": "B. The $3\\times 3$ matrices with trace $0$" },
+          { "id": "C", "label": "C. The non-invertible $3\\times 3$ matrices" },
+          { "id": "D", "label": "D. The $3\\times 3$ matrices in reduced row-echelon form" },
+          { "id": "E", "label": "E. The diagonal $3\\times 3$ matrices" },
+          { "id": "F", "label": "F. The $3\\times 3$ matrices $A$ such that $[2, 6, 0]^T$ is in $\\ker(A)$" }
+        ],
+        "answer": ["B", "E", "F"]
+      }
+    ],
+    "hint": "Check scalar multiplication by $\\frac{1}{2}$ on A and D, and addition of singular diagonal matrices on C.",
+    "solution": "**B, E, F.** Trace, diagonality, and $A\\vec{v}=\\vec{0}$ are all linear homogeneous conditions containing $0$. Integer entries fail scaling, singular matrices fail addition, and RREF fails scaling/addition."
+  },
+  {
+    "id": "ww-13-05",
+    "unit": 7,
+    "subunit": "7.1",
+    "source": "webwork",
+    "sourceLabel": "HW 13 · P5",
+    "conceptType": "polynomial-space-subspaces",
+    "prompt": "Select all subsets that are vector subspaces of $\\mathcal{P}_2(\\mathbb{R})$:",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. $\\{p(x) \\mid p(-3) = 1\\}$" },
+          { "id": "B", "label": "B. $\\{p(x) \\mid p(3) = p(-3)\\}$" },
+          { "id": "C", "label": "C. $\\{ax^2+bx+c \\mid -(c+3b) = a,\\; a,b,c\\in\\mathbb{R}\\}$" },
+          { "id": "D", "label": "D. $\\{p(x) \\mid p(3)p(-3) = 0\\}$" },
+          { "id": "E", "label": "E. $\\mathcal{P}_2(\\mathbb{R})$" },
+          { "id": "F", "label": "F. $\\{x^2 + bx + c \\mid b,c\\in\\mathbb{R}\\}$" },
+          { "id": "G", "label": "G. $\\{ax^2 + bx \\mid a,b\\in\\mathbb{R}\\}$" },
+          { "id": "H", "label": "H. $\\{0\\}$" }
+        ],
+        "answer": ["B", "C", "E", "G", "H"]
+      }
+    ],
+    "hint": "Eliminate non-homogeneous constraints ($=1$ or fixed leading $x^2$) and products like $p(3)p(-3)=0$.",
+    "solution": "**B, C, E, G, H.** All five are linear homogeneous conditions (or trivial subspaces); A and F exclude $0$, and D is not closed under addition (e.g., $(x-3) + (x+3) = 2x$)."
+  },
+  {
+    "id": "ww-13-07",
+    "unit": 7,
+    "subunit": "7.1",
+    "source": "webwork",
+    "sourceLabel": "HW 13 · P7",
+    "conceptType": "calculus-conditions-subspaces",
+    "prompt": "Which of the following subsets of $P_2$ are subspaces of $P_2$?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. $\\{p(t) \\mid \\int_0^8 p(t)\\,dt = 0\\}$" },
+          { "id": "B", "label": "B. $\\{p(t) \\mid p'(t) + 9p(t) + 5 = 0\\}$" },
+          { "id": "C", "label": "C. $\\{p(t) \\mid p(7) = 4\\}$" },
+          { "id": "D", "label": "D. $\\{p(t) \\mid p(-t) = -p(t)\\text{ for all }t\\}$" },
+          { "id": "E", "label": "E. $\\{p(t) \\mid p'(4) = p(5)\\}$" },
+          { "id": "F", "label": "F. $\\{p(t) \\mid p'(t)\\text{ is constant}\\}$" }
+        ],
+        "answer": ["A", "D", "E", "F"]
+      }
+    ],
+    "hint": "Note $p'(t)$ is constant iff $p(t) = bt + c$ (degree $\\le 1$, closed under $+ $ and scalar mult!).",
+    "solution": "**A, D, E, F.** Integration, oddness, $p'(4)=p(5)$, and $\\{p \\mid p''=0\\}$ are all linear homogeneous conditions containing $0$. B and C do not contain $0$."
+  },
+  {
+    "id": "ww-11-01",
+    "unit": 8,
+    "subunit": "8.1",
+    "source": "webwork",
+    "sourceLabel": "HW 11 · P1",
+    "conceptType": "orthogonal-complement-r4",
+    "prompt": "Let $\\vec{u} = \\begin{bmatrix}-3\\\\11\\\\-1\\\\-1\\end{bmatrix}$, $\\vec{v} = \\begin{bmatrix}1\\\\-4\\\\3\\\\4\\end{bmatrix}$, and let $W = \\operatorname{span}\\{\\vec{u}, \\vec{v}\\} \\subseteq \\mathbb{R}^4$. Find a basis of $W^\\perp$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Basis of $W^\\perp$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} 29 \\\\ 8 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 40 \\\\ 11 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Solve $\\begin{bmatrix}-3&11&-1&-1\\\\1&-4&3&4\\end{bmatrix}\\vec{x} = \\vec{0}$.",
+    "solution": "RREF gives $x_1 = 29x_3 + 40x_4$ and $x_2 = 8x_3 + 11x_4$, so $\\left\\{\\begin{bmatrix}29\\\\8\\\\1\\\\0\\end{bmatrix}, \\begin{bmatrix}40\\\\11\\\\0\\\\1\\end{bmatrix}\\right\\}$ is a basis of $W^\\perp$."
+  },
+  {
+    "id": "ww-11-02",
+    "unit": 8,
+    "subunit": "8.1",
+    "source": "webwork",
+    "sourceLabel": "HW 11 · P2",
+    "conceptType": "orthogonal-basis-coordinates",
+    "prompt": "Given $\\vec{v} = \\begin{bmatrix}2/3\\\\23/3\\\\-59/3\\end{bmatrix}$, find its coordinates $(c_1, c_2)$ in $W = \\operatorname{span}\\{\\vec{u}_1, \\vec{u}_2\\}$ where $\\vec{u}_1 = \\begin{bmatrix}4\\\\6\\\\2\\end{bmatrix}$ and $\\vec{u}_2 = \\begin{bmatrix}0\\\\-4\\\\12\\end{bmatrix}$ (note $\\vec{u}_1 \\perp \\vec{u}_2$).",
+    "parts": [{ "id": "a", "label": "$(c_1, c_2) =$", "kind": "tuple", "answer": "(\\frac{1}{6}, -\\frac{5}{3})" }],
+    "hint": "Use $c_i = \\frac{\\vec{v}\\cdot\\vec{u}_i}{\\vec{u}_i\\cdot\\vec{u}_i}$.",
+    "solution": "$c_1 = \\frac{8/3 + 46 - 118/3}{16+36+4} = \\frac{28/3}{56} = \\frac{1}{6}$, and $c_2 = \\frac{-92/3 - 236}{16+144} = -\\frac{5}{3}$."
+  },
+  {
+    "id": "ww-11-03",
+    "unit": 8,
+    "subunit": "8.1",
+    "source": "webwork",
+    "sourceLabel": "HW 11 · P3",
+    "conceptType": "orthogonal-set-dot-coords",
+    "prompt": "Suppose $\\vec{v}_1, \\vec{v}_2, \\vec{v}_3$ is an orthogonal set in $\\mathbb{R}^5$ and $\\vec{w} \\in \\operatorname{span}\\{\\vec{v}_1, \\vec{v}_2, \\vec{v}_3\\}$ satisfies $\\vec{v}_1\\cdot\\vec{v}_1 = 51$, $\\vec{v}_2\\cdot\\vec{v}_2 = 30$, $\\vec{v}_3\\cdot\\vec{v}_3 = 25$, $\\vec{w}\\cdot\\vec{v}_1 = -51$, $\\vec{w}\\cdot\\vec{v}_2 = 120$, $\\vec{w}\\cdot\\vec{v}_3 = 75$. Write $\\vec{w} = c_1\\vec{v}_1 + c_2\\vec{v}_2 + c_3\\vec{v}_3$.",
+    "parts": [{ "id": "a", "label": "$(c_1, c_2, c_3) =$", "kind": "tuple", "answer": "(-1, 4, 3)" }],
+    "hint": "$c_i = (\\vec{w}\\cdot\\vec{v}_i)/(\\vec{v}_i\\cdot\\vec{v}_i)$.",
+    "solution": "$c_1 = -51/51 = -1$, $c_2 = 120/30 = 4$, $c_3 = 75/25 = 3$."
+  },
+  {
+    "id": "ww-12-05",
+    "unit": 8,
+    "subunit": "8.1",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P5",
+    "conceptType": "orthogonal-set-properties-multi",
+    "prompt": "All vectors are in $\\mathbb{R}^n$. Select the true statement(s):",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. Not every orthogonal set in $\\mathbb{R}^n$ is a linearly independent set" },
+          { "id": "B", "label": "B. The orthogonal projection of $\\vec{y}$ onto $\\vec{v}$ equals the orthogonal projection of $\\vec{y}$ onto $c\\vec{v}$ whenever $c \\ne 0$" },
+          { "id": "C", "label": "C. An orthogonal matrix is invertible" },
+          { "id": "D", "label": "D. If $S = \\{\\vec{u}_1, \\dots, \\vec{u}_p\\}$ has $\\vec{u}_i\\cdot\\vec{u}_j = 0$ for all $i \\ne j$, then $S$ is an orthonormal set" }
+        ],
+        "answer": ["A", "B", "C"]
+      }
+    ],
+    "hint": "Remember $\\vec{0}$ can belong to an orthogonal set (making it linearly dependent!), and orthonormal also requires $\\|\\vec{u}_i\\| = 1$.",
+    "solution": "**A, B, C.** An orthogonal set containing $\\vec{0}$ is dependent; scaling $\\vec{v}$ cancels in $\\operatorname{proj}_{c\\vec{v}}\\vec{y}$; orthogonal matrices have $Q^{-1}=Q^T$."
+  },
+  {
+    "id": "ww-12-04",
+    "unit": 8,
+    "subunit": "8.2",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P4",
+    "conceptType": "orthonormal-basis-kernel",
+    "prompt": "Find an **orthonormal** basis of $\\ker(A)$ for $A = \\begin{bmatrix} 6 & 3 & 4 & 3 \\\\ 3 & -9 & 2 & -9 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Orthonormal basis:",
+        "kind": "orthogonal_basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -\\frac{2}{\\sqrt{13}} \\\\ 0 \\\\ \\frac{3}{\\sqrt{13}} \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ -\\frac{1}{\\sqrt{2}} \\\\ 0 \\\\ \\frac{1}{\\sqrt{2}} \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Find a basis for $\\operatorname{Null}(A)$ (the two standard parametric vectors happen to be orthogonal already!), then normalize.",
+    "solution": "RREF gives $x_1 = -\\frac{2}{3}x_3$, $x_2 = -x_4$. Normalizing $[-2,0,3,0]^T$ and $[0,-1,0,1]^T$ gives an orthonormal basis."
+  },
+  {
+    "id": "ww-12-06",
+    "unit": 8,
+    "subunit": "8.2",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P6",
+    "conceptType": "orthonormal-basis-plane-gs",
+    "prompt": "Find an orthogonal (or orthonormal) basis of the plane $x_1 + 6x_2 - x_3 = 0$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Orthogonal basis:",
+        "kind": "orthogonal_basis",
+        "answer": "\\left\\{ \\begin{bmatrix} \\frac{1}{\\sqrt{2}} \\\\ 0 \\\\ \\frac{1}{\\sqrt{2}} \\end{bmatrix}, \\begin{bmatrix} -\\frac{3}{\\sqrt{19}} \\\\ \\frac{1}{\\sqrt{19}} \\\\ \\frac{3}{\\sqrt{19}} \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Start with $[1, 0, 1]^T$ and $[-6, 1, 0]^T$, then apply Gram–Schmidt and normalize.",
+    "solution": "$\\vec{w}_1 = [1,0,1]^T$, $\\vec{w}_2 = [-6,1,0]^T - \\frac{-6}{2}[1,0,1]^T = [-3,1,3]^T$; normalizing gives $\\frac{1}{\\sqrt{2}}[1,0,1]^T, \\frac{1}{\\sqrt{19}}[-3,1,3]^T$."
+  },
+  {
+    "id": "ww-12-08",
+    "unit": 8,
+    "subunit": "8.2",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P8",
+    "conceptType": "projection-onto-line",
+    "prompt": "Let $L$ be the line in $\\mathbb{R}^3$ consisting of all scalar multiples of $\\vec{d} = \\begin{bmatrix}-2\\\\-2\\\\-1\\end{bmatrix}$. Find $\\operatorname{proj}_L \\vec{v}$ for $\\vec{v} = \\begin{bmatrix}8\\\\5\\\\9\\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$\\operatorname{proj}_L \\vec{v} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} \\frac{70}{9} \\\\ \\frac{70}{9} \\\\ \\frac{35}{9} \\end{bmatrix}"
+      }
+    ],
+    "hint": "$\\operatorname{proj}_L \\vec{v} = \\frac{\\vec{v}\\cdot\\vec{d}}{\\vec{d}\\cdot\\vec{d}}\\vec{d}$.",
+    "solution": "$\\frac{-16-10-9}{4+4+1}\\begin{bmatrix}-2\\\\-2\\\\-1\\end{bmatrix} = -\\frac{35}{9}\\begin{bmatrix}-2\\\\-2\\\\-1\\end{bmatrix} = \\begin{bmatrix}70/9\\\\70/9\\\\35/9\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-12-11",
+    "unit": 8,
+    "subunit": "8.2",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P11",
+    "conceptType": "gram-schmidt-3-vectors",
+    "prompt": "Perform the Gram–Schmidt process on $\\vec{x} = \\begin{bmatrix}3\\\\6\\\\6\\end{bmatrix}$, $\\vec{y} = \\begin{bmatrix}1\\\\-1\\\\-4\\end{bmatrix}$, $\\vec{z} = \\begin{bmatrix}0\\\\-3\\\\3\\end{bmatrix}$ to obtain an orthogonal basis of $\\mathbb{R}^3$ (or normalize to orthonormal).",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Orthogonal basis:",
+        "kind": "orthogonal_basis",
+        "answer": "\\left\\{ \\begin{bmatrix} \\frac{1}{3} \\\\ \\frac{2}{3} \\\\ \\frac{2}{3} \\end{bmatrix}, \\begin{bmatrix} \\frac{2}{3} \\\\ \\frac{1}{3} \\\\ -\\frac{2}{3} \\end{bmatrix}, \\begin{bmatrix} \\frac{2}{3} \\\\ -\\frac{2}{3} \\\\ \\frac{1}{3} \\end{bmatrix} \\right\\}"
+      }
+    ],
+    "hint": "Normalize $\\vec{x}$ to $\\vec{q}_1 = [1/3, 2/3, 2/3]^T$, then subtract projections sequentially.",
+    "solution": "Gram–Schmidt produces orthonormal vectors $[1/3, 2/3, 2/3]^T$, $[2/3, 1/3, -2/3]^T$, $[2/3, -2/3, 1/3]^T$."
+  },
+  {
+    "id": "ww-12-14",
+    "unit": 8,
+    "subunit": "8.2",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P14",
+    "conceptType": "orthogonal-decomposition-sum",
+    "prompt": "Let $\\vec{y} = \\begin{bmatrix}2\\\\-7\\end{bmatrix}$ and $\\vec{u} = \\begin{bmatrix}-3\\\\6\\end{bmatrix}$. Write $\\vec{y} = \\vec{x}_1 + \\vec{x}_2$ where $\\vec{x}_1 \\in \\operatorname{span}\\{\\vec{u}\\}$ and $\\vec{x}_2 \\perp \\vec{u}$.",
+    "parts": [
+      {
+        "id": "x1",
+        "label": "$\\vec{x}_1 =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} \\frac{16}{5} \\\\ -\\frac{32}{5} \\end{bmatrix}"
+      },
+      {
+        "id": "x2",
+        "label": "$\\vec{x}_2 =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} -\\frac{6}{5} \\\\ -\\frac{3}{5} \\end{bmatrix}"
+      }
+    ],
+    "hint": "$\\vec{x}_1 = \\operatorname{proj}_{\\vec{u}}\\vec{y}$ and $\\vec{x}_2 = \\vec{y} - \\vec{x}_1$.",
+    "solution": "$\\vec{x}_1 = \\frac{-6-42}{9+36}\\begin{bmatrix}-3\\\\6\\end{bmatrix} = -\\frac{16}{15}\\begin{bmatrix}-3\\\\6\\end{bmatrix} = \\begin{bmatrix}16/5\\\\-32/5\\end{bmatrix}$ and $\\vec{x}_2 = \\vec{y}-\\vec{x}_1 = \\begin{bmatrix}-6/5\\\\-3/5\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-12-03",
+    "unit": 8,
+    "subunit": "8.3",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P3",
+    "conceptType": "construct-symmetric-matrix",
+    "prompt": "Enter the $3\\times 3$ symmetric matrix $A$ with $a_{11}=1$, $a_{22}=5$, $a_{33}=0$, $a_{12}=2$, $a_{13}=4$, $a_{23}=3$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & 2 & 4 \\\\ 2 & 5 & 3 \\\\ 4 & 3 & 0 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Symmetry requires $a_{ji} = a_{ij}$.",
+    "solution": "$A = \\begin{bmatrix}1&2&4\\\\2&5&3\\\\4&3&0\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-12-07a",
+    "unit": 8,
+    "subunit": "8.3",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P7(a)",
+    "conceptType": "orthogonal-diag-3x3-a",
+    "prompt": "Orthogonally factor $A = \\begin{bmatrix} 7 & -1 & -1 \\\\ -1 & 1 & 5 \\\\ -1 & 5 & 1 \\end{bmatrix}$ as $A = Q D Q^T$ with eigenvalues ordered $-4, 5, 8$ on $D$. Find $D$ and $Q$.",
+    "parts": [
+      {
+        "id": "d",
+        "label": "$D =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -4 & 0 & 0 \\\\ 0 & 5 & 0 \\\\ 0 & 0 & 8 \\end{bmatrix}"
+      },
+      {
+        "id": "q",
+        "label": "$Q =$",
+        "kind": "matrix",
+        "orthoTarget": {
+          "A": [[7, -1, -1], [-1, 1, 5], [-1, 5, 1]],
+          "D": [[-4, 0, 0], [0, 5, 0], [0, 0, 8]]
+        },
+        "answer": "\\begin{bmatrix} 0 & \\frac{\\sqrt{3}}{3} & -\\frac{\\sqrt{6}}{3} \\\\ -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{3} & \\frac{\\sqrt{6}}{6} \\\\ \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{3} & \\frac{\\sqrt{6}}{6} \\end{bmatrix}"
+      }
+    ],
+    "hint": "Find unit eigenvectors for $\\lambda = -4, 5, 8$.",
+    "solution": "Unit eigenvectors for $-4, 5, 8$ are $[0, -1/\\sqrt{2}, 1/\\sqrt{2}]^T$, $[1/\\sqrt{3}, 1/\\sqrt{3}, 1/\\sqrt{3}]^T$, and $[-2/\\sqrt{6}, 1/\\sqrt{6}, 1/\\sqrt{6}]^T$."
+  },
+  {
+    "id": "ww-12-07b",
+    "unit": 8,
+    "subunit": "8.3",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P7(b)",
+    "conceptType": "orthogonal-diag-3x3-b",
+    "prompt": "Orthogonally factor $A = \\begin{bmatrix} -6 & 2 & -2 \\\\ 2 & -4 & 4 \\\\ -2 & 4 & -4 \\end{bmatrix}$ as $A = Q D Q^T$ with eigenvalues ordered $-10, -4, 0$ on $D$. Find $D$ and $Q$.",
+    "parts": [
+      {
+        "id": "d",
+        "label": "$D =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -10 & 0 & 0 \\\\ 0 & -4 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}"
+      },
+      {
+        "id": "q",
+        "label": "$Q =$",
+        "kind": "matrix",
+        "orthoTarget": {
+          "A": [[-6, 2, -2], [2, -4, 4], [-2, 4, -4]],
+          "D": [[-10, 0, 0], [0, -4, 0], [0, 0, 0]]
+        },
+        "answer": "\\begin{bmatrix} \\frac{\\sqrt{3}}{3} & -\\frac{\\sqrt{6}}{3} & 0 \\\\ -\\frac{\\sqrt{3}}{3} & -\\frac{\\sqrt{6}}{6} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{3}}{3} & \\frac{\\sqrt{6}}{6} & \\frac{\\sqrt{2}}{2} \\end{bmatrix}"
+      }
+    ],
+    "hint": "Find unit eigenvectors for $\\lambda = -10, -4, 0$.",
+    "solution": "Unit eigenvectors for $-10, -4, 0$ are $[1/\\sqrt{3}, -1/\\sqrt{3}, 1/\\sqrt{3}]^T$, $[-2/\\sqrt{6}, -1/\\sqrt{6}, 1/\\sqrt{6}]^T$, and $[0, 1/\\sqrt{2}, 1/\\sqrt{2}]^T$."
+  },
+  {
+    "id": "ww-12-01",
+    "unit": 8,
+    "subunit": "8.5",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P1",
+    "conceptType": "least-squares-solution-vector",
+    "prompt": "Find the least-squares solution $\\vec{x}^*$ of $\\begin{bmatrix} 1 & -2 \\\\ -1 & 2 \\\\ 4 & 5 \\end{bmatrix} \\vec{x} = \\begin{bmatrix} -1 \\\\ -7 \\\\ -27 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$\\vec{x}^* =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} -3 \\\\ -3 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Solve the normal equation $A^T A \\vec{x}^* = A^T \\vec{b}$.",
+    "solution": "$A^T A = \\begin{bmatrix}18&16\\\\16&33\\end{bmatrix}$ and $A^T \\vec{b} = \\begin{bmatrix}-102\\\\-147\\end{bmatrix}$, giving $\\vec{x}^* = \\begin{bmatrix}-3\\\\-3\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-12-02",
+    "unit": 8,
+    "subunit": "8.5",
+    "source": "webwork",
+    "sourceLabel": "HW 12 · P2",
+    "conceptType": "least-squares-line-and-sse",
+    "prompt": "Find the least-squares line $y = c_0 + c_1 x$ through $(-2, -2)$, $(1, 1)$, $(0, 3)$, along with $A^T A$, $A^T \\vec{y}$, and total squared error $\\mathrm{SSE} = \\|\\vec{y} - A\\hat{\\vec{c}}\\|^2$.",
+    "parts": [
+      {
+        "id": "ata",
+        "label": "$A^T A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 3 & -1 \\\\ -1 & 5 \\end{bmatrix}"
+      },
+      {
+        "id": "aty",
+        "label": "$A^T \\vec{y} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}"
+      },
+      {
+        "id": "line",
+        "label": "Best-fit line:",
+        "kind": "equation",
+        "variables": ["x", "y"],
+        "answer": "y = \\frac{15}{14} + \\frac{17}{14}x"
+      },
+      {
+        "id": "sse",
+        "label": "$\\mathrm{SSE} =$",
+        "kind": "expression",
+        "answer": "\\frac{81}{14}"
+      }
+    ],
+    "hint": "$A = \\begin{bmatrix}1&-2\\\\1&1\\\\1&0\\end{bmatrix}$, $\\vec{y} = \\begin{bmatrix}-2\\\\1\\\\3\\end{bmatrix}$, and solve $A^T A \\begin{bmatrix}c_0\\\\c_1\\end{bmatrix} = A^T \\vec{y}$.",
+    "solution": "$A^T A = \\begin{bmatrix}3&-1\\\\-1&5\\end{bmatrix}$ and $A^T \\vec{y} = \\begin{bmatrix}2\\\\5\\end{bmatrix} \\Rightarrow c_0 = \\frac{15}{14},\\; c_1 = \\frac{17}{14}$, so $y = \\frac{15}{14} + \\frac{17}{14}x$ with $\\mathrm{SSE} = \\frac{81}{14}$."
+  },
+  {
+    "id": "ww-14-01",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webwork",
+    "sourceLabel": "HW 14 · P1",
+    "conceptType": "matrix-trace-inner-product",
+    "prompt": "Using the inner product $\\langle A, B \\rangle = \\operatorname{trace}(A^T B)$ on $\\mathbb{R}^{3\\times 2}$, compute $\\langle A, B \\rangle$, $\\|A\\|$, and $\\|B\\|$ for $A = \\begin{bmatrix}-1&3\\\\2&2\\\\-1&-2\\end{bmatrix}$ and $B = \\begin{bmatrix}1&-2\\\\2&3\\\\-3&3\\end{bmatrix}$.",
+    "parts": [
+      { "id": "ip", "label": "$\\langle A, B \\rangle =$", "kind": "numeric", "answer": "0" },
+      { "id": "na", "label": "$\\|A\\| =$", "kind": "expression", "answer": "\\sqrt{23}" },
+      { "id": "nb", "label": "$\\|B\\| =$", "kind": "numeric", "answer": "6" }
+    ],
+    "hint": "$\\operatorname{trace}(A^T B) = \\sum_{i,j} a_{ij} b_{ij}$ (sum of entrywise products).",
+    "solution": "$\\langle A, B \\rangle = -1 - 6 + 4 + 6 + 3 - 6 = 0$, $\\|A\\| = \\sqrt{1+9+4+4+1+4} = \\sqrt{23}$, $\\|B\\| = \\sqrt{1+4+4+9+9+9} = 6$."
+  },
+  {
+    "id": "ww-14-02",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webwork",
+    "sourceLabel": "HW 14 · P2",
+    "conceptType": "polynomial-eval-inner-product",
+    "prompt": "Using the inner product $\\langle f, g \\rangle = f(-3)g(-3) + f(0)g(0) + f(1)g(1)$ on $P_2$, compute $\\langle f, g \\rangle$, $\\|f\\|$, and $\\|g\\|$ for $f(x) = 3x^2 + 5x - 2$ and $g(x) = 2x^2 - 2x - 3$.",
+    "parts": [
+      { "id": "ip", "label": "$\\langle f, g \\rangle =$", "kind": "numeric", "answer": "198" },
+      { "id": "nf", "label": "$\\|f\\| =$", "kind": "expression", "answer": "2\\sqrt{35}" },
+      { "id": "ng", "label": "$\\|g\\| =$", "kind": "expression", "answer": "3\\sqrt{51}" }
+    ],
+    "hint": "Evaluate $f$ and $g$ at $x = -3, 0, 1$: $f$ gives $(10, -2, 6)$ and $g$ gives $(21, -3, -3)$.",
+    "solution": "$\\langle f,g\\rangle = 10(21) + (-2)(-3) + 6(-3) = 198$, $\\|f\\| = \\sqrt{100+4+36} = \\sqrt{140} = 2\\sqrt{35}$, $\\|g\\| = \\sqrt{441+9+9} = \\sqrt{459} = 3\\sqrt{51}$."
+  },
+  {
+    "id": "ww-14-03",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webwork",
+    "sourceLabel": "HW 14 · P3",
+    "conceptType": "integral-inner-product",
+    "prompt": "Using the inner product $\\langle f, g \\rangle = \\int_0^1 f(x)g(x)\\,dx$ on $C^0[0,1]$, compute $\\langle f, g \\rangle$, $\\|f\\|$, and $\\|g\\|$ for $f(x) = -10x^2 - 9$ and $g(x) = 9x + 5$.",
+    "parts": [
+      { "id": "ip", "label": "$\\langle f, g \\rangle =$", "kind": "expression", "answer": "-\\frac{374}{3}" },
+      { "id": "nf", "label": "$\\|f\\| =$", "kind": "expression", "answer": "\\sqrt{161}" },
+      { "id": "ng", "label": "$\\|g\\| =$", "kind": "expression", "answer": "\\sqrt{97}" }
+    ],
+    "hint": "Integrate $(-10x^2-9)(9x+5)$, $(-10x^2-9)^2$, and $(9x+5)^2$ from $0$ to $1$.",
+    "solution": "$\\langle f,g\\rangle = -\\frac{374}{3}$, $\\|f\\| = \\sqrt{20+60+81} = \\sqrt{161}$, $\\|g\\| = \\sqrt{27+45+25} = \\sqrt{97}$."
+  },
+  {
+    "id": "ww-14-08",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "webwork",
+    "sourceLabel": "HW 14 · P8",
+    "conceptType": "inner-product-projection-poly",
+    "prompt": "Using $\\langle f, g \\rangle = f(-3)g(-3) + f(0)g(0) + f(2)g(2)$ in $P_2$, find the orthogonal projection $\\operatorname{proj}_L(f)$ of $f(x) = 2x^2 + 2x + 1$ onto the line $L$ spanned by $g(x) = 3x^2 - 3x + 6$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$\\operatorname{proj}_L(f) =$",
+        "kind": "expression",
+        "variables": ["x"],
+        "answer": "\\frac{59}{54}x^2 - \\frac{59}{54}x + \\frac{59}{27}"
+      }
+    ],
+    "hint": "Compute $\\frac{\\langle f, g\\rangle}{\\langle g, g\\rangle} g(x)$ using evaluations at $x = -3, 0, 2$.",
+    "solution": "$f(-3,0,2)=(13,1,13)$ and $g(-3,0,2)=(42,6,12)$, so $\\langle f,g\\rangle = 708$ and $\\langle g,g\\rangle = 1944$, giving $\\frac{708}{1944} = \\frac{59}{162}$ times $g(x) = \\frac{59}{54}x^2 - \\frac{59}{54}x + \\frac{59}{27}$."
+  },
+  {
+    "id": "ww-14-04",
+    "unit": 10,
+    "subunit": "11.1",
+    "source": "webwork",
+    "sourceLabel": "HW 14 · P4",
+    "conceptType": "matrix-of-quadratic-form",
+    "prompt": "Write the symmetric matrix $A$ of the quadratic form $Q(\\vec{x}) = -8x_1^2 + 9x_2^2 - 6x_3^2 - 5x_1 x_2 + 7x_1 x_3 + 6x_2 x_3$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -8 & -\\frac{5}{2} & \\frac{7}{2} \\\\ -\\frac{5}{2} & 9 & 3 \\\\ \\frac{7}{2} & 3 & -6 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Diagonal entries are the squared coefficients; split each cross-term equally between $(i,j)$ and $(j,i)$.",
+    "solution": "$A = \\begin{bmatrix}-8 & -5/2 & 7/2 \\\\ -5/2 & 9 & 3 \\\\ 7/2 & 3 & -6\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-14-05",
+    "unit": 10,
+    "subunit": "11.1",
+    "source": "webwork",
+    "sourceLabel": "HW 14 · P5",
+    "conceptType": "quadratic-form-polynomial-from-matrix",
+    "prompt": "If $A = \\begin{bmatrix} -6 & -1 & -8 \\\\ -1 & -1 & -6 \\\\ -8 & -6 & 2 \\end{bmatrix}$ and $Q(\\vec{x}) = \\vec{x}\\cdot A\\vec{x}$, find $Q(x_1, x_2, x_3)$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$Q(x_1, x_2, x_3) =$",
+        "kind": "expression",
+        "variables": ["x_1", "x_2", "x_3"],
+        "answer": "-6x_1^2 - x_2^2 + 2x_3^2 - 2x_1 x_2 - 16x_1 x_3 - 12x_2 x_3"
+      }
+    ],
+    "hint": "Double the off-diagonal entries for the cross terms $x_i x_j$.",
+    "solution": "$Q(\\vec{x}) = -6x_1^2 - x_2^2 + 2x_3^2 - 2x_1 x_2 - 16x_1 x_3 - 12x_2 x_3$."
+  },
+  {
+    "id": "ww-14-06",
+    "unit": 10,
+    "subunit": "11.1",
+    "source": "webwork",
+    "sourceLabel": "HW 14 · P6 & P7",
+    "conceptType": "quadratic-form-basis-eval-and-expand",
+    "prompt": "(a) If $B = \\begin{bmatrix} 3 & 8 \\\\ 8 & 3 \\end{bmatrix}$ and $Q_1(\\vec{x}) = \\vec{x}\\cdot B\\vec{x}$, find $Q_1(\\vec{e}_1)$ and $Q_1(\\vec{e}_2)$.\n(b) If $A = \\begin{bmatrix} 1 & 4 & 3 \\\\ 4 & 5 & 1 \\\\ 3 & 1 & 5 \\end{bmatrix}$, write $Q_2(\\vec{x}) = \\vec{x}^T A\\vec{x}$ as a polynomial in $x_1, x_2, x_3$.",
+    "parts": [
+      { "id": "e1", "label": "(a) $Q_1(\\vec{e}_1) =$", "kind": "numeric", "answer": "3" },
+      { "id": "e2", "label": "$Q_1(\\vec{e}_2) =$", "kind": "numeric", "answer": "3" },
+      {
+        "id": "q2",
+        "label": "(b) $Q_2(x_1, x_2, x_3) =$",
+        "kind": "expression",
+        "variables": ["x_1", "x_2", "x_3"],
+        "answer": "x_1^2 + 5x_2^2 + 5x_3^2 + 8x_1 x_2 + 6x_1 x_3 + 2x_2 x_3"
+      }
+    ],
+    "hint": "$Q(\\vec{e}_i) = b_{ii}$.",
+    "solution": "(a) $Q_1(\\vec{e}_1) = 3, Q_1(\\vec{e}_2) = 3$. (b) $Q_2 = x_1^2 + 5x_2^2 + 5x_3^2 + 8x_1 x_2 + 6x_1 x_3 + 2x_2 x_3$."
+  }
+]

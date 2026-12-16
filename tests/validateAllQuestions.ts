@@ -37,7 +37,12 @@ for (const q of ALL_QUESTIONS) {
   }
 
   for (const part of q.parts) {
-    const exp = Array.isArray(part.answer) ? part.answer[0] : part.answer;
+    const exp =
+      part.kind === 'multi_choice' && Array.isArray(part.answer)
+        ? part.answer.join(',')
+        : Array.isArray(part.answer)
+          ? part.answer[0]
+          : part.answer;
     const res = gradePart(part, exp);
     if (!res.correct) {
       console.error('SELF-GRADE FAIL:', q.id, 'part:', part.id, 'kind:', part.kind, 'ans:', exp, 'res:', res);
@@ -59,4 +64,4 @@ if (failures > 0) {
   console.error('TOTAL FAILURES:', failures);
   process.exit(1);
 }
-console.log('ALL 202 QUESTIONS SELF-GRADED AND VALIDATED CLEANLY!');
+console.log(`ALL ${ALL_QUESTIONS.length} QUESTIONS SELF-GRADED AND VALIDATED CLEANLY!`);

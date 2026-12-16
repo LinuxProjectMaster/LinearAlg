@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0f172a">
+  <!-- Triangle edges -->
+  <line x1="140" y1="22" x2="36" y2="178" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="140" y1="22" x2="244" y2="178" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="36" y1="178" x2="244" y2="178" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Edge labels -->
+  <text x="64" y="88" transform="rotate(-56 64 88)" fill="#b91c1c" font-weight="600">left edge: 60°</text>
+  <text x="195" y="82" transform="rotate(56 195 82)" fill="#1d4ed8" font-weight="600">right edge: 20°</text>
+  <text x="140" y="202" text-anchor="middle" fill="#334155" font-weight="600">bottom edge: 20°</text>
+
+  <!-- Internal links -->
+  <line x1="112" y1="108" x2="168" y2="108" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="112" y1="108" x2="140" y2="148" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="168" y1="108" x2="140" y2="148" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Edge connection dashes -->
+  <line x1="78" y1="115" x2="112" y2="108" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <line x1="202" y1="115" x2="168" y2="108" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <line x1="140" y1="178" x2="140" y2="148" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
+
+  <!-- Nodes -->
+  <circle cx="112" cy="108" r="15" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="112" y="113" text-anchor="middle" font-weight="700">T₁</text>
+  <circle cx="140" cy="148" r="15" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="140" y="153" text-anchor="middle" font-weight="700">T₂</text>
+  <circle cx="168" cy="108" r="15" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="168" y="113" text-anchor="middle" font-weight="700">T₃</text>
+</svg>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import 'mathlive';
 import { MathfieldElement } from 'mathlive';
 
@@ -16,50 +16,42 @@ interface DesmosMathInputProps {
 const DESMOS_SHORTCUTS: Record<string, string> = {
   pi: '\\pi',
   theta: '\\theta',
-  phi: '\\phi',
+  lambda: '\\lambda',
   alpha: '\\alpha',
   beta: '\\beta',
   gamma: '\\gamma',
-  delta: '\\delta',
   inf: '\\infty',
   infty: '\\infty',
-  infinity: '\\infty',
-  int: '\\int_{#?}^{#?}',
-  sum: '\\sum_{n=#?}^{#?}',
   sqrt: '\\sqrt{#@}',
   abs: '\\left|#0\\right|',
-  ln: '\\ln\\left(#0\\right)',
-  log: '\\log\\left(#0\\right)',
-  sin: '\\sin\\left(#0\\right)',
-  cos: '\\cos\\left(#0\\right)',
-  tan: '\\tan\\left(#0\\right)',
-  sec: '\\sec\\left(#0\\right)',
-  csc: '\\csc\\left(#0\\right)',
-  cot: '\\cot\\left(#0\\right)',
-  arcsin: '\\arcsin\\left(#0\\right)',
-  arccos: '\\arccos\\left(#0\\right)',
-  arctan: '\\arctan\\left(#0\\right)',
-  sinh: '\\sinh\\left(#0\\right)',
-  cosh: '\\cosh\\left(#0\\right)',
-  tanh: '\\tanh\\left(#0\\right)',
   pm: '\\pm',
   '<=': '\\le',
   '>=': '\\ge',
   '!=': '\\ne',
+  neq: '\\ne',
   '*': '\\cdot',
   dne: '\\text{DNE}',
   DNE: '\\text{DNE}',
+  RR: '\\mathbb{R}',
 };
 
+function makeBmatrixTemplate(rows: number, cols: number): string {
+  const rowStr = Array.from({ length: cols }, () => '#?').join(' & ');
+  const body = Array.from({ length: rows }, () => rowStr).join(' \\\\ ');
+  return `\\begin{bmatrix} ${body} \\end{bmatrix}`;
+}
+
 const QUICK_INSERTS: { label: string; latex: string; title: string }[] = [
-  { label: '∫', latex: '\\int_{#?}^{#?}#?', title: 'Definite integral (type "int")' },
-  { label: '∫ dx', latex: '\\int #?\\,dx', title: 'Indefinite integral' },
-  { label: '∑', latex: '\\sum_{n=#?}^{#?}#?', title: 'Summation (type "sum")' },
+  { label: '[2×1]', latex: makeBmatrixTemplate(2, 1), title: '2×1 column vector' },
+  { label: '[3×1]', latex: makeBmatrixTemplate(3, 1), title: '3×1 column vector' },
+  { label: '[4×1]', latex: makeBmatrixTemplate(4, 1), title: '4×1 column vector' },
+  { label: '[2×2]', latex: makeBmatrixTemplate(2, 2), title: '2×2 matrix' },
+  { label: '[3×3]', latex: makeBmatrixTemplate(3, 3), title: '3×3 matrix' },
+  { label: '{ , }', latex: '\\left\\{ #?, #? \\right\\}', title: 'Set of vectors or numbers' },
   { label: 'a/b', latex: '\\frac{#@}{#?}', title: 'Fraction (type "/")' },
   { label: '√', latex: '\\sqrt{#?}', title: 'Square root (type "sqrt")' },
-  { label: 'π', latex: '\\pi', title: 'Pi (type "pi")' },
-  { label: 'θ', latex: '\\theta', title: 'Theta (type "theta")' },
-  { label: '∞', latex: '\\infty', title: 'Infinity (type "inf")' },
+  { label: '≠', latex: '\\ne', title: 'Not equal (type "!=")' },
+  { label: 'ℝⁿ', latex: '\\mathbb{R}^{#?}', title: 'Euclidean space R^n' },
 ];
 
 export const DesmosMathInput: React.FC<DesmosMathInputProps> = ({
@@ -76,11 +68,14 @@ export const DesmosMathInput: React.FC<DesmosMathInputProps> = ({
   onChangeRef.current = onChange;
   onSubmitRef.current = onSubmit;
 
+  const [showCustomMatrix, setShowCustomMatrix] = useState(false);
+  const [matRows, setMatRows] = useState(3);
+  const [matCols, setMatCols] = useState(2);
+
   useEffect(() => {
     const mf = mfRef.current;
     if (!mf) return;
 
-    // Merge Desmos-style inline shortcuts with MathLive defaults, removing "in" so "int" never collides
     const baseShortcuts = { ...mf.inlineShortcuts };
     delete (baseShortcuts as Record<string, unknown>)['in'];
     mf.inlineShortcuts = {
@@ -103,8 +98,6 @@ export const DesmosMathInput: React.FC<DesmosMathInputProps> = ({
       }
     };
 
-    // Guard against browsers/automation firing `input` even after MathLive's
-    // inline-shortcut handler calls `preventDefault()` on `keydown`.
     let suppressNextInput = false;
     let suppressTimer = 0;
     const root = mf.shadowRoot;
@@ -187,6 +180,51 @@ export const DesmosMathInput: React.FC<DesmosMathInputProps> = ({
               {btn.label}
             </button>
           ))}
+          <button
+            type="button"
+            className="quick-btn"
+            title="Insert custom rows × cols matrix"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              setShowCustomMatrix((s) => !s);
+            }}
+          >
+            r×c…
+          </button>
+          {showCustomMatrix && (
+            <span className="matrix-size-picker" onMouseDown={(e) => e.stopPropagation()}>
+              <select
+                aria-label="Matrix rows"
+                value={matRows}
+                onChange={(e) => setMatRows(Number(e.target.value))}
+              >
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
+              <span>×</span>
+              <select
+                aria-label="Matrix columns"
+                value={matCols}
+                onChange={(e) => setMatCols(Number(e.target.value))}
+              >
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="quick-btn"
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  insertSnippet(makeBmatrixTemplate(matRows, matCols));
+                  setShowCustomMatrix(false);
+                }}
+              >
+                Insert
+              </button>
+            </span>
+          )}
         </div>
       )}
     </div>

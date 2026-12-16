@@ -1,0 +1,397 @@
+[
+  {
+    "id": "notes-3.5-tv",
+    "unit": 3,
+    "subunit": "3.5",
+    "source": "notes",
+    "sourceLabel": "Notes §3.5 Ex. 1",
+    "conceptType": "markov-state-and-steady-state",
+    "diagram": "/diagrams/notes-3.5-tv.svg",
+    "prompt": "Each year, TV viewers transition among Cable ($x_1$), Satellite ($x_2$), and No TV ($x_3$) according to the diagram (initial state $\\vec{x}_0 = \\begin{bmatrix}0.60\\\\0.25\\\\0.15\\end{bmatrix}$).\n\n(a) Write the stochastic transition matrix $A$ (columns = Cable, Satellite, No TV).\n(b) Find the state vector $\\vec{x}_1 = A\\vec{x}_0$ after one year.\n(c) Find the unique steady-state probability vector $\\vec{x}$ ($A\\vec{x}=\\vec{x}$).",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 0.80 & 0.05 & 0.05 \\\\ 0.10 & 0.90 & 0.10 \\\\ 0.10 & 0.05 & 0.85 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "(b) $\\vec{x}_1 =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 0.50 \\\\ 0.30 \\\\ 0.20 \\end{bmatrix}"
+      },
+      {
+        "id": "c",
+        "label": "(c) Steady-state $\\vec{x} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 0.2 \\\\ 0.5 \\\\ 0.3 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Column $j$ lists probabilities **from** state $j$ **to** each state. For steady state, solve $(A - I)\\vec{x} = \\vec{0}$ with $x_1+x_2+x_3 = 1$.",
+    "solution": "$A\\vec{x}_0 = \\begin{bmatrix}0.50\\\\0.30\\\\0.20\\end{bmatrix}$. Solving $(A-I)\\vec{x}=\\vec{0}$ gives $\\vec{x} = s\\begin{bmatrix}0.2\\\\0.5\\\\0.3\\end{bmatrix}$, and normalizing entries to sum to $1$ gives $[0.2, 0.5, 0.3]^T$."
+  },
+  {
+    "id": "notes-3.5-crash",
+    "unit": 3,
+    "subunit": "3.5",
+    "source": "notes",
+    "sourceLabel": "Notes §3.5 Ex. 2",
+    "conceptType": "markov-2x2-steady-state",
+    "prompt": "A computer crashes next week with probability $92\\%$ if it crashed this week, and $40\\%$ if it did not crash this week. Initially $70\\%$ crashed ($\\vec{x}_0 = \\begin{bmatrix}0.70\\\\0.30\\end{bmatrix}$).\n\n(a) Find $\\vec{x}_1 = A\\vec{x}_0$.\n(b) Find the steady-state probability vector $\\vec{x}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $\\vec{x}_1 =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 0.764 \\\\ 0.236 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "(b) Steady-state $\\vec{x} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} \\frac{5}{6} \\\\ \\frac{1}{6} \\end{bmatrix}"
+      }
+    ],
+    "hint": "$A = \\begin{bmatrix}0.92 & 0.40 \\\\ 0.08 & 0.60\\end{bmatrix}$. Solve $(A-I)\\vec{x}=\\vec{0}$ with $x_1+x_2=1$.",
+    "solution": "$\\vec{x}_1 = \\begin{bmatrix}0.92(0.7)+0.40(0.3) \\\\ 0.08(0.7)+0.60(0.3)\\end{bmatrix} = \\begin{bmatrix}0.764\\\\0.236\\end{bmatrix}$. From $-0.08x_1 + 0.40x_2 = 0$, $x_1 = 5x_2$, so $6x_2 = 1 \\Rightarrow \\vec{x} = \\begin{bmatrix}5/6\\\\1/6\\end{bmatrix}$."
+  },
+  {
+    "id": "notes-3.5-doubly",
+    "unit": 3,
+    "subunit": "3.5",
+    "source": "notes",
+    "sourceLabel": "Notes §3.5 Practice",
+    "conceptType": "doubly-stochastic-and-steady",
+    "prompt": "(a) Find $(a, b)$ so that $M = \\begin{bmatrix} a & 0.7 \\\\ 0.3 & b \\end{bmatrix}$ is **doubly stochastic**.\n(b) Find the steady-state probability vector of $P = \\begin{bmatrix} 0.8 & 0.5 \\\\ 0.2 & 0.5 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $(a, b) =$",
+        "kind": "tuple",
+        "answer": "(0.3, 0.7)"
+      },
+      {
+        "id": "b",
+        "label": "(b) Steady-state $\\vec{x} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} \\frac{5}{7} \\\\ \\frac{2}{7} \\end{bmatrix}"
+      }
+    ],
+    "hint": "Doubly stochastic means every column AND every row sums to $1$.",
+    "solution": "(a) Row 1 sum $=1 \\Rightarrow a=0.3$, col 2 sum $=1 \\Rightarrow b=0.7$. (b) $(P-I)\\vec{x}=\\vec{0}$ gives $-0.2x_1 + 0.5x_2 = 0 \\Rightarrow x_1 = \\frac{5}{2}x_2$, so $\\vec{x} = \\begin{bmatrix}5/7\\\\2/7\\end{bmatrix}$."
+  },
+  {
+    "id": "notes-3.5-regular",
+    "unit": 3,
+    "subunit": "3.5",
+    "source": "notes",
+    "sourceLabel": "Notes §3.5 Thm 3.31",
+    "conceptType": "regular-stochastic-properties",
+    "prompt": "Which of the following stochastic matrices are **regular** (i.e. $A^k$ has all strictly positive entries for some $k \\ge 1$)?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\begin{bmatrix}1&0.4\\\\0&0.6\\end{bmatrix}$"
+          },
+          {
+            "id": "C",
+            "label": "C. $\\begin{bmatrix}0.3&0\\\\0.7&1\\end{bmatrix}$? No, wait: $\\begin{bmatrix}0.5&0.5&0.5\\\\0.5&0&0.5\\\\0&0.5&0\\end{bmatrix}$"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\begin{bmatrix}0.7&0.2&0.1\\\\0.3&0.8&0.4\\\\0&0&0.5\\end{bmatrix}$"
+          }
+        ],
+        "answer": [
+          "C"
+        ]
+      }
+    ],
+    "hint": "In A, powers alternate between $I$ and $A$. In B, row 2 col 1 stays $0$ forever (absorber). In D, row 3 cols $1,2$ stay $0$ forever. Compute $B^2, B^3$ for C!",
+    "solution": "**C.** For C, $C^3 = \\begin{bmatrix}1/2&1/2&1/2\\\\3/8&1/4&3/8\\\\1/8&1/4&1/8\\end{bmatrix} > 0$, so C is regular and converges to a unique steady-state vector regardless of $\\vec{x}_0$."
+  },
+  {
+    "id": "notes-8.4-svd1",
+    "unit": 8,
+    "subunit": "8.4",
+    "source": "notes",
+    "sourceLabel": "Notes §8.4 Ex. 1",
+    "conceptType": "svd-sigma-and-v",
+    "prompt": "Consider $A = \\begin{bmatrix} 1 & 2 \\\\ 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$. Note $A^T A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 8 \\end{bmatrix}$ has eigenvalues $\\lambda_1 = 9, \\lambda_2 = 4$.\n\n(a) Find the singular values $(\\sigma_1, \\sigma_2)$ in decreasing order.\n(b) Write the $3\\times 2$ matrix $\\Sigma$ in the SVD $A = U \\Sigma V^T$.\n(c) Find the orthogonal matrix $V$ (columns are unit eigenvectors of $A^T A$ for $\\lambda_1=9$, then $\\lambda_2=4$).",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $(\\sigma_1, \\sigma_2) =$",
+        "kind": "tuple",
+        "answer": "(3, 2)"
+      },
+      {
+        "id": "b",
+        "label": "(b) $\\Sigma =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 3 & 0 \\\\ 0 & 2 \\\\ 0 & 0 \\end{bmatrix}"
+      },
+      {
+        "id": "c",
+        "label": "(c) $V =$",
+        "kind": "matrix",
+        "orthoTarget": {
+          "A": [
+            [
+              5,
+              2
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "D": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        "answer": "\\begin{bmatrix} \\frac{1}{\\sqrt{5}} & \\frac{2}{\\sqrt{5}} \\\\ \\frac{2}{\\sqrt{5}} & -\\frac{1}{\\sqrt{5}} \\end{bmatrix}"
+      }
+    ],
+    "hint": "Singular values are $\\sigma_i = \\sqrt{\\lambda_i(A^T A)}$. Place $\\sigma_1, \\sigma_2$ on the diagonal of $\\Sigma_{3\\times 2}$.",
+    "solution": "$\\sigma_1 = \\sqrt{9}=3$, $\\sigma_2 = \\sqrt{4}=2$, $\\Sigma = \\begin{bmatrix}3&0\\\\0&2\\\\0&0\\end{bmatrix}$, and normalizing eigenvectors $[1,2]^T, [2,-1]^T$ of $A^T A$ gives $V$."
+  },
+  {
+    "id": "notes-8.4-svd1-u",
+    "unit": 8,
+    "subunit": "8.4",
+    "source": "notes",
+    "sourceLabel": "Notes §8.4 Ex. 1(3)",
+    "conceptType": "svd-find-u-columns",
+    "prompt": "Continuing the SVD of $A = \\begin{bmatrix}1&2\\\\2&0\\\\0&2\\end{bmatrix}$ with $\\sigma_1 = 3, \\sigma_2 = 2$ and $\\vec{v}_1 = \\frac{1}{\\sqrt{5}}\\begin{bmatrix}1\\\\2\\end{bmatrix}$, $\\vec{v}_2 = \\frac{1}{\\sqrt{5}}\\begin{bmatrix}2\\\\-1\\end{bmatrix}$:\n\n(a) Compute $\\vec{u}_1 = \\frac{1}{\\sigma_1}A\\vec{v}_1$ and $\\vec{u}_2 = \\frac{1}{\\sigma_2}A\\vec{v}_2$.\n(b) Find a unit vector $\\vec{u}_3 \\in \\operatorname{Null}(A^T) = (\\operatorname{Col} A)^\\perp$ (with third entry positive) to complete $U = [\\vec{u}_1\\;\\vec{u}_2\\;\\vec{u}_3]$.",
+    "parts": [
+      {
+        "id": "a1",
+        "label": "(a) $\\vec{u}_1 =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} \\frac{5}{3\\sqrt{5}} \\\\ \\frac{2}{3\\sqrt{5}} \\\\ \\frac{4}{3\\sqrt{5}} \\end{bmatrix}"
+      },
+      {
+        "id": "a2",
+        "label": "$\\vec{u}_2 =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 0 \\\\ \\frac{2}{\\sqrt{5}} \\\\ -\\frac{1}{\\sqrt{5}} \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "(b) $\\vec{u}_3 =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} -\\frac{2}{3} \\\\ \\frac{1}{3} \\\\ \\frac{2}{3} \\end{bmatrix}"
+      }
+    ],
+    "hint": "Solve $A^T \\vec{x} = \\begin{bmatrix}1&2&0\\\\2&0&2\\end{bmatrix}\\vec{x} = \\vec{0}$ and normalize!",
+    "solution": "$\\vec{u}_1 = \\frac{1}{3\\sqrt{5}}\\begin{bmatrix}5\\\\2\\\\4\\end{bmatrix}$, $\\vec{u}_2 = \\frac{1}{\\sqrt{5}}\\begin{bmatrix}0\\\\2\\\\-1\\end{bmatrix}$. Solving $x_1+2x_2=0, 2x_1+2x_3=0$ gives $[-2, 1, 2]^T$, which normalizes to $\\vec{u}_3 = \\begin{bmatrix}-2/3\\\\1/3\\\\2/3\\end{bmatrix}$."
+  },
+  {
+    "id": "notes-8.4-singular-vals",
+    "unit": 8,
+    "subunit": "8.4",
+    "source": "notes",
+    "sourceLabel": "Notes §8.4 Exer. 1",
+    "conceptType": "compute-singular-values",
+    "prompt": "Find the singular values $\\sigma_1 \\ge \\sigma_2$ of $A = \\begin{bmatrix} 1 & 2 \\\\ -1 & 2 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$(\\sigma_1, \\sigma_2) =$",
+        "kind": "tuple",
+        "answer": "(2\\sqrt{2}, \\sqrt{2})"
+      }
+    ],
+    "hint": "Compute $A^T A$, find its eigenvalues $\\lambda_1 \\ge \\lambda_2$, and take $\\sigma_i = \\sqrt{\\lambda_i}$.",
+    "solution": "$A^T A = \\begin{bmatrix}1&-1\\\\2&2\\end{bmatrix}\\begin{bmatrix}1&2\\\\-1&2\\end{bmatrix} = \\begin{bmatrix}2&0\\\\0&8\\end{bmatrix}$, which has eigenvalues $8$ and $2$. Thus $\\sigma_1 = \\sqrt{8} = 2\\sqrt{2}$ and $\\sigma_2 = \\sqrt{2}$."
+  },
+  {
+    "id": "notes-8.4-numrank",
+    "unit": 8,
+    "subunit": "8.4",
+    "source": "notes",
+    "sourceLabel": "Notes §8.4 Ex. 3 & Pr. 3",
+    "conceptType": "numerical-rank-svd",
+    "prompt": "Suppose a $4\\times 4$ matrix $A$ has singular values $\\sigma_1 = 22, \\sigma_2 = 7, \\sigma_3 = 10^{-5}, \\sigma_4 = 10^{-8}$, and machine precision is $\\epsilon = 10^{-7}$. Using the bound $b = \\sigma_1 \\cdot \\epsilon \\cdot n$, find $b$ and the numerical rank of $A$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Threshold $b =$",
+        "kind": "numeric",
+        "tolerance": 1e-10,
+        "answer": "0.0000088"
+      },
+      {
+        "id": "b",
+        "label": "Numerical rank =",
+        "kind": "numeric",
+        "answer": "3"
+      }
+    ],
+    "hint": "Compute $b = \\sigma_1 \\cdot \\epsilon \\cdot n$ with $n=4$, then find the largest $k$ such that $\\sigma_k \\ge b$.",
+    "solution": "$b = 22 \\cdot 10^{-7} \\cdot 4 = 8.8 \\times 10^{-6}$. Since $\\sigma_3 = 10^{-5} \\ge 8.8\\times 10^{-6}$ while $\\sigma_4 = 10^{-8} < b$, the numerical rank of $A$ is $3$."
+  },
+  {
+    "id": "notes-8.4-props",
+    "unit": 8,
+    "subunit": "8.4",
+    "source": "notes",
+    "sourceLabel": "Notes §8.4 Thm 8.29",
+    "conceptType": "svd-properties-mcp",
+    "prompt": "Let $A = U\\Sigma V^T$ be an SVD of an $n\\times m$ matrix $A$. Which of the following statements must be true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. Every $n\\times m$ matrix $A$ has a singular value decomposition"
+          },
+          {
+            "id": "B",
+            "label": "B. The singular values of $A$ are the eigenvalues of $A$"
+          },
+          {
+            "id": "C",
+            "label": "C. If $\\sigma_1, \\dots, \\sigma_k$ are the positive singular values of $A$, then $\\operatorname{rank}(A) = k$ and $\\{\\vec{u}_1, \\dots, \\vec{u}_k\\}$ is an orthonormal basis for $\\operatorname{Col}(A)$"
+          },
+          {
+            "id": "D",
+            "label": "D. $U$ and $V$ must have the same size $n\\times n$"
+          }
+        ],
+        "answer": [
+          "A",
+          "C"
+        ]
+      }
+    ],
+    "hint": "Singular values come from $\\sqrt{\\lambda_i(A^T A)}$; $U$ is $n\\times n$ and $V$ is $m\\times m$.",
+    "solution": "**A, C.** Theorem 8.29 guarantees an SVD for every matrix. Positive singular values match $\\operatorname{rank}(A^T A) = \\operatorname{rank}(A) = k$, and $\\vec{u}_i = \\frac{1}{\\sigma_i}A\\vec{v}_i$ form an orthonormal basis of $\\operatorname{Col}(A)$."
+  },
+  {
+    "id": "notes-10.1-axioms",
+    "unit": 10,
+    "subunit": "10.1",
+    "source": "notes",
+    "sourceLabel": "Notes §10.1 Ex. 2",
+    "conceptType": "inner-product-axioms-check",
+    "prompt": "Does $\\langle \\vec{u}, \\vec{v} \\rangle = \\vec{u}^T \\begin{bmatrix} 1 & -1 \\\\ -1 & 1 \\end{bmatrix} \\vec{v}$ define a valid inner product on $\\mathbb{R}^2$?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Yes",
+            "label": "Yes, all 4 inner product axioms hold"
+          },
+          {
+            "id": "No_pos",
+            "label": "No, positivity fails: $\\langle \\vec{u}, \\vec{u} \\rangle = 0$ for a nonzero vector $\\vec{u}$"
+          },
+          {
+            "id": "No_sym",
+            "label": "No, symmetry $\\langle \\vec{u}, \\vec{v} \\rangle = \\langle \\vec{v}, \\vec{u} \\rangle$ fails"
+          },
+          {
+            "id": "No_lin",
+            "label": "No, additivity $\\langle \\vec{u}+\\vec{v}, \\vec{w} \\rangle = \\langle \\vec{u}, \\vec{w} \\rangle + \\langle \\vec{v}, \\vec{w} \\rangle$ fails"
+          }
+        ],
+        "answer": "No_pos"
+      }
+    ],
+    "hint": "Compute $\\langle \\vec{u}, \\vec{u} \\rangle = (u_1 - u_2)^2$ and test $\\vec{u} = \\begin{bmatrix}1\\\\1\\end{bmatrix}$.",
+    "solution": "**No, positivity fails.** Notice $\\langle \\vec{u}, \\vec{u} \\rangle = u_1^2 - 2u_1 u_2 + u_2^2 = (u_1 - u_2)^2$. For $\\vec{u} = [1, 1]^T \\neq \\vec{0}$, $\\langle \\vec{u}, \\vec{u} \\rangle = 0$, violating axiom 4."
+  },
+  {
+    "id": "notes-11.1-principal",
+    "unit": 10,
+    "subunit": "11.1",
+    "source": "notes",
+    "sourceLabel": "Notes §11.1 Ex. 3",
+    "conceptType": "principal-axes-and-definiteness",
+    "prompt": "Let $Q(\\vec{x}) = \\vec{x}^T A \\vec{x}$ where $A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 8 \\end{bmatrix}$. By the Principal Axes Theorem, an orthogonal change of variables $\\vec{y} = P^T \\vec{x}$ removes the cross-product term, yielding $Q(\\vec{y}) = \\lambda_1 y_1^2 + \\lambda_2 y_2^2$ with $\\lambda_1 \\ge \\lambda_2$.\n\n(a) Find $(\\lambda_1, \\lambda_2)$.\n(b) Classify $Q(\\vec{x})$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $(\\lambda_1, \\lambda_2) =$",
+        "kind": "tuple",
+        "answer": "(9, 4)"
+      },
+      {
+        "id": "b",
+        "label": "(b) Classification of $Q$:",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "pos",
+            "label": "Positive definite"
+          },
+          {
+            "id": "neg",
+            "label": "Negative definite"
+          },
+          {
+            "id": "indef",
+            "label": "Indefinite"
+          }
+        ],
+        "answer": "pos"
+      }
+    ],
+    "hint": "Solve $\\det(A - \\lambda I) = (5-\\lambda)(8-\\lambda) - 4 = 0$. All positive eigenvalues $\\iff$ positive definite.",
+    "solution": "$\\lambda^2 - 13\\lambda + 36 = (\\lambda-9)(\\lambda-4) = 0$, so $\\lambda_1=9, \\lambda_2=4$. Since both eigenvalues are positive, $Q(\\vec{y}) = 9y_1^2 + 4y_2^2 > 0$ for all $\\vec{y}\\ne\\vec{0}$ (positive definite)."
+  },
+  {
+    "id": "notes-11.1-classify",
+    "unit": 10,
+    "subunit": "11.1",
+    "source": "notes",
+    "sourceLabel": "Notes §11.1 Thm",
+    "conceptType": "definiteness-eigenvalue-test",
+    "prompt": "Classify the quadratic form $Q(x_1, x_2) = x_1^2 + 4x_1 x_2 + x_2^2$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "pos",
+            "label": "Positive definite"
+          },
+          {
+            "id": "neg",
+            "label": "Negative definite"
+          },
+          {
+            "id": "indef",
+            "label": "Indefinite"
+          }
+        ],
+        "answer": "indef"
+      }
+    ],
+    "hint": "Find the symmetric matrix $A = \\begin{bmatrix}1&2\\\\2&1\\end{bmatrix}$ and check the signs of its eigenvalues.",
+    "solution": "$A = \\begin{bmatrix}1&2\\\\2&1\\end{bmatrix}$ has eigenvalues $\\lambda = 3 > 0$ and $\\lambda = -1 < 0$. Having both positive and negative eigenvalues means $Q$ is **indefinite**."
+  }
+]

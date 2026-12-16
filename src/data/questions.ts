@@ -1,18 +1,20 @@
 import type { Question } from '../types/question';
-import u6 from './questions_u6.json';
-import u7 from './questions_u7.json';
-import u8 from './questions_u8.json';
-import u10 from './questions_u10.json';
-import u11 from './questions_u11.json';
-import ce from './questions_ce.json';
+import exam1 from './questions_exam1.json' with { type: 'json' };
+import exam2 from './questions_exam2.json' with { type: 'json' };
+import exam3 from './questions_exam3.json' with { type: 'json' };
+import post3 from './questions_post3.json' with { type: 'json' };
+import ww1 from './questions_ww_1.json' with { type: 'json' };
+import ww2 from './questions_ww_2.json' with { type: 'json' };
+import ww3 from './questions_ww_3.json' with { type: 'json' };
 
 export const ALL_QUESTIONS: Question[] = [
-  ...(u6 as Question[]),
-  ...(u7 as Question[]),
-  ...(u8 as Question[]),
-  ...(u10 as Question[]),
-  ...(u11 as Question[]),
-  ...(ce as Question[]),
+  ...(exam1 as Question[]),
+  ...(exam2 as Question[]),
+  ...(exam3 as Question[]),
+  ...(post3 as Question[]),
+  ...(ww1 as Question[]),
+  ...(ww2 as Question[]),
+  ...(ww3 as Question[]),
 ];
 
 export function getSubunitQuestions(subunitId: string): Question[] {

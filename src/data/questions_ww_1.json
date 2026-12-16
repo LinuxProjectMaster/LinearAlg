@@ -1,0 +1,807 @@
+[
+  {
+    "id": "ww-01-01",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 01 · P1",
+    "conceptType": "rref-and-parametric-solution",
+    "prompt": "Solve the system by finding the reduced row-echelon form of the augmented matrix:\n\n$$\\begin{cases} x + 2y + 2z = 3 \\\\ -x - y - 4z = 1 \\\\ -2x - 5y - 2z = -10 \\end{cases}$$",
+    "parts": [
+      {
+        "id": "rref",
+        "label": "Reduced row-echelon form of $[A \\mid \\vec{b}]$:",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & 0 & 6 & -5 \\\\ 0 & 1 & -2 & 4 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}"
+      },
+      {
+        "id": "count",
+        "label": "How many solutions are there to this system?",
+        "kind": "choice",
+        "options": [
+          { "id": "A", "label": "None" },
+          { "id": "B", "label": "Exactly 1" },
+          { "id": "E", "label": "Infinitely many" }
+        ],
+        "answer": "E"
+      },
+      {
+        "id": "x",
+        "label": "$x =$",
+        "kind": "expression",
+        "variables": ["z"],
+        "answer": "-5 - 6z"
+      },
+      {
+        "id": "y",
+        "label": "$y =$",
+        "kind": "expression",
+        "variables": ["z"],
+        "answer": "4 + 2z"
+      }
+    ],
+    "hint": "Add $R_1$ to $R_2$ and $2R_1$ to $R_3$, then clear column 2; row 3 becomes $[0\\;0\\;0\\mid 0]$, leaving $z$ free.",
+    "solution": "RREF is $\\begin{bmatrix}1&0&6&-5\\\\0&1&-2&4\\\\0&0&0&0\\end{bmatrix}$, so there are infinitely many solutions: $x = -5 - 6z$, $y = 4 + 2z$, with $z$ free."
+  },
+  {
+    "id": "ww-01-02",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 01 · P2",
+    "conceptType": "row-operations-sequence",
+    "prompt": "On the augmented matrix $A = \\begin{bmatrix} 1 & -2 & -1 & 1 \\\\ 1 & -1 & 3 & 3 \\\\ -4 & 7 & -5 & 3 \\end{bmatrix}$, perform the three row operations in order:\n\n(a) $R_2 \\leftarrow -R_1 + R_2$, (b) $R_3 \\leftarrow 4R_1 + R_3$, (c) $R_3 \\leftarrow R_2 + R_3$.\n\nEnter the resulting $3\\times 4$ matrix.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & -2 & -1 & 1 \\\\ 0 & 1 & 4 & 2 \\\\ 0 & 0 & -5 & 9 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Apply (a) first so the new $R_2$ is $[0, 1, 4, 2]$, apply (b) to $R_3$ to get $[0, -1, -9, 7]$, then add the new $R_2$ to $R_3$.",
+    "solution": "After (a): row 2 is $[0, 1, 4, 2]$. After (b): row 3 is $[0, -1, -9, 7]$. After (c): row 3 is $[0, 0, -5, 9]$."
+  },
+  {
+    "id": "ww-01-03",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 01 · P3",
+    "conceptType": "rref-underdetermined-system",
+    "prompt": "Solve the system by finding the reduced row-echelon form of the augmented matrix:\n\n$$\\begin{cases} -5x - y + 12z = 2 \\\\ -3x - 3y + 12z = -6 \\end{cases}$$",
+    "parts": [
+      {
+        "id": "rref",
+        "label": "Reduced row-echelon form:",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & 0 & -2 & -1 \\\\ 0 & 1 & -2 & 3 \\end{bmatrix}"
+      },
+      {
+        "id": "x",
+        "label": "$x =$ (in terms of $z$):",
+        "kind": "expression",
+        "variables": ["z"],
+        "answer": "2z - 1"
+      },
+      {
+        "id": "y",
+        "label": "$y =$ (in terms of $z$):",
+        "kind": "expression",
+        "variables": ["z"],
+        "answer": "2z + 3"
+      }
+    ],
+    "hint": "With $2$ equations and $3$ variables, $z$ is free once you clear columns 1 and 2.",
+    "solution": "RREF is $\\begin{bmatrix}1&0&-2&-1\\\\0&1&-2&3\\end{bmatrix}$, giving $x = 2z - 1$ and $y = 2z + 3$."
+  },
+  {
+    "id": "ww-01-05",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 01 · P5",
+    "conceptType": "echelon-and-system-type",
+    "prompt": "Given the matrix $A = \\begin{bmatrix} 1 & 0 & -4 & 0 & 2 \\\\ 0 & 1 & 1 & 0 & 4 \\\\ 0 & 0 & 0 & 1 & -1 \\\\ 0 & 0 & 0 & 0 & 0 \\end{bmatrix}$:",
+    "parts": [
+      {
+        "id": "ref",
+        "label": "Is the matrix in echelon form?",
+        "kind": "choice",
+        "options": [{ "id": "YES", "label": "Yes" }, { "id": "NO", "label": "No" }],
+        "answer": "YES"
+      },
+      {
+        "id": "rref",
+        "label": "Is the matrix in reduced echelon form?",
+        "kind": "choice",
+        "options": [{ "id": "YES", "label": "Yes" }, { "id": "NO", "label": "No" }],
+        "answer": "YES"
+      },
+      {
+        "id": "type",
+        "label": "If this were the augmented matrix of a linear system, would the system be:",
+        "kind": "choice",
+        "options": [
+          { "id": "INCONSISTENT", "label": "Inconsistent" },
+          { "id": "DEPENDENT", "label": "Dependent (infinitely many solutions)" },
+          { "id": "INDEPENDENT", "label": "Independent (unique solution)" }
+        ],
+        "answer": "DEPENDENT"
+      }
+    ],
+    "hint": "Check if the last column has a pivot and whether column 3 is a free variable column.",
+    "solution": "Leading $1$s are in columns $1, 2, 4$ with zeros above and below, so it is in both REF and RREF. There is no pivot in the last column (consistent) and column 3 is free, so the system is **dependent**."
+  },
+  {
+    "id": "ww-01-07",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 01 · P7",
+    "conceptType": "consistent-augmented-param",
+    "prompt": "Determine the value of $h$ such that the matrix $\\left[\\begin{array}{rr|r} 5 & -8 & h \\\\ -15 & 24 & 9 \\end{array}\\right]$ is the augmented matrix of a consistent linear system.",
+    "parts": [{ "id": "a", "label": "$h =$", "kind": "numeric", "answer": "-3" }],
+    "hint": "Add $3R_1$ to $R_2$: the left side becomes $[0\\;0]$, so the right side must also be $0$.",
+    "solution": "$3R_1 + R_2 \\to R_2$ gives $[0\\;0 \\mid 3h + 9]$, so consistency requires $3h + 9 = 0 \\Rightarrow h = -3$."
+  },
+  {
+    "id": "ww-01-08",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 01 · P8",
+    "conceptType": "rref-3x3-matrix",
+    "prompt": "Reduce the matrix $\\begin{bmatrix} 1 & -2 & -12 \\\\ -4 & -3 & 4 \\\\ -2 & -2 & 0 \\end{bmatrix}$ to reduced row-echelon form.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "RREF =",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & 0 & -4 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 0 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Clear column 1 below the leading $1$, scale row 2 to get a leading $1$, then clear above and below.",
+    "solution": "RREF is $\\begin{bmatrix}1&0&-4\\\\0&1&4\\\\0&0&0\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-01-09",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 01 · P9",
+    "conceptType": "polynomial-interpolation-system",
+    "prompt": "Find the quadratic polynomial $f(x) = ax^2 + bx + c$ whose graph goes through $(-2, 3)$, $(0, 1)$, and $(2, 15)$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$f(x) =$",
+        "kind": "expression",
+        "variables": ["x"],
+        "answer": "2x^2 + 3x + 1"
+      }
+    ],
+    "hint": "Plug in $x=0$ to get $c=1$, then solve the $2\\times 2$ system from $(-2,3)$ and $(2,15)$.",
+    "solution": "$f(0)=1 \\Rightarrow c=1$; $4a-2b+1=3$ and $4a+2b+1=15$ give $8a=16 \\Rightarrow a=2, b=3$, so $f(x) = 2x^2 + 3x + 1$."
+  },
+  {
+    "id": "ww-02-01",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 02 · P1",
+    "conceptType": "rref-3x4-unique",
+    "prompt": "Reduce the matrix $\\begin{bmatrix} 3 & 2 & -2 & -3 \\\\ 4 & 1 & 0 & -11 \\\\ -2 & -2 & -1 & 6 \\end{bmatrix}$ to reduced row-echelon form.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "RREF =",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & 0 & 0 & -3 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & -2 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Use $R_1 + R_3 \\to R_1$ first to get a leading $1$ in the top-left without fractions!",
+    "solution": "RREF is $\\begin{bmatrix}1&0&0&-3\\\\0&1&0&1\\\\0&0&1&-2\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-02-03",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 02 · P3",
+    "conceptType": "solve-3x3-unique-system",
+    "prompt": "Solve the linear system using row operations:\n\n$$\\begin{cases} 4x + 4y + 3z = -16 \\\\ 5x - 2y - 2z = 15 \\\\ 6x + 5y + 4z = -19 \\end{cases}$$",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$(x, y, z) =$",
+        "kind": "tuple",
+        "answer": "(1, -5, 0)"
+      }
+    ],
+    "hint": "Row-reduce the augmented matrix $[A \\mid \\vec{b}]$ to RREF.",
+    "solution": "Row reduction yields $x = 1, y = -5, z = 0$."
+  },
+  {
+    "id": "ww-02-05",
+    "unit": 1,
+    "subunit": "1.1",
+    "source": "webwork",
+    "sourceLabel": "HW 02 · P5",
+    "conceptType": "rref-solution-count",
+    "prompt": "The reduced row-echelon forms of the augmented matrices of four systems are given below. How many solutions does each system have?\n\n1. $\\left[\\begin{array}{rrr|r}1&0&0&9\\\\0&0&1&-16\\end{array}\\right]$\n2. $\\left[\\begin{array}{rrr|r}1&0&-6&0\\\\0&1&0&0\\\\0&0&0&1\\\\0&0&0&0\\end{array}\\right]$\n3. $\\left[\\begin{array}{rr|r}1&0&12\\\\0&1&17\\\\0&0&0\\end{array}\\right]$\n4. $\\left[\\begin{array}{rrr|r}1&0&18&0\\\\0&1&8&0\\\\0&0&0&1\\end{array}\\right]$",
+    "parts": [
+      {
+        "id": "s1",
+        "label": "System 1:",
+        "kind": "choice",
+        "options": [
+          { "id": "none", "label": "No solutions" },
+          { "id": "unique", "label": "Unique solution" },
+          { "id": "inf", "label": "Infinitely many solutions" }
+        ],
+        "answer": "inf"
+      },
+      {
+        "id": "s2",
+        "label": "System 2:",
+        "kind": "choice",
+        "options": [
+          { "id": "none", "label": "No solutions" },
+          { "id": "unique", "label": "Unique solution" },
+          { "id": "inf", "label": "Infinitely many solutions" }
+        ],
+        "answer": "none"
+      },
+      {
+        "id": "s3",
+        "label": "System 3:",
+        "kind": "choice",
+        "options": [
+          { "id": "none", "label": "No solutions" },
+          { "id": "unique", "label": "Unique solution" },
+          { "id": "inf", "label": "Infinitely many solutions" }
+        ],
+        "answer": "unique"
+      },
+      {
+        "id": "s4",
+        "label": "System 4:",
+        "kind": "choice",
+        "options": [
+          { "id": "none", "label": "No solutions" },
+          { "id": "unique", "label": "Unique solution" },
+          { "id": "inf", "label": "Infinitely many solutions" }
+        ],
+        "answer": "none"
+      }
+    ],
+    "hint": "A pivot in the augmented column means **no solutions**. Otherwise, a free variable gives **infinitely many** and pivots in all variable columns give a **unique** solution.",
+    "solution": "1: free variable $x_2 \\Rightarrow$ infinitely many. 2: row $[0\\;0\\;0\\mid 1] \\Rightarrow$ no solutions. 3: pivots in cols 1 & 2, no contradiction $\\Rightarrow$ unique. 4: row $[0\\;0\\;0\\mid 1] \\Rightarrow$ no solutions."
+  },
+  {
+    "id": "ww-02-06",
+    "unit": 2,
+    "subunit": "2.1",
+    "source": "webwork",
+    "sourceLabel": "HW 02 · P6",
+    "conceptType": "solve-linear-combination",
+    "prompt": "Express the vector $\\mathbf{v} = \\begin{bmatrix}-31\\\\-33\\end{bmatrix}$ as a linear combination $\\mathbf{v} = c_1\\mathbf{x} + c_2\\mathbf{y}$ of $\\mathbf{x} = \\begin{bmatrix}-6\\\\-3\\end{bmatrix}$ and $\\mathbf{y} = \\begin{bmatrix}1\\\\-3\\end{bmatrix}$. Find $(c_1, c_2)$.",
+    "parts": [{ "id": "a", "label": "$(c_1, c_2) =$", "kind": "tuple", "answer": "(6, 5)" }],
+    "hint": "Solve $\\begin{bmatrix}-6&1\\\\-3&-3\\end{bmatrix}\\begin{bmatrix}c_1\\\\c_2\\end{bmatrix} = \\begin{bmatrix}-31\\\\-33\\end{bmatrix}$.",
+    "solution": "$6\\begin{bmatrix}-6\\\\-3\\end{bmatrix} + 5\\begin{bmatrix}1\\\\-3\\end{bmatrix} = \\begin{bmatrix}-31\\\\-33\\end{bmatrix}$, so $(c_1, c_2) = (6, 5)$."
+  },
+  {
+    "id": "ww-02-08",
+    "unit": 2,
+    "subunit": "2.1",
+    "source": "webwork",
+    "sourceLabel": "HW 02 · P8",
+    "conceptType": "matrix-equation-equivalence",
+    "prompt": "The vector $\\begin{bmatrix}-18\\\\4\\\\5\\end{bmatrix}$ is a linear combination of $\\begin{bmatrix}3\\\\-5\\\\2\\end{bmatrix}$ and $\\begin{bmatrix}-7\\\\-8\\\\8\\end{bmatrix}$ if and only if $A\\vec{x} = \\vec{b}$ has a solution $\\vec{x}$, where:",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 3 & -7 \\\\ -5 & -8 \\\\ 2 & 8 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "$\\vec{b} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} -18 \\\\ 4 \\\\ 5 \\end{bmatrix}"
+      }
+    ],
+    "hint": "In $A\\vec{x} = \\vec{b}$, the columns of $A$ are the spanning vectors and $\\vec{b}$ is the target vector.",
+    "solution": "$A = \\begin{bmatrix}3&-7\\\\-5&-8\\\\2&8\\end{bmatrix}$ and $\\vec{b} = \\begin{bmatrix}-18\\\\4\\\\5\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-03-02",
+    "unit": 2,
+    "subunit": "2.1",
+    "source": "webwork",
+    "sourceLabel": "HW 03 · P2",
+    "conceptType": "check-and-solve-lincomb",
+    "prompt": "Let $\\mathbf{a}_1 = \\begin{bmatrix}-2\\\\4\\end{bmatrix}$, $\\mathbf{a}_2 = \\begin{bmatrix}2\\\\1\\end{bmatrix}$, and $\\mathbf{b} = \\begin{bmatrix}-2\\\\9\\end{bmatrix}$. Determine if $\\mathbf{b}$ is a linear combination of $\\mathbf{a}_1, \\mathbf{a}_2$, and find $(c_1, c_2)$ if $\\mathbf{b} = c_1\\mathbf{a}_1 + c_2\\mathbf{a}_2$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Is $\\mathbf{b}$ a linear combination of $\\mathbf{a}_1$ and $\\mathbf{a}_2$?",
+        "kind": "choice",
+        "options": [{ "id": "Yes", "label": "Yes" }, { "id": "No", "label": "No" }],
+        "answer": "Yes"
+      },
+      {
+        "id": "b",
+        "label": "$(c_1, c_2) =$",
+        "kind": "tuple",
+        "answer": "(2, 1)"
+      }
+    ],
+    "hint": "Row-reduce $\\begin{bmatrix}-2&2&-2\\\\4&1&9\\end{bmatrix}$.",
+    "solution": "RREF gives $\\begin{bmatrix}1&0&2\\\\0&1&1\\end{bmatrix}$, so $\\mathbf{b} = 2\\mathbf{a}_1 + \\mathbf{a}_2$."
+  },
+  {
+    "id": "ww-03-03",
+    "unit": 2,
+    "subunit": "2.1",
+    "source": "webwork",
+    "sourceLabel": "HW 03 · P3",
+    "conceptType": "linear-combination-columns-3x3",
+    "prompt": "Let $A = \\begin{bmatrix}-5&-10&-15\\\\5&7&9\\\\-4&-6&-10\\end{bmatrix}$ and $\\mathbf{b} = \\begin{bmatrix}-10\\\\-2\\\\-6\\end{bmatrix}$. Find $(c_1, c_2, c_3)$ such that $c_1\\mathbf{a}_1 + c_2\\mathbf{a}_2 + c_3\\mathbf{a}_3 = \\mathbf{b}$.",
+    "parts": [{ "id": "a", "label": "$(c_1, c_2, c_3) =$", "kind": "tuple", "answer": "(-3, -2, 3)" }],
+    "hint": "Row-reduce $[A \\mid \\mathbf{b}]$ to solve for $(c_1, c_2, c_3)$.",
+    "solution": "Solving $A\\vec{c} = \\mathbf{b}$ gives $-3\\mathbf{a}_1 - 2\\mathbf{a}_2 + 3\\mathbf{a}_3 = \\mathbf{b}$."
+  },
+  {
+    "id": "ww-02-07",
+    "unit": 2,
+    "subunit": "2.2",
+    "source": "webwork",
+    "sourceLabel": "HW 02 · P7",
+    "conceptType": "in-span-parameter",
+    "prompt": "Let $\\mathbf{v}_1 = \\begin{bmatrix}1\\\\3\\\\-2\\end{bmatrix}$, $\\mathbf{v}_2 = \\begin{bmatrix}1\\\\2\\\\-1\\end{bmatrix}$, and $\\mathbf{y} = \\begin{bmatrix}5\\\\12\\\\h\\end{bmatrix}$. For what value of $h$ is $\\mathbf{y} \\in \\operatorname{span}\\{\\mathbf{v}_1, \\mathbf{v}_2\\}$?",
+    "parts": [{ "id": "a", "label": "$h =$", "kind": "numeric", "answer": "-7" }],
+    "hint": "Use the first two components to find $c_1, c_2$ such that $c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 = \\mathbf{y}$, then match the third component.",
+    "solution": "$c_1+c_2=5$ and $3c_1+2c_2=12 \\Rightarrow c_1=2, c_2=3$. Then $h = 2(-2) + 3(-1) = -7$."
+  },
+  {
+    "id": "ww-03-04",
+    "unit": 2,
+    "subunit": "2.2",
+    "source": "webwork",
+    "sourceLabel": "HW 03 · P4",
+    "conceptType": "span-membership-r2",
+    "prompt": "Let $\\mathbf{u}_1 = \\begin{bmatrix}-6\\\\3\\end{bmatrix}$ and $\\mathbf{u}_2 = \\begin{bmatrix}6\\\\0\\end{bmatrix}$. Select all vectors/statements that are in $\\operatorname{span}\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$.",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. $\\begin{bmatrix}6\\\\0\\end{bmatrix}$" },
+          { "id": "B", "label": "B. $-6\\begin{bmatrix}-6\\\\3\\end{bmatrix}$" },
+          { "id": "C", "label": "C. $4\\begin{bmatrix}6\\\\0\\end{bmatrix} - 6\\begin{bmatrix}-6\\\\3\\end{bmatrix}$" },
+          { "id": "D", "label": "D. $\\begin{bmatrix}0\\\\0\\end{bmatrix}$" },
+          { "id": "E", "label": "E. All vectors in $\\mathbb{R}^2$" },
+          { "id": "F", "label": "F. $\\begin{bmatrix}-6\\\\3\\end{bmatrix}$" }
+        ],
+        "answer": ["A", "B", "C", "D", "E", "F"]
+      }
+    ],
+    "hint": "Every linear combination (including $\\vec{0}$ and the generators) is in the span, and since $\\mathbf{u}_1, \\mathbf{u}_2$ are not parallel, they span all of $\\mathbb{R}^2$.",
+    "solution": "All 6 statements (**A, B, C, D, E, F**) are true because $\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ spans $\\mathbb{R}^2$."
+  },
+  {
+    "id": "ww-03-05",
+    "unit": 2,
+    "subunit": "2.2",
+    "source": "webwork",
+    "sourceLabel": "HW 03 · P5",
+    "conceptType": "fail-to-span-r2",
+    "prompt": "Let $\\mathbf{a}_1 = \\begin{bmatrix}4\\\\-3\\end{bmatrix}$ and $\\mathbf{a}_2 = \\begin{bmatrix}h\\\\-15\\end{bmatrix}$. The set $\\{\\mathbf{a}_1, \\mathbf{a}_2\\}$ will span $\\mathbb{R}^2$ unless $h =$ ?",
+    "parts": [{ "id": "a", "label": "$h =$", "kind": "numeric", "answer": "20" }],
+    "hint": "They fail to span $\\mathbb{R}^2$ when $\\mathbf{a}_2$ is a scalar multiple of $\\mathbf{a}_1$.",
+    "solution": "$\\mathbf{a}_2 = 5\\mathbf{a}_1$ when $h = 5(4) = 20$."
+  },
+  {
+    "id": "ww-03-06",
+    "unit": 2,
+    "subunit": "2.2",
+    "source": "webwork",
+    "sourceLabel": "HW 03 · P6",
+    "conceptType": "fail-to-span-r3",
+    "prompt": "Let $\\mathbf{a}_1 = \\begin{bmatrix}3\\\\6\\\\3\\end{bmatrix}$, $\\mathbf{a}_2 = \\begin{bmatrix}h\\\\-1\\\\-3\\end{bmatrix}$, and $\\mathbf{a}_3 = \\begin{bmatrix}2\\\\-1\\\\-3\\end{bmatrix}$. The set $\\{\\mathbf{a}_1, \\mathbf{a}_2, \\mathbf{a}_3\\}$ will span $\\mathbb{R}^3$ unless $h =$ ?",
+    "parts": [{ "id": "a", "label": "$h =$", "kind": "numeric", "answer": "2" }],
+    "hint": "Row-reduce $[\\mathbf{a}_1\\;\\mathbf{a}_2\\;\\mathbf{a}_3]$ and see when a row of zeros appears.",
+    "solution": "$\\begin{bmatrix}3&h&2\\\\6&-1&-1\\\\3&-3&-3\\end{bmatrix} \\sim \\begin{bmatrix}0&h-2&0\\\\0&5&5\\\\3&-3&-3\\end{bmatrix}$, which loses a pivot when $h = 2$."
+  },
+  {
+    "id": "ww-03-01",
+    "unit": 2,
+    "subunit": "2.3",
+    "source": "webwork",
+    "sourceLabel": "HW 03 · P1",
+    "conceptType": "linear-independence-multi",
+    "prompt": "Which of the following sets of vectors are linearly independent?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. $\\left\\{\\begin{bmatrix}-1\\\\-6\\end{bmatrix}, \\begin{bmatrix}-8\\\\1\\end{bmatrix}\\right\\}$" },
+          { "id": "B", "label": "B. $\\left\\{\\begin{bmatrix}-8\\\\-4\\\\0\\end{bmatrix}, \\begin{bmatrix}-6\\\\-2\\\\0\\end{bmatrix}, \\begin{bmatrix}7\\\\-9\\\\0\\end{bmatrix}\\right\\}$" },
+          { "id": "C", "label": "C. $\\left\\{\\begin{bmatrix}6\\\\8\\end{bmatrix}, \\begin{bmatrix}3\\\\4\\end{bmatrix}, \\begin{bmatrix}5\\\\9\\end{bmatrix}\\right\\}$" },
+          { "id": "D", "label": "D. $\\left\\{\\begin{bmatrix}0\\\\0\\end{bmatrix}, \\begin{bmatrix}-3\\\\-4\\end{bmatrix}\\right\\}$" },
+          { "id": "E", "label": "E. $\\left\\{\\begin{bmatrix}-3\\\\-5\\\\6\\end{bmatrix}, \\begin{bmatrix}8\\\\3\\\\4\\end{bmatrix}, \\begin{bmatrix}-5\\\\2\\\\-10\\end{bmatrix}\\right\\}$" },
+          { "id": "F", "label": "F. $\\left\\{\\begin{bmatrix}-5\\\\0\\\\-6\\end{bmatrix}, \\begin{bmatrix}2\\\\-3\\\\-8\\end{bmatrix}, \\begin{bmatrix}-7\\\\-4\\\\-1\\end{bmatrix}\\right\\}$" }
+        ],
+        "answer": ["A", "F"]
+      }
+    ],
+    "hint": "Look for zero entries in row 3 (B lies in a 2D plane), $m > n$ (C), $\\vec{0}$ (D), and $\\vec{v}_1 + \\vec{v}_3 = -\\vec{v}_2$ in E!",
+    "solution": "**A, F.** In B all 3 vectors have $x_3=0$ ($3$ vectors in a 2D plane). C has $3$ vectors in $\\mathbb{R}^2$. D has $\\vec{0}$. In E, $[-3,-5,6]^T + [-5,2,-10]^T = [-8,-3,-4]^T = -\\vec{v}_2$. Only A and F have full pivots."
+  },
+  {
+    "id": "ww-03-08",
+    "unit": 2,
+    "subunit": "2.3",
+    "source": "webwork",
+    "sourceLabel": "HW 03 · P8",
+    "conceptType": "independence-via-row-ops",
+    "prompt": "To test if $\\{\\mathbf{u}, \\mathbf{v}, \\mathbf{w}\\} = \\left\\{\\begin{bmatrix}1\\\\-3\\\\-1\\end{bmatrix}, \\begin{bmatrix}3\\\\-7\\\\-4\\end{bmatrix}, \\begin{bmatrix}5\\\\-11\\\\-2\\end{bmatrix}\\right\\}$ is linearly independent, place them as columns of $A$ and row-reduce:\n\n1. Add $k_1$ times row 1 to row 2.\n2. Add $k_2$ times row 1 to row 3.\n3. Add $k_3$ times the new row 2 to the new row 3.",
+    "parts": [
+      { "id": "k1", "label": "$k_1 =$", "kind": "numeric", "answer": "3" },
+      { "id": "k2", "label": "$k_2 =$", "kind": "numeric", "answer": "1" },
+      { "id": "k3", "label": "$k_3 =$", "kind": "numeric", "answer": "0.5" },
+      {
+        "id": "conc",
+        "label": "Conclusion:",
+        "kind": "choice",
+        "options": [
+          { "id": "dep", "label": "Linearly dependent" },
+          { "id": "indep", "label": "Linearly independent" }
+        ],
+        "answer": "indep"
+      }
+    ],
+    "hint": "Eliminate $-3$ and $-1$ in column 1, then eliminate the resulting $(3,2)$ entry using row 2.",
+    "solution": "$k_1 = 3$, $k_2 = 1$ gives $[0, 2, 4]$ in row 2 and $[0, -1, 3]$ in row 3; $k_3 = \\frac{1}{2}$ clears $(3,2)$ to $[0, 0, 5]$, so all $3$ columns have pivots (**linearly independent**)."
+  },
+  {
+    "id": "ww-04-01",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P1",
+    "conceptType": "standard-matrix-from-formula",
+    "prompt": "Find the matrix $A$ of the linear transformation $T : \\mathbb{R}^2 \\to \\mathbb{R}^3$ given by $T\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix} = \\begin{bmatrix}1\\\\2\\\\7\\end{bmatrix}x_1 + \\begin{bmatrix}-8\\\\4\\\\9\\end{bmatrix}x_2$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & -8 \\\\ 2 & 4 \\\\ 7 & 9 \\end{bmatrix}"
+      }
+    ],
+    "hint": "The columns of $A$ are $T(\\vec{e}_1)$ and $T(\\vec{e}_2)$.",
+    "solution": "$A = \\begin{bmatrix}1&-8\\\\2&4\\\\7&9\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-04-02",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P2",
+    "conceptType": "scalar-dilation-matrix",
+    "prompt": "Find a $3\\times 3$ matrix $A$ such that $A\\vec{x} = 9\\vec{x}$ for all $\\vec{x} \\in \\mathbb{R}^3$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 9 & 0 & 0 \\\\ 0 & 9 & 0 \\\\ 0 & 0 & 9 \\end{bmatrix}"
+      }
+    ],
+    "hint": "$A = 9I_3$.",
+    "solution": "$A = 9I_3 = \\begin{bmatrix}9&0&0\\\\0&9&0\\\\0&0&9\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-04-09",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P9",
+    "conceptType": "onto-parameter-condition",
+    "prompt": "A linear transformation $T : \\mathbb{R}^3 \\to \\mathbb{R}^2$ whose matrix is $\\begin{bmatrix} -3 & -9 & 15 \\\\ 3 & 9 & -23.5 + k \\end{bmatrix}$ is **onto** if and only if $k \\ne$ ?",
+    "parts": [{ "id": "a", "label": "$k \\ne$", "kind": "numeric", "answer": "8.5" }],
+    "hint": "Add $R_1$ to $R_2$ and see when row 2 becomes all zeros.",
+    "solution": "$R_1 + R_2 \\to R_2$ gives $[0\\; 0\\; -8.5 + k]$ in row 2. $T$ is onto iff row 2 has a pivot, so $k \\ne 8.5$."
+  },
+  {
+    "id": "ww-05-04",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "webwork",
+    "sourceLabel": "HW 05 · P4",
+    "conceptType": "one-to-one-cases",
+    "prompt": "Let $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be a linear transformation. Determine whether $T$ is one-to-one in each situation:\n\n1. $T(2,1,0) = \\vec{u}$, $T(-1,2,0) = \\vec{v}$, $T(1,4,0) = \\vec{u}+\\vec{v}$.\n2. $T$ is an onto function.\n3. $T(\\vec{a}) = \\vec{u}$, $T(\\vec{b}) = \\vec{v}$, $T(\\vec{c}) = \\vec{u}+\\vec{v}$ for vectors $\\vec{a},\\vec{b},\\vec{c},\\vec{u},\\vec{v} \\in \\mathbb{R}^3$.",
+    "parts": [
+      {
+        "id": "p1",
+        "label": "Case 1:",
+        "kind": "choice",
+        "options": [
+          { "id": "A", "label": "T is one-to-one" },
+          { "id": "B", "label": "T is not one-to-one" },
+          { "id": "C", "label": "Not enough info" }
+        ],
+        "answer": "B"
+      },
+      {
+        "id": "p2",
+        "label": "Case 2:",
+        "kind": "choice",
+        "options": [
+          { "id": "A", "label": "T is one-to-one" },
+          { "id": "B", "label": "T is not one-to-one" },
+          { "id": "C", "label": "Not enough info" }
+        ],
+        "answer": "A"
+      },
+      {
+        "id": "p3",
+        "label": "Case 3:",
+        "kind": "choice",
+        "options": [
+          { "id": "A", "label": "T is one-to-one" },
+          { "id": "B", "label": "T is not one-to-one" },
+          { "id": "C", "label": "Not enough info" }
+        ],
+        "answer": "C"
+      }
+    ],
+    "hint": "In Case 1, compare $(2,1,0) + (-1,2,0) = (1,3,0)$ with $(1,4,0)$! In Case 2, $T$ is square ($\\mathbb{R}^3\\to\\mathbb{R}^3$).",
+    "solution": "1: $T(1,3,0)=\\vec{u}+\\vec{v}=T(1,4,0) \\Rightarrow$ not 1-1 (**B**). 2: Square onto $\\iff$ 1-1 (**A**). 3: We don't know if $\\vec{a}+\\vec{b}=\\vec{c}$ (**C**)."
+  },
+  {
+    "id": "ww-05-10",
+    "unit": 3,
+    "subunit": "3.1",
+    "source": "webwork",
+    "sourceLabel": "HW 05 · P10",
+    "conceptType": "matrix-from-e1-e2",
+    "prompt": "Consider a linear transformation $T : \\mathbb{R}^2 \\to \\mathbb{R}^2$ with $T\\begin{bmatrix}1\\\\0\\end{bmatrix} = \\begin{bmatrix}-5\\\\-1\\end{bmatrix}$ and $T\\begin{bmatrix}0\\\\1\\end{bmatrix} = \\begin{bmatrix}3\\\\-1\\end{bmatrix}$. Find the matrix $A$ of $T$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -5 & 3 \\\\ -1 & -1 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Put $T(\\vec{e}_1)$ and $T(\\vec{e}_2)$ as the columns of $A$.",
+    "solution": "$A = \\begin{bmatrix}-5&3\\\\-1&-1\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-04-04",
+    "unit": 3,
+    "subunit": "3.2",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P4",
+    "conceptType": "cross-product-matrix",
+    "prompt": "Let $\\mathbf{v} = \\begin{bmatrix}9\\\\1\\\\1\\end{bmatrix}$. Find the matrix $A$ of the linear transformation $T : \\mathbb{R}^3 \\to \\mathbb{R}^3$ given by $T(\\mathbf{x}) = \\mathbf{v} \\times \\mathbf{x}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -9 \\\\ -1 & 9 & 0 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Compute $\\mathbf{v} \\times \\vec{e}_1$, $\\mathbf{v} \\times \\vec{e}_2$, $\\mathbf{v} \\times \\vec{e}_3$ to form the columns of $A$.",
+    "solution": "$\\mathbf{v}\\times\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix} = \\begin{bmatrix}x_3-x_2\\\\x_1-9x_3\\\\9x_2-x_1\\end{bmatrix}$, so $A = \\begin{bmatrix}0&-1&1\\\\1&0&-9\\\\-1&9&0\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-04-05",
+    "unit": 3,
+    "subunit": "3.2",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P5",
+    "conceptType": "solve-linear-matrix-eq",
+    "prompt": "Solve for $X$: $\\begin{bmatrix} -1 & -5 & -7 \\\\ -5 & -7 & -6 \\end{bmatrix} = 4X - 2\\begin{bmatrix} -7 & 5 & 7 \\\\ -1 & 8 & 5 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$X =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -\\frac{15}{4} & \\frac{5}{4} & \\frac{7}{4} \\\\ -\\frac{7}{4} & \\frac{9}{4} & 1 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Add $2\\begin{bmatrix}-7&5&7\\\\-1&8&5\\end{bmatrix}$ to the left side, then divide by $4$.",
+    "solution": "$4X = \\begin{bmatrix}-15&5&7\\\\-7&9&4\\end{bmatrix} \\Rightarrow X = \\begin{bmatrix}-15/4&5/4&7/4\\\\-7/4&9/4&1\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-04-06",
+    "unit": 3,
+    "subunit": "3.2",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P6",
+    "conceptType": "matrix-linear-combo-transpose",
+    "prompt": "If $A = \\begin{bmatrix} 1 & 1 & 4 \\\\ -3 & -3 & -3 \\\\ 0 & 2 & 4 \\end{bmatrix}$ and $B = \\begin{bmatrix} -4 & 0 & 4 \\\\ -1 & -3 & -2 \\\\ 0 & -1 & -2 \\end{bmatrix}$, compute $2A - 2B$ and $5A^T$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$2A - 2B =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 10 & 2 & 0 \\\\ -4 & 0 & -2 \\\\ 0 & 6 & 12 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "$5A^T =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 5 & -15 & 0 \\\\ 5 & -15 & 10 \\\\ 20 & -15 & 20 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Compute entry-by-entry; $A^T$ swaps rows and columns of $A$.",
+    "solution": "$2A-2B = \\begin{bmatrix}10&2&0\\\\-4&0&-2\\\\0&6&12\\end{bmatrix}$ and $5A^T = \\begin{bmatrix}5&-15&0\\\\5&-15&10\\\\20&-15&20\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-04-07",
+    "unit": 3,
+    "subunit": "3.2",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P7",
+    "conceptType": "matrix-multiplication-ab-ba",
+    "prompt": "If $A = \\begin{bmatrix} -4 & -4 & -2 \\\\ 2 & 1 & -1 \\\\ 0 & 2 & -1 \\end{bmatrix}$ and $B = \\begin{bmatrix} 4 & -1 & 0 \\\\ -2 & -3 & -3 \\\\ -1 & 3 & 3 \\end{bmatrix}$, compute $AB$ and $BA$.",
+    "parts": [
+      {
+        "id": "ab",
+        "label": "$AB =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -6 & 10 & 6 \\\\ 7 & -8 & -6 \\\\ -3 & -9 & -9 \\end{bmatrix}"
+      },
+      {
+        "id": "ba",
+        "label": "$BA =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -18 & -17 & -7 \\\\ 2 & -1 & 10 \\\\ 10 & 13 & -4 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Notice $AB \\ne BA$; take dot products of rows of the left matrix with columns of the right.",
+    "solution": "$AB = \\begin{bmatrix}-6&10&6\\\\7&-8&-6\\\\-3&-9&-9\\end{bmatrix}$ and $BA = \\begin{bmatrix}-18&-17&-7\\\\2&-1&10\\\\10&13&-4\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-04-08",
+    "unit": 3,
+    "subunit": "3.2",
+    "source": "webwork",
+    "sourceLabel": "HW 04 · P8",
+    "conceptType": "matrix-dimension-compatibility",
+    "prompt": "If $A$ and $B$ are $9\\times 5$ matrices, and $C$ is a $2\\times 9$ matrix, which of the following are defined?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. $B^T C^T$" },
+          { "id": "B", "label": "B. $B - A$" },
+          { "id": "C", "label": "C. $A^T$" },
+          { "id": "D", "label": "D. $AC$" },
+          { "id": "E", "label": "E. $CB$" },
+          { "id": "F", "label": "F. $C + A$" }
+        ],
+        "answer": ["A", "B", "C", "E"]
+      }
+    ],
+    "hint": "$B^T$ is $5\\times 9$ and $C^T$ is $9\\times 2$. Inner dimensions must match for multiplication; exact dimensions must match for addition/subtraction.",
+    "solution": "**A, B, C, E.** $B^T C^T$ is $(5\\times 9)(9\\times 2)$, $B-A$ is $9\\times 5$, $A^T$ is $5\\times 9$, and $CB$ is $(2\\times 9)(9\\times 5)$."
+  },
+  {
+    "id": "ww-05-01",
+    "unit": 3,
+    "subunit": "3.3",
+    "source": "webwork",
+    "sourceLabel": "HW 05 · P1",
+    "conceptType": "3x3-inverse-gauss-jordan",
+    "prompt": "Find $A^{-1}$ for $A = \\begin{bmatrix} -5 & -15 & -41 \\\\ -2 & -5 & -13 \\\\ -1 & -3 & -8 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A^{-1} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -1 & -3 & 10 \\\\ 3 & 1 & -17 \\\\ -1 & 0 & 5 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Swap $R_1$ and $-R_3$ in $[A \\mid I_3]$ to start with a leading $1$!",
+    "solution": "Row reduction of $[A \\mid I_3]$ yields $A^{-1} = \\begin{bmatrix}-1&-3&10\\\\3&1&-17\\\\-1&0&5\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-05-02",
+    "unit": 3,
+    "subunit": "3.3",
+    "source": "webwork",
+    "sourceLabel": "HW 05 · P2",
+    "conceptType": "permutation-matrix-inverse",
+    "prompt": "Find the inverse of the permutation matrix $A = \\begin{bmatrix} 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$A^{-1} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\end{bmatrix}"
+      }
+    ],
+    "hint": "For any permutation matrix $P$, $P^{-1} = P^T$.",
+    "solution": "$A$ is symmetric and orthogonal, so $A^{-1} = A^T = A$."
+  },
+  {
+    "id": "ww-05-03",
+    "unit": 3,
+    "subunit": "3.3",
+    "source": "webwork",
+    "sourceLabel": "HW 05 · P3",
+    "conceptType": "invertible-matrix-identities",
+    "prompt": "Determine which of the formulas hold for **all** invertible $n\\times n$ matrices $A$ and $B$:",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          { "id": "A", "label": "A. $(A+B)^2 = A^2 + B^2 + 2AB$" },
+          { "id": "B", "label": "B. $AB = BA$" },
+          { "id": "C", "label": "C. $A + B$ is invertible" },
+          { "id": "D", "label": "D. $(AB)^{-1} = A^{-1}B^{-1}$" },
+          { "id": "E", "label": "E. $(I_n + A)(I_n + A^{-1}) = 2I_n + A + A^{-1}$" },
+          { "id": "F", "label": "F. $A^4$ is invertible" }
+        ],
+        "answer": ["E", "F"]
+      }
+    ],
+    "hint": "Remember matrix multiplication is non-commutative ($AB\\ne BA$ and $(AB)^{-1} = B^{-1}A^{-1}$), and $I + (-I) = 0$ is not invertible.",
+    "solution": "**E, F.** Expanding $(I_n+A)(I_n+A^{-1}) = I_n + A^{-1} + A + AA^{-1} = 2I_n + A + A^{-1}$, and $(A^4)^{-1} = (A^{-1})^4$."
+  },
+  {
+    "id": "ww-05-07",
+    "unit": 3,
+    "subunit": "3.3",
+    "source": "webwork",
+    "sourceLabel": "HW 05 · P7",
+    "conceptType": "inverse-of-product",
+    "prompt": "Find $(AB)^{-1}$ if $A^{-1} = \\begin{bmatrix}-1&-5\\\\-5&3\\end{bmatrix}$ and $B^{-1} = \\begin{bmatrix}-4&1\\\\-3&3\\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$(AB)^{-1} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -1 & 23 \\\\ -12 & 24 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Use $(AB)^{-1} = B^{-1} A^{-1}$ (note the reversed order!).",
+    "solution": "$(AB)^{-1} = B^{-1}A^{-1} = \\begin{bmatrix}-4&1\\\\-3&3\\end{bmatrix}\\begin{bmatrix}-1&-5\\\\-5&3\\end{bmatrix} = \\begin{bmatrix}-1&23\\\\-12&24\\end{bmatrix}$."
+  },
+  {
+    "id": "ww-05-08",
+    "unit": 3,
+    "subunit": "3.3",
+    "source": "webwork",
+    "sourceLabel": "HW 05 · P8",
+    "conceptType": "inverse-solve-system",
+    "prompt": "(a) Find the inverse of $A = \\begin{bmatrix}-5&-10&-9\\\\3&5&6\\\\1&2&2\\end{bmatrix}$.\n(b) Use $A^{-1}$ to solve $A\\vec{x} = \\begin{bmatrix}-1\\\\4\\\\-1\\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $A^{-1} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} -2 & 2 & -15 \\\\ 0 & -1 & 3 \\\\ 1 & 0 & 5 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "(b) $\\vec{x} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 25 \\\\ -7 \\\\ -6 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Row-reduce $[A \\mid I_3]$, then multiply $\\vec{x} = A^{-1}\\vec{b}$.",
+    "solution": "$A^{-1} = \\begin{bmatrix}-2&2&-15\\\\0&-1&3\\\\1&0&5\\end{bmatrix}$ and $\\vec{x} = A^{-1}\\begin{bmatrix}-1\\\\4\\\\-1\\end{bmatrix} = \\begin{bmatrix}25\\\\-7\\\\-6\\end{bmatrix}$."
+  }
+]

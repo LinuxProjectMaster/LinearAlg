@@ -1,0 +1,508 @@
+[
+  {
+    "id": "ex2-q6",
+    "unit": 3,
+    "subunit": "3.2",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q6",
+    "conceptType": "hill-cipher-encryption",
+    "prompt": "In Project 2, letters are encoded by $A=1, B=2, \\dots, Y=25, Z=0$, grouped into vectors $\\vec{v}\\in\\mathbb{R}^2$, multiplied by $M = \\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}$, and reduced modulo $26$. An encrypted pair of letters is **\"KV\"** ($K=11, V=22$), and both quotients from division by $26$ are $1$.\n\n(a) Before modulo division, find $M\\vec{v}$.\n(b) Find the decoding matrix $M^{-1}$.\n(c) Find $\\vec{v}$.\n(d) Find the original pair of letters.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $M\\vec{v} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 37 \\\\ 48 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "(b) $M^{-1} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 3 & -2 \\\\ -1 & 1 \\end{bmatrix}"
+      },
+      {
+        "id": "c",
+        "label": "(c) $\\vec{v} =$",
+        "kind": "vector",
+        "answer": "\\begin{bmatrix} 15 \\\\ 11 \\end{bmatrix}"
+      },
+      {
+        "id": "d",
+        "label": "(d) Original letters:",
+        "kind": "expression",
+        "placeholder": "e.g. OK",
+        "answer": "OK"
+      }
+    ],
+    "hint": "With quotient $1$, $M\\vec{v} = 26\\begin{bmatrix}1\\\\1\\end{bmatrix} + \\begin{bmatrix}11\\\\22\\end{bmatrix}$. Then $\\vec{v} = M^{-1}(M\\vec{v})$.",
+    "solution": "(a) $M\\vec{v} = \\begin{bmatrix}26+11 \\\\ 26+22\\end{bmatrix} = \\begin{bmatrix}37 \\\\ 48\\end{bmatrix}$. (b) $M^{-1} = \\begin{bmatrix}3&-2\\\\-1&1\\end{bmatrix}$. (c) $\\vec{v} = M^{-1}\\begin{bmatrix}37\\\\48\\end{bmatrix} = \\begin{bmatrix}15\\\\11\\end{bmatrix}$. (d) $15=\\text{O}, 11=\\text{K} \\Rightarrow$ **OK**."
+  },
+  {
+    "id": "ex2-q10",
+    "unit": 3,
+    "subunit": "3.3",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q10",
+    "conceptType": "inverse-linear-transform",
+    "prompt": "A linear transformation is given by $T\\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} = \\begin{bmatrix} x_1 \\\\ x_2 + 2x_3 \\\\ 2x_2 + x_3 \\end{bmatrix}$. Find $T^{-1}\\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$T^{-1}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix} =$",
+        "kind": "vector",
+        "variables": [
+          "x_1",
+          "x_2",
+          "x_3"
+        ],
+        "answer": "\\begin{bmatrix} x_1 \\\\ -\\frac{1}{3}x_2 + \\frac{2}{3}x_3 \\\\ \\frac{2}{3}x_2 - \\frac{1}{3}x_3 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Find the standard matrix $A = \\begin{bmatrix}1&0&0\\\\0&1&2\\\\0&2&1\\end{bmatrix}$, invert $A$ via $[A \\mid I] \\sim [I \\mid A^{-1}]$, and multiply $A^{-1}\\vec{x}$.",
+    "solution": "$A = \\begin{bmatrix}1&0&0\\\\0&1&2\\\\0&2&1\\end{bmatrix}$ has $A^{-1} = \\begin{bmatrix}1&0&0\\\\0&-1/3&2/3\\\\0&2/3&-1/3\\end{bmatrix}$, so $T^{-1}(\\vec{x}) = \\begin{bmatrix}x_1 \\\\ -\\frac{1}{3}x_2+\\frac{2}{3}x_3 \\\\ \\frac{2}{3}x_2-\\frac{1}{3}x_3\\end{bmatrix}$."
+  },
+  {
+    "id": "ex2-q11b",
+    "unit": 3,
+    "subunit": "3.3",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q11(b)",
+    "conceptType": "matrix-equation-solve",
+    "prompt": "Let $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 3 \\end{bmatrix}$ and $C = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix}$. Solve the matrix equation $AX = C + X$ for $X$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$X =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 1 & -1 \\\\ 0 & 1 \\end{bmatrix}"
+      }
+    ],
+    "hint": "Rewrite $AX - X = C$ as $(A - I)X = C$, then $X = (A - I)^{-1}C$.",
+    "solution": "$A - I = \\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}$ has $(A-I)^{-1} = \\begin{bmatrix}2&-1\\\\-1&1\\end{bmatrix}$. Thus $X = \\begin{bmatrix}2&-1\\\\-1&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix} = \\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$."
+  },
+  {
+    "id": "ex2-q4",
+    "unit": 4,
+    "subunit": "4.1",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q4",
+    "conceptType": "subspace-of-r3-mcp",
+    "prompt": "Which of the following sets is a subspace of $\\mathbb{R}^3$?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\left\\{ \\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix} \\in \\mathbb{R}^3 \\;\\middle|\\; x_1, x_2, x_3 \\ge 0 \\right\\}$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\left\\{ \\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix} \\in \\mathbb{R}^3 \\;\\middle|\\; x_1 + x_2 + x_3 = 1 \\right\\}$"
+          },
+          {
+            "id": "C",
+            "label": "C. $\\operatorname{Null}(A)$, where $A$ is a $3\\times 4$ matrix"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\operatorname{Col}(A)$, where $A$ is a $3\\times 4$ matrix"
+          }
+        ],
+        "answer": [
+          "D"
+        ]
+      }
+    ],
+    "hint": "Check both the subspace axioms AND which ambient space $\\mathbb{R}^n$ the vectors live in!",
+    "solution": "**D.** A fails scalar closure ($-1\\cdot \\vec{v}$). B does not contain $\\vec{0}$. C is a subspace of $\\mathbb{R}^4$, not $\\mathbb{R}^3$! Only $\\operatorname{Col}(A)$ for a $3\\times 4$ matrix is a subspace of $\\mathbb{R}^3$."
+  },
+  {
+    "id": "ex2-q9",
+    "unit": 4,
+    "subunit": "4.1",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q9",
+    "conceptType": "subspace-test-rn",
+    "prompt": "Determine whether each set $S$ below is a subspace of $\\mathbb{R}^2$:\n\n(a) $S = \\left\\{ \\begin{bmatrix} a \\\\ b \\end{bmatrix} \\;\\middle|\\; b = |a| \\right\\}$\n(b) $S = \\left\\{ \\begin{bmatrix} a - b \\\\ a + 2b \\end{bmatrix} \\;\\middle|\\; a, b \\in \\mathbb{R} \\right\\}$",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) Is $S = \\{[a, b]^T \\mid b = |a|\\}$ a subspace?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Yes",
+            "label": "Yes"
+          },
+          {
+            "id": "No",
+            "label": "No"
+          }
+        ],
+        "answer": "No"
+      },
+      {
+        "id": "b",
+        "label": "(b) Is $S = \\{[a-b, a+2b]^T \\mid a, b \\in \\mathbb{R}\\}$ a subspace?",
+        "kind": "choice",
+        "options": [
+          {
+            "id": "Yes",
+            "label": "Yes"
+          },
+          {
+            "id": "No",
+            "label": "No"
+          }
+        ],
+        "answer": "Yes"
+      }
+    ],
+    "hint": "Test closure under addition and scalar multiplication (or rewrite as a span).",
+    "solution": "(a) **No**: $\\begin{bmatrix}1\\\\1\\end{bmatrix}, \\begin{bmatrix}-1\\\\1\\end{bmatrix} \\in S$, but their sum $\\begin{bmatrix}0\\\\2\\end{bmatrix} \\notin S$ (also $-1\\cdot\\begin{bmatrix}1\\\\1\\end{bmatrix} \\notin S$). (b) **Yes**: $S = \\operatorname{span}\\left\\{\\begin{bmatrix}1\\\\1\\end{bmatrix}, \\begin{bmatrix}-1\\\\2\\end{bmatrix}\\right\\}$, and every span is a subspace."
+  },
+  {
+    "id": "ex2-q1",
+    "unit": 4,
+    "subunit": "4.2",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q1",
+    "conceptType": "dimension-and-basis-mcp",
+    "prompt": "Let $S = \\operatorname{span}\\left\\{ \\begin{bmatrix}1\\\\2\\end{bmatrix}, \\begin{bmatrix}2\\\\0\\end{bmatrix}, \\begin{bmatrix}3\\\\2\\end{bmatrix} \\right\\}$, then",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\dim(S) = 3$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\left\\{ \\begin{bmatrix}1\\\\2\\end{bmatrix}, \\begin{bmatrix}2\\\\0\\end{bmatrix}, \\begin{bmatrix}3\\\\2\\end{bmatrix} \\right\\}$ is a basis of $S$"
+          },
+          {
+            "id": "C",
+            "label": "C. $\\dim(S) = 2$"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\left\\{ \\begin{bmatrix}1\\\\2\\end{bmatrix}, \\begin{bmatrix}2\\\\0\\end{bmatrix} \\right\\}$ is a basis of $S$"
+          }
+        ],
+        "answer": [
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "hint": "Notice $\\begin{bmatrix}3\\\\2\\end{bmatrix} = \\begin{bmatrix}1\\\\2\\end{bmatrix} + \\begin{bmatrix}2\\\\0\\end{bmatrix}$.",
+    "solution": "**C, D.** Since the third vector is the sum of the first two and the first two are not scalar multiples, $\\left\\{\\begin{bmatrix}1\\\\2\\end{bmatrix}, \\begin{bmatrix}2\\\\0\\end{bmatrix}\\right\\}$ is a basis for $S$, so $\\dim(S) = 2$."
+  },
+  {
+    "id": "ex2-q3",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q3",
+    "conceptType": "rank-invertibility-mcp",
+    "prompt": "Let $A$ be a $5\\times 5$ matrix such that $\\operatorname{rank}(A) = 5$. Select the correct statement(s).",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\operatorname{Row}(A) \\ne \\operatorname{Col}(A)$"
+          },
+          {
+            "id": "B",
+            "label": "B. If $AB = 0$, then $B = 0$"
+          },
+          {
+            "id": "C",
+            "label": "C. The column vectors of $A$ form a basis for $\\mathbb{R}^5$"
+          },
+          {
+            "id": "D",
+            "label": "D. It is possible that $\\det(B) = 0$ if $B$ is obtained from $A$ by interchanging two rows and multiplying one row by $3$"
+          }
+        ],
+        "answer": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "hint": "$\\operatorname{rank}(A)=5$ on a $5\\times 5$ matrix means $A$ is invertible!",
+    "solution": "**B, C.** Since $A$ is $5\\times 5$ of rank $5$, $A$ is invertible: $\\operatorname{Row}(A) = \\mathbb{R}^5 = \\operatorname{Col}(A)$, columns form a basis for $\\mathbb{R}^5$, $AB=0 \\Rightarrow B=A^{-1}0=0$, and row swaps/nonzero scaling preserve $\\det \\neq 0$."
+  },
+  {
+    "id": "ex2-q7",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q7",
+    "conceptType": "row-col-rank-nullity",
+    "prompt": "Let $A = [\\vec{a}_1\\;\\vec{a}_2\\;\\vec{a}_3\\;\\vec{a}_4\\;\\vec{a}_5] = \\begin{bmatrix} 1 & 2 & 0 & -1 & 0 \\\\ 0 & 0 & 1 & 3 & 1 \\\\ 1 & 2 & 1 & 2 & 1 \\\\ 1 & 2 & 1 & 2 & 0 \\end{bmatrix}$ with $\\operatorname{rref}(A) = \\begin{bmatrix} 1 & 2 & 0 & -1 & 0 \\\\ 0 & 0 & 1 & 3 & 0 \\\\ 0 & 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 & 0 \\end{bmatrix}$.\n\n(a) Find $\\operatorname{rank}(A)$ and $\\operatorname{nullity}(A)$.\n(b) Express $\\vec{a}_4 = c_1\\vec{a}_1 + c_3\\vec{a}_3$.\n(c) Find a basis $\\mathcal{B}$ of $\\operatorname{Row}(A)$.\n(d) Find a basis $\\mathcal{B}_1$ of $\\operatorname{Col}(A)$.\n(e) Find a basis of $S = \\operatorname{span}\\{\\vec{a}_1, \\vec{a}_2, \\vec{a}_3\\}$.",
+    "parts": [
+      {
+        "id": "a1",
+        "label": "(a) $\\operatorname{rank}(A) =$",
+        "kind": "numeric",
+        "answer": "3"
+      },
+      {
+        "id": "a2",
+        "label": "$\\operatorname{nullity}(A) =$",
+        "kind": "numeric",
+        "answer": "2"
+      },
+      {
+        "id": "b1",
+        "label": "(b) Coefficient of $\\vec{a}_1$:",
+        "kind": "numeric",
+        "answer": "-1"
+      },
+      {
+        "id": "b2",
+        "label": "Coefficient of $\\vec{a}_3$:",
+        "kind": "numeric",
+        "answer": "3"
+      },
+      {
+        "id": "c",
+        "label": "(c) Basis of $\\operatorname{Row}(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{\\begin{bmatrix}1\\\\2\\\\0\\\\-1\\\\0\\end{bmatrix}, \\begin{bmatrix}0\\\\0\\\\1\\\\3\\\\0\\end{bmatrix}, \\begin{bmatrix}0\\\\0\\\\0\\\\0\\\\1\\end{bmatrix}\\right\\}"
+      },
+      {
+        "id": "d",
+        "label": "(d) Basis of $\\operatorname{Col}(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{\\begin{bmatrix}1\\\\0\\\\1\\\\1\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\\\1\\\\1\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\\\1\\\\0\\end{bmatrix}\\right\\}"
+      },
+      {
+        "id": "e",
+        "label": "(e) Basis of $\\operatorname{span}\\{\\vec{a}_1,\\vec{a}_2,\\vec{a}_3\\}$:",
+        "kind": "basis",
+        "answer": "\\left\\{\\begin{bmatrix}1\\\\0\\\\1\\\\1\\end{bmatrix}, \\begin{bmatrix}0\\\\1\\\\1\\\\1\\end{bmatrix}\\right\\}"
+      }
+    ],
+    "hint": "Pivot columns of $\\operatorname{rref}(A)$ are $1, 3, 5$. Nonzero rows of $\\operatorname{rref}(A)$ form a basis of $\\operatorname{Row}(A)$; pivot columns of **original** $A$ form a basis of $\\operatorname{Col}(A)$.",
+    "solution": "(a) $3$ pivots $\\Rightarrow \\operatorname{rank}(A)=3$, $\\operatorname{nullity}(A)=5-3=2$. (b) Column 4 of $\\operatorname{rref}(A)$ is $[-1, 3, 0, 0]^T$, so $\\vec{a}_4 = -\\vec{a}_1 + 3\\vec{a}_3$. (c) Nonzero rows of $\\operatorname{rref}(A)$. (d) Pivot columns $\\vec{a}_1, \\vec{a}_3, \\vec{a}_5$ of $A$. (e) $\\vec{a}_2 = 2\\vec{a}_1$, so $\\{\\vec{a}_1, \\vec{a}_3\\}$."
+  },
+  {
+    "id": "ex2-q8",
+    "unit": 4,
+    "subunit": "4.3",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q8",
+    "conceptType": "null-space-basis",
+    "prompt": "Using the same matrix $A$ and $\\operatorname{rref}(A) = \\begin{bmatrix} 1 & 2 & 0 & -1 & 0 \\\\ 0 & 0 & 1 & 3 & 0 \\\\ 0 & 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 & 0 \\end{bmatrix}$, find a basis of $\\operatorname{Null}(A)$ and $\\dim(\\operatorname{Null}(A))$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "Basis of $\\operatorname{Null}(A)$:",
+        "kind": "basis",
+        "answer": "\\left\\{ \\begin{bmatrix} -2 \\\\ 1 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\\\ -3 \\\\ 1 \\\\ 0 \\end{bmatrix} \\right\\}"
+      },
+      {
+        "id": "b",
+        "label": "$\\dim(\\operatorname{Null}(A)) =$",
+        "kind": "numeric",
+        "answer": "2"
+      }
+    ],
+    "hint": "Free variables are $x_2 = t$ and $x_4 = s$; express $x_1 = -2t + s$, $x_3 = -3s$, $x_5 = 0$.",
+    "solution": "$\\vec{x} = t\\begin{bmatrix}-2\\\\1\\\\0\\\\0\\\\0\\end{bmatrix} + s\\begin{bmatrix}1\\\\0\\\\-3\\\\1\\\\0\\end{bmatrix}$, so those two vectors form a basis of $\\operatorname{Null}(A)$ and $\\dim(\\operatorname{Null}(A)) = 2$."
+  },
+  {
+    "id": "ex2-q5",
+    "unit": 4,
+    "subunit": "4.4",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q5",
+    "conceptType": "change-of-basis-mcp",
+    "prompt": "Let $\\mathcal{B} = \\{\\vec{b}_1, \\vec{b}_2\\}$ be a basis for $\\mathbb{R}^2$, $\\mathcal{S}$ be the standard basis, and $P = [\\vec{b}_1\\;\\vec{b}_2]$. Which of the following is true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $[\\vec{x}]_{\\mathcal{B}} = P\\vec{x}$ for every $\\vec{x} \\in \\mathbb{R}^2$"
+          },
+          {
+            "id": "B",
+            "label": "B. $[\\vec{b}_1 + \\vec{b}_2]_{\\mathcal{B}} = \\begin{bmatrix}1\\\\1\\end{bmatrix}$"
+          },
+          {
+            "id": "C",
+            "label": "C. $P$ is the change of basis matrix from $\\mathcal{B}$ to $\\mathcal{S}$"
+          },
+          {
+            "id": "D",
+            "label": "D. $P$ is not invertible"
+          }
+        ],
+        "answer": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "hint": "$P[\\vec{x}]_{\\mathcal{B}} = [\\vec{x}]_{\\mathcal{S}} = \\vec{x}$, so $[\\vec{x}]_{\\mathcal{B}} = P^{-1}\\vec{x}$.",
+    "solution": "**B, C.** Since $\\vec{b}_1 + \\vec{b}_2 = 1\\vec{b}_1 + 1\\vec{b}_2$, its $\\mathcal{B}$-coordinate vector is $[1, 1]^T$. Also $P[\\vec{x}]_{\\mathcal{B}} = \\vec{x}$, so $P$ converts from $\\mathcal{B}$ to $\\mathcal{S}$ (and is invertible because $\\mathcal{B}$ is a basis)."
+  },
+  {
+    "id": "ex2-q11a",
+    "unit": 5,
+    "subunit": "5.1",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q11(a)",
+    "conceptType": "adjugate-and-inverse",
+    "prompt": "Let $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 3 \\end{bmatrix}$. Find $\\operatorname{adj}(A - I)$ and use it to find $(A - I)^{-1}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$\\operatorname{adj}(A - I) =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 2 & -1 \\\\ -1 & 1 \\end{bmatrix}"
+      },
+      {
+        "id": "b",
+        "label": "$(A - I)^{-1} =$",
+        "kind": "matrix",
+        "answer": "\\begin{bmatrix} 2 & -1 \\\\ -1 & 1 \\end{bmatrix}"
+      }
+    ],
+    "hint": "$A - I = \\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}$. Compute cofactors $C_{ij} = (-1)^{i+j}\\det(M_{ij})$, transpose to get $\\operatorname{adj}(A-I) = C^T$, and divide by $\\det(A-I)$.",
+    "solution": "$A-I = \\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}$ has $\\det(A-I)=1$ and cofactors $C_{11}=2, C_{12}=-1, C_{21}=-1, C_{22}=1$. So $\\operatorname{adj}(A-I) = \\begin{bmatrix}2&-1\\\\-1&1\\end{bmatrix} = (A-I)^{-1}$."
+  },
+  {
+    "id": "ex2-q2",
+    "unit": 5,
+    "subunit": "5.2",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q2",
+    "conceptType": "determinant-properties-mcp",
+    "prompt": "Given that $A, B$ are $4\\times 4$ matrices with $\\det(A) = 2$ and $\\det(B) = -1$, which of the following statements is true?",
+    "parts": [
+      {
+        "id": "a",
+        "kind": "multi_choice",
+        "options": [
+          {
+            "id": "A",
+            "label": "A. $\\det(3A) = 6$"
+          },
+          {
+            "id": "B",
+            "label": "B. $\\det(AB^2 A^T) = 4$"
+          },
+          {
+            "id": "C",
+            "label": "C. $(A + B)^2 = A^2 + 2AB + B^2$"
+          },
+          {
+            "id": "D",
+            "label": "D. $\\det(A + B) = \\det(A) + \\det(B) = 1$"
+          }
+        ],
+        "answer": [
+          "B"
+        ]
+      }
+    ],
+    "hint": "Use $\\det(kA) = k^n\\det(A)$, $\\det(AB) = \\det(A)\\det(B)$, and $\\det(A^T) = \\det(A)$.",
+    "solution": "**B.** $\\det(AB^2 A^T) = \\det(A)\\det(B)^2\\det(A^T) = 2(-1)^2(2) = 4$. (Note $\\det(3A) = 3^4\\cdot 2 = 162$, matrices don't generally commute, and $\\det$ is not additive.)"
+  },
+  {
+    "id": "ex2-q12ab",
+    "unit": 5,
+    "subunit": "5.2",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q12(a–b)",
+    "conceptType": "determinant-row-col-ops",
+    "prompt": "Given that $\\det\\begin{bmatrix} g & h & i \\\\ 2d+g & 2e+h & 2f+i \\\\ a & b & c \\end{bmatrix} = -6$:\n\n(a) Find $\\det\\begin{bmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{bmatrix}$.\n(b) Find $\\det\\begin{bmatrix} a & b & 4c+a & 0 \\\\ d & e & 4f+d & 0 \\\\ g & h & 4i+g & 0 \\\\ 10 & -3 & 3 & 2 \\end{bmatrix}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "(a) $\\det =$",
+        "kind": "numeric",
+        "answer": "3"
+      },
+      {
+        "id": "b",
+        "label": "(b) $\\det =$",
+        "kind": "numeric",
+        "answer": "24"
+      }
+    ],
+    "hint": "For (a), trace $R_1\\leftrightarrow R_3$, $2R_2\\to R_2$, $R_1+R_2\\to R_2$. For (b), cofactor-expand along column 4, then subtract $C_1$ from $C_3$.",
+    "solution": "(a) Let $x = \\det\\begin{bmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{bmatrix}$. Swapping $R_1\\leftrightarrow R_3$ gives $-x$, scaling $R_2$ by $2$ gives $-2x$, adding $R_1$ to $R_2$ keeps $-2x = -6 \\Rightarrow x = 3$. (b) Expanding along column 4 gives $2(-1)^{4+4}\\det\\begin{bmatrix}a&b&4c+a\\\\d&e&4f+d\\\\g&h&4i+g\\end{bmatrix} = 2\\cdot 4\\cdot x = 24$."
+  },
+  {
+    "id": "ex2-q12c",
+    "unit": 5,
+    "subunit": "5.3",
+    "source": "exam",
+    "sourceLabel": "Exam 2 · Q12(c)",
+    "conceptType": "cramers-rule-symbolic",
+    "prompt": "Given $\\det\\begin{bmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{bmatrix} = 3$, apply Cramer's Rule to solve for $x_3$ in the linear system:\n\n$$\\begin{bmatrix} a & b & c & 0 \\\\ d & e & f & 0 \\\\ g & h & i & 0 \\\\ 10 & -3 & 2 & 2 \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\\\ x_4 \\end{bmatrix} = \\begin{bmatrix} 4c + a \\\\ 4f + d \\\\ 4i + g \\\\ 3 \\end{bmatrix}$$",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$x_3 =$",
+        "kind": "numeric",
+        "answer": "4"
+      }
+    ],
+    "hint": "Replace column 3 of the $4\\times 4$ matrix with $\\vec{b}$ to get $A_3$, then $x_3 = \\det(A_3)/\\det(A)$.",
+    "solution": "Notice $\\det(A) = 2\\det\\begin{bmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{bmatrix} = 2(3) = 6$, while $\\det(A_3) = 24$ from part (b). Thus $x_3 = \\frac{24}{6} = 4$."
+  },
+  {
+    "id": "notes-5.3-ex1",
+    "unit": 5,
+    "subunit": "5.3",
+    "source": "notes",
+    "sourceLabel": "Notes §5.3 Ex. 1",
+    "conceptType": "cramers-rule-3x3",
+    "prompt": "Use Cramer's Rule to solve the system $\\begin{cases} 3x_1 + x_2 = 5 \\\\ -x_1 + 2x_2 + x_3 = -2 \\\\ -x_2 + 2x_3 = -1 \\end{cases}$ for $(x_1, x_2, x_3)$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$(x_1, x_2, x_3) =$",
+        "kind": "tuple",
+        "answer": "(\\frac{28}{17}, \\frac{1}{17}, -\\frac{8}{17})"
+      }
+    ],
+    "hint": "$\\det(A) = 17$. Compute $\\det(A_1), \\det(A_2), \\det(A_3)$.",
+    "solution": "$\\det(A)=17$, $\\det(A_1)=28$, $\\det(A_2)=1$, $\\det(A_3)=-8$, giving $(\\frac{28}{17}, \\frac{1}{17}, -\\frac{8}{17})$."
+  },
+  {
+    "id": "notes-5.3-ex3",
+    "unit": 5,
+    "subunit": "5.3",
+    "source": "notes",
+    "sourceLabel": "Notes §5.3 Ex. 3",
+    "conceptType": "cramers-rule-2x2",
+    "prompt": "Use Cramer's Rule to find $x_2$ in the unique solution of $\\begin{cases} -2x_1 + 3x_2 = 3 \\\\ -3x_1 - 7x_2 = -1 \\end{cases}$.",
+    "parts": [
+      {
+        "id": "a",
+        "label": "$x_2 =$",
+        "kind": "expression",
+        "answer": "\\frac{11}{23}"
+      }
+    ],
+    "hint": "$x_2 = \\frac{\\det(A_2)}{\\det(A)}$ where column 2 of $A$ is replaced by $[3, -1]^T$.",
+    "solution": "$\\det(A) = (-2)(-7) - 3(-3) = 23$ and $\\det(A_2) = (-2)(-1) - 3(-3) = 11$, so $x_2 = \\frac{11}{23}$."
+  }
+]
