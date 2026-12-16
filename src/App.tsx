@@ -1,12 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CURRICULUM, type SubunitDef, type UnitDef } from './data/curriculum';
-import { ALL_QUESTIONS, getSubunitQuestions, getUnitQuestions } from './data/questions';
+import {
+  ALL_QUESTIONS,
+  getSubunitConceptTypes,
+  getSubunitQuestions,
+  getUnitQuestions,
+} from './data/questions';
 import type { Question } from './types/question';
 import { gradePart } from './lib/mathEngine';
 import {
   buildFinalExam,
   buildUnitQuiz,
+  countMasteredConcepts,
   emptySubunitProgress,
+  getConceptTypes,
+  isSubunitCompleted,
   pickNextPracticeQuestion,
   pickNextUnexaminedQuestion,
   recordPracticeOutcome,
@@ -193,8 +201,19 @@ export default function App() {
     return currentUnitDef.subunits.find((s) => s.id === mode.subunit);
   }, [currentUnitDef, mode]);
 
-  const getSubProg = (subId: string): SubunitProgress =>
-    progress.subunits[subId] ?? emptySubunitProgress();
+  const unexaminedReqConcepts = useMemo(
+    () => getConceptTypes(ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit))),
+    []
+  );
+
+  const getSubProg = (subId: string): SubunitProgress => {
+    const raw = progress.subunits[subId] ?? emptySubunitProgress();
+    const req = getSubunitConceptTypes(subId);
+    return {
+      ...raw,
+      completed: isSubunitCompleted(raw, req),
+    };
+  };
 
   const isUnitSubunitsDone = (u: UnitDef): boolean =>
     u.subunits.every((s) => getSubProg(s.id).completed);
@@ -297,21 +316,23 @@ export default function App() {
       let completedNow = false;
       if (mode.type === 'practice' && currentSubunitDef) {
         const pool = getSubunitQuestions(mode.subunit);
-        const cur = progress.subunits[mode.subunit] ?? emptySubunitProgress();
+        const reqConcepts = getSubunitConceptTypes(mode.subunit);
+        const cur = getSubProg(mode.subunit);
         const updated = recordPracticeOutcome(
           cur,
           activeQuestion,
           true,
-          currentSubunitDef.targetCorrect,
+          reqConcepts,
           pool.length
         );
         completedNow = !cur.completed && updated.completed;
         setProgress((prev) => ({ ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } }));
       } else if (mode.type === 'unexamined') {
         const uPoolSize = ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length;
-        const cur = progress.unexaminedPractice ?? emptySubunitProgress();
-        const updated = recordPracticeOutcome(cur, activeQuestion, true, 12, uPoolSize);
-        completedNow = !cur.completed && updated.completed;
+        const curRaw = progress.unexaminedPractice ?? emptySubunitProgress();
+        const wasDone = isSubunitCompleted(curRaw, unexaminedReqConcepts);
+        const updated = recordPracticeOutcome(curRaw, activeQuestion, true, unexaminedReqConcepts, uPoolSize);
+        completedNow = !wasDone && updated.completed;
         setProgress((prev) => ({ ...prev, unexaminedPractice: updated }));
       }
 
@@ -345,19 +366,20 @@ export default function App() {
       setStatusMsg('Review solution below, then continue.');
       if (mode.type === 'practice' && currentSubunitDef) {
         const pool = getSubunitQuestions(mode.subunit);
-        const cur = progress.subunits[mode.subunit] ?? emptySubunitProgress();
+        const reqConcepts = getSubunitConceptTypes(mode.subunit);
+        const cur = getSubProg(mode.subunit);
         const updated = recordPracticeOutcome(
           cur,
           activeQuestion,
           false,
-          currentSubunitDef.targetCorrect,
+          reqConcepts,
           pool.length
         );
         setProgress((prev) => ({ ...prev, subunits: { ...prev.subunits, [mode.subunit]: updated } }));
       } else if (mode.type === 'unexamined') {
         const uPoolSize = ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length;
         const cur = progress.unexaminedPractice ?? emptySubunitProgress();
-        const updated = recordPracticeOutcome(cur, activeQuestion, false, 12, uPoolSize);
+        const updated = recordPracticeOutcome(cur, activeQuestion, false, unexaminedReqConcepts, uPoolSize);
         setProgress((prev) => ({ ...prev, unexaminedPractice: updated }));
       }
     } else {
@@ -438,12 +460,13 @@ export default function App() {
     if (!activeQuestion) return;
     if (mode.type === 'practice' && currentSubunitDef) {
       const pool = getSubunitQuestions(mode.subunit);
-      const cur = progress.subunits[mode.subunit] ?? emptySubunitProgress();
+      const reqConcepts = getSubunitConceptTypes(mode.subunit);
+      const cur = getSubProg(mode.subunit);
       const updated = recordPracticeOutcome(
         cur,
         activeQuestion,
         'skip',
-        currentSubunitDef.targetCorrect,
+        reqConcepts,
         pool.length
       );
       const nextQ = pickNextPracticeQuestion(pool, updated);
@@ -453,7 +476,7 @@ export default function App() {
     } else if (mode.type === 'unexamined') {
       const uPoolSize = ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length;
       const cur = progress.unexaminedPractice ?? emptySubunitProgress();
-      const updated = recordPracticeOutcome(cur, activeQuestion, 'skip', 12, uPoolSize);
+      const updated = recordPracticeOutcome(cur, activeQuestion, 'skip', unexaminedReqConcepts, uPoolSize);
       const nextQ = pickNextUnexaminedQuestion(ALL_QUESTIONS, updated);
       setProgress((prev) => ({ ...prev, unexaminedPractice: updated }));
       setQuestion(nextQ);
@@ -813,6 +836,8 @@ export default function App() {
                 <div className="subunit-list">
                   {unit.subunits.map((sub) => {
                     const sp = getSubProg(sub.id);
+                    const reqConcepts = getSubunitConceptTypes(sub.id);
+                    const masteredCount = countMasteredConcepts(sp, reqConcepts);
                     const isActive = mode.type === 'practice' && mode.subunit === sub.id;
                     return (
                       <button
@@ -823,7 +848,7 @@ export default function App() {
                       >
                         <span>{sub.id} {sub.title}</span>
                         <span className={`pill ${sp.completed ? 'done' : ''}`}>
-                          {sp.completed ? '✓' : `${Math.min(sp.correctCount, sub.targetCorrect)}/${sub.targetCorrect}`}
+                          {sp.completed ? '✓' : `${masteredCount}/${reqConcepts.length}`}
                         </span>
                       </button>
                     );
@@ -856,11 +881,16 @@ export default function App() {
             onClick={openUnexaminedPractice}
           >
             <span>Post-Exam 3 (3.5, 8.4, 10.1, 11.1)</span>
-            <span className={`pill ${progress.unexaminedPractice?.completed ? 'done' : ''}`}>
-              {progress.unexaminedPractice?.completed
-                ? '✓'
-                : `${progress.unexaminedPractice?.correctCount ?? 0}/${ALL_QUESTIONS.filter((q) => UNEXAMINED_SUBUNITS.has(q.subunit)).length}`}
-            </span>
+            {(() => {
+              const uProg = progress.unexaminedPractice ?? emptySubunitProgress();
+              const uDone = isSubunitCompleted(uProg, unexaminedReqConcepts);
+              const uCount = countMasteredConcepts(uProg, unexaminedReqConcepts);
+              return (
+                <span className={`pill ${uDone ? 'done' : ''}`}>
+                  {uDone ? '✓' : `${uCount}/${unexaminedReqConcepts.length}`}
+                </span>
+              );
+            })()}
           </button>
 
           <button
@@ -1183,16 +1213,35 @@ export default function App() {
               </span>
 
               <div className="progress-row">
-                {mode.type === 'practice' && currentSubunitDef && currentSubProg && (
-                  <div className="dots" title={`${currentSubProg.correctCount}/${currentSubunitDef.targetCorrect} to advance`}>
-                    {Array.from({ length: currentSubunitDef.targetCorrect }).map((_, i) => (
-                      <span
-                        key={i}
-                        className={`dot ${i < currentSubProg.correctCount ? 'filled' : i === currentSubProg.correctCount ? 'current' : ''}`}
-                      />
-                    ))}
-                  </div>
-                )}
+                {mode.type === 'practice' && currentSubunitDef && currentSubProg && (() => {
+                  const reqConcepts = getSubunitConceptTypes(currentSubunitDef.id);
+                  const masteredSet = new Set(currentSubProg.masteredConcepts);
+                  const masteredCount = countMasteredConcepts(currentSubProg, reqConcepts);
+                  return (
+                    <div className="dots" title={`${masteredCount}/${reqConcepts.length} question types solved`}>
+                      {reqConcepts.map((concept) => {
+                        const isDone = masteredSet.has(concept);
+                        const isCurrent = !isDone && activeQuestion?.conceptType === concept;
+                        return (
+                          <span
+                            key={concept}
+                            title={concept.replace(/-/g, ' ')}
+                            className={`dot ${isDone ? 'filled' : isCurrent ? 'current' : ''}`}
+                          />
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
+                {mode.type === 'unexamined' && (() => {
+                  const uProg = progress.unexaminedPractice ?? emptySubunitProgress();
+                  const uCount = countMasteredConcepts(uProg, unexaminedReqConcepts);
+                  return (
+                    <span className="source-tag" title="Question types solved across Post-Exam 3 topics">
+                      {uCount}/{unexaminedReqConcepts.length} types
+                    </span>
+                  );
+                })()}
                 {mode.type === 'final' && unexaminedSubunits.has(activeQuestion.subunit) && (
                   <span className="source-tag focus-tag">High-weight · {activeQuestion.subunit}</span>
                 )}

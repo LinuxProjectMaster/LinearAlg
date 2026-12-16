@@ -57,6 +57,28 @@ export function emptySubunitProgress(): SubunitProgress {
   };
 }
 
+export function getConceptTypes(pool: Question[]): string[] {
+  return Array.from(new Set(pool.map((q) => q.conceptType)));
+}
+
+export function countMasteredConcepts(
+  progress: SubunitProgress,
+  requiredConcepts: string[]
+): number {
+  if (requiredConcepts.length === 0) return progress.masteredConcepts.length;
+  const masteredSet = new Set(progress.masteredConcepts);
+  return requiredConcepts.filter((c) => masteredSet.has(c)).length;
+}
+
+export function isSubunitCompleted(
+  progress: SubunitProgress,
+  requiredConcepts: string[]
+): boolean {
+  if (requiredConcepts.length === 0) return progress.completed;
+  const masteredSet = new Set(progress.masteredConcepts);
+  return requiredConcepts.every((c) => masteredSet.has(c));
+}
+
 export function pickNextPracticeQuestion(
   pool: Question[],
   progress: SubunitProgress
@@ -69,8 +91,19 @@ export function pickNextPracticeQuestion(
   const seenSet = new Set(progress.seenIds ?? []);
   const masteredSet = new Set(progress.masteredConcepts);
 
+  const unseenUnmastered = candidates.filter(
+    (q) => !seenSet.has(q.id) && !masteredSet.has(q.conceptType)
+  );
   const unseenCandidates = candidates.filter((q) => !seenSet.has(q.id) && !answeredSet.has(q.id));
-  const activePool = unseenCandidates.length > 0 ? unseenCandidates : candidates;
+  const unmasteredCandidates = candidates.filter((q) => !masteredSet.has(q.conceptType));
+  const activePool =
+    unseenUnmastered.length > 0
+      ? unseenUnmastered
+      : unseenCandidates.length > 0
+        ? unseenCandidates
+        : unmasteredCandidates.length > 0
+          ? unmasteredCandidates
+          : candidates;
 
   const dueReview = progress.reviewQueue.find((r) => r.cooldown <= 0);
   if (dueReview) {
@@ -85,8 +118,8 @@ export function pickNextPracticeQuestion(
   const scored = activePool.map((q) => {
     let score = 0;
     if (!seenSet.has(q.id)) score += 100;
+    if (!masteredSet.has(q.conceptType)) score += 80;
     if (!answeredSet.has(q.id)) score += 60;
-    if (!masteredSet.has(q.conceptType)) score += 50;
     if (q.conceptType !== progress.lastConceptType) score += 40;
     if (q.source === 'exam' || q.source === 'webwork') score += 15;
     return { q, score };
@@ -100,7 +133,7 @@ export function recordPracticeOutcome(
   prev: SubunitProgress,
   question: Question,
   outcome: boolean | 'skip',
-  targetCorrect: number,
+  target: number | string[],
   poolSize?: number
 ): SubunitProgress {
   const answeredSet = new Set(prev.answeredIds);
@@ -130,12 +163,17 @@ export function recordPracticeOutcome(
     }
   }
 
+  const masteredList = Array.from(masteredSet);
+  const completed = Array.isArray(target)
+    ? target.length > 0 && target.every((c) => masteredSet.has(c))
+    : nextCorrectCount >= target;
+
   return {
     correctCount: nextCorrectCount,
-    completed: nextCorrectCount >= targetCorrect,
+    completed,
     answeredIds: Array.from(answeredSet),
     seenIds: Array.from(seenSet),
-    masteredConcepts: Array.from(masteredSet),
+    masteredConcepts: masteredList,
     reviewQueue: nextReview,
     lastQuestionId: question.id,
     lastConceptType: question.conceptType,
@@ -206,8 +244,19 @@ export function pickNextUnexaminedQuestion(
   const seenSet = new Set(progress.seenIds ?? []);
   const masteredSet = new Set(progress.masteredConcepts);
 
+  const unseenUnmastered = candidates.filter(
+    (q) => !seenSet.has(q.id) && !masteredSet.has(q.conceptType)
+  );
   const unseenCandidates = candidates.filter((q) => !seenSet.has(q.id) && !answeredSet.has(q.id));
-  const activePool = unseenCandidates.length > 0 ? unseenCandidates : candidates;
+  const unmasteredCandidates = candidates.filter((q) => !masteredSet.has(q.conceptType));
+  const activePool =
+    unseenUnmastered.length > 0
+      ? unseenUnmastered
+      : unseenCandidates.length > 0
+        ? unseenCandidates
+        : unmasteredCandidates.length > 0
+          ? unmasteredCandidates
+          : candidates;
 
   const countBySub: Record<string, number> = { '3.5': 0, '8.4': 0, '10.1': 0, '11.1': 0 };
   for (const q of pool) {
@@ -230,8 +279,8 @@ export function pickNextUnexaminedQuestion(
   const scored = activePool.map((q) => {
     let score = 0;
     if (!seenSet.has(q.id)) score += 100;
+    if (!masteredSet.has(q.conceptType)) score += 80;
     if (!answeredSet.has(q.id)) score += 60;
-    if (!masteredSet.has(q.conceptType)) score += 50;
     if (q.conceptType !== progress.lastConceptType) score += 40;
     if ((countBySub[q.subunit] ?? 0) === minSubCount) score += 60;
     if (q.subunit !== lastSubunit) score += 25;

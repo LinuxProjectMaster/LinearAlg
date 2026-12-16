@@ -375,6 +375,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
@@ -390,11 +391,13 @@ body {
 .progress-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 .dots {
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
 }
 

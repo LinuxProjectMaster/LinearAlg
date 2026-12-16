@@ -21,6 +21,10 @@ export function getSubunitQuestions(subunitId: string): Question[] {
   return ALL_QUESTIONS.filter((q) => q.subunit === subunitId);
 }
 
+export function getSubunitConceptTypes(subunitId: string): string[] {
+  return Array.from(new Set(getSubunitQuestions(subunitId).map((q) => q.conceptType)));
+}
+
 export function getUnitQuestions(unitNumber: number): Question[] {
   return ALL_QUESTIONS.filter((q) => q.unit === unitNumber);
 }
